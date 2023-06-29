@@ -27,13 +27,13 @@ These are the properties every widget has.
 The type can be a `string` which should be the name of a builtin widget or a user defined one. The type can also be a function that returns a `Gtk.Widget`, it is useful if you want a Gtk widget that is not predefined, e.g the calendar widget.
 ```js
 // if you just want a plain calendar
-{
+const simple = {
   type: imports.gi.Gtk.Calendar.new,
   // other properties like className, style, halign, etc
 }
 
 // or if you want to set things on the calendar
-{
+const complex = {
   type: () => {
     const calendar = imports.gi.Gtk.Calendar.new();
     // imperatively
