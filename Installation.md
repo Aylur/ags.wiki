@@ -1,4 +1,6 @@
-# Dependencies
+# From source
+
+## Dependencies
 * nodejs or typescript
 * gjs
 * gtk3
