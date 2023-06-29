@@ -215,8 +215,7 @@ const button = {
   onClick: function() { App.toggleWindow('window'); },
 }
 ```
-### Box
-type: `box`
+### box
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -224,8 +223,7 @@ type: `box`
 | homogeneous | boolean | false | Males children widgets the same length or width depending on orientation. |
 | children | Widget[] | [] | The list of child widgets. |
 
-### Button
-type: `box`
+### button
 
 | Property | Type |
 |----------|------|
@@ -235,13 +233,15 @@ type: `box`
 | onScrollUp | Command |
 | onScrollDown | Command |
 
-### CenterBox extends Box
-type: `centerbox`
+### centerbox extends box
 
 This is a Box with exactly three children
 
-### Dynamic
-type: 'dynamic'
+### dynamic
+
+| Property | Type |
+|----------|------|
+| items | { value: any, widget: Widget }[] |
 
 ```js
 // Dynamic is a Gtk.Box which has an update method
@@ -268,4 +268,78 @@ const dynamicWidget = ({
     dynamic.update(update);
   }]],
 });
+```
+
+### entry
+
+| Property | Type | Description |
+|----------|------|-------------|
+| placeholder | string | |
+| onChange | Command | |
+| onAccept | Command | |
+| password | boolean | Replaces the input with * characters |
+
+### eventbox
+
+| Property | Type |
+|----------|------|
+| child | Widget |
+| onClick | Command |
+| onSecondaryClick | Command |
+| onMiddleClick | Command |
+| onHover | Command |
+| onHoverLost | Command |
+| onScrollUp | Command |
+| onScrollDown | Command |
+
+### icon
+this is a Gtk.Image
+
+| Property | Type |
+|----------|------|
+| icon | string |
+| size | number |
+
+### label
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| label | string | | The text to show. |
+| maxWidth | number | 0 | Max characters. 0 means unset. |
+| markup | boolean | false | Wether to use [Pango Markup](https://docs.gtk.org/Pango/pango_markup.html). |
+| wrap | boolean | false | Wraps text if there is not enough space. |
+| justify | string | center | Valid values are `"left"`, `"center"`, `"right"`, `"fill"`. |
+| angle | number | 0 | Number between 0 and 360. |
+| xalign | number | 0.5 | Number between 0 and 1 where 0 is left, 0.5 is center and 1 is right. |
+| yalign | number | 0.5 | Number between 0 and 1 where 0 is top, 0.5 is center and 1 is bottom. |
+
+### overlay
+
+Takes the size of the first child, then places subsequent children on top of each other and won't render them outside the container.
+| Property | Type |
+|----------|------|
+| children | Widget[] |
+
+### progressbar
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| orientation | string | horizontal | Valid values are `"vertical"` or `"v"`, `"horizontal"` or `"h"`. |
+| inverted | boolean | false | Inverts direction of the progress bar. |
+| value | number | 0 | Initial value number between 0 and 1. |
+
+```js
+// To update the value of a progressbar use progress.setValue or progress.set_fraction
+const workspaceProgress = {
+  type: 'progressbar',
+  properties: [
+    ['max', 7],
+  ],
+  connections: [
+    [Hyprland, progress => {
+      // number between 0 and 1
+      progress.setValue(Hyprland.active.workspace.id / progress._max);
+    }],
+  ],
+};
 ```
