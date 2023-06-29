@@ -27,7 +27,7 @@ sudo dnf install nodejs gjs gtk3 socat gnome-bluetooth upower NetworkManager
 # clone
 git clone --recursive https://github.com/Aylur/ags.git
 cd ags
-npm install # this install typescript locallya
+npm install # this install typescript locally
 
 # build and install
 meson setup build
