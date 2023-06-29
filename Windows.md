@@ -6,7 +6,7 @@ Windows can only be defined by passing a list in the config object.
 |----------|-----------|---------|-------------|
 | name | string  | gtk-layer-shell | Name of the window. This has to be unique |
 | anchor | string[] | [] | Valid values are `"top"`, `"bottom"`, `"left"`, `"right"`. Anchor points of the window. Leave it empty to nake it centered. |
-| child | [Widget](https://github.com/Aylur/ags/wiki/wigdet) | | Windows can only have one child. To have more wrap them in a container widget. |
+| child | [Widget](https://github.com/Aylur/ags/wiki/widget) | | Windows can only have one child. To have more wrap them in a container widget. |
 | className | string | | Class CSS selector. If you want to add more than one just separate them by spaces, e.g `"one two"`. |
 | exclusive | boolean | false | Tells the compiler to leave space for the window and not tile other windows over it. |
 | focusable | boolean | false | Useful if you have `entry` or other widgets that require user input |
