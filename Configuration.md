@@ -1,0 +1,44 @@
+Prerequisites: a little bit of vanilla JavaScript.
+
+# Config
+
+When you start `ags`, it will try to get one js object which is the whole config. Even if you mutate this object after initialization, the config **will not be reloaded**.
+This object should be defined in `$HOME/.config/ags/config.js`.
+
+```js
+// contents of config.js
+var config = {
+  /* config goes here */
+}
+```
+
+You can write anything in this file, all that matters is that there is a `config` variable with the `var` keyword. You should only define things with `var` if it is meant to be exported, otherwise use `const` or `let`. You can read more about GJS's module system in [GJS guide](https://gjs.guide/guides/gjs/intro.html#imports-and-modules)
+
+## The config object
+
+Only mandatory field is `windows` everything else is optional
+
+* `windows`: list of [Windows](https://github.com/Aylur/ags/wiki/windows).
+* `style`: path to a css file.
+* `stackTraceOnError`: self explanatory, not very useful though, at least not when working on the config
+* `baseIconSize`: the default size value for Icon widgets
+* `notificationPopupTimeout`: how long should a notification popup show
+* `exitOnError`: self explanatory, this is useful it some error is not apparent
+* `closeWindowDelay`: delays the closing of a window, this is useful for making animations with a revealer
+
+
+```js
+var config = {
+  windows: [
+    /* Window definitions go here */
+  ],
+  style: '/home/username/.config/ags/style.css',
+  stackTraceOnError: false,
+  baseIconSize: 18,
+  notificationPopupTimeout: 5000,
+  exitOnError: false,
+  closeWindowDelay: {
+    'window-name': 500,
+  }
+}
+```

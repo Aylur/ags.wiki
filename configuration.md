@@ -1,1 +1,0 @@
-Prerequisites: a little bit of vanilla JavaScript.
