@@ -46,6 +46,7 @@ const complex = {
 ### User defined types
 ```js
 // define a function on Widget.widgets that returns a Gtk.Widget
+// define a function on Widget.widgets that returns a Gtk.Widget
 ags.Widget.widgets['name-of-your-type'] = ({ prop1, prop2 }) => {
   // these are equivalent
   const label1 = new Gtk.Label({ label: 'hello' });
@@ -59,6 +60,24 @@ const myLabel = ags.Widget({
   type: 'name-of-your-type',
   prop1: 'hello',
   prop2: 'mom',
+  className: 'awesome-label', // this won't work though
+  hexpand: true, // neither will this
+});
+
+ags.Widget.widgets['name-of-your-type'] = ({ prop1, prop2, ...rest }) => {
+  // pass the other properties
+  const label1 = new Gtk.Label({ ...rest, label: 'hello' }); // this won't work
+  const label2 = ags.Widget({ ...rest, type: 'label', label: 'hello' });
+
+  return label2;
+}
+
+const myLabel2 = ags.Widget({
+  type: 'name-of-your-type',
+  prop1: 'hello',
+  prop2: 'mom',
+  className: 'awesome-label', // now it works
+  hexpand: true, // this too
 });
 ```
 You don't necessarily have to define widgets like this, you can also use the `GJS` module system and export/import your functions.
