@@ -1,0 +1,210 @@
+# Widgets
+
+A widget can be a
+* `string` which is just a short hand for `{ type: "label", label: "string" }`
+* `Gtk.Widget` it can be an instance of an existing `Gtk.Widget`, but makes sure you only assign it as a child once, because a widget can only have one parent
+* `() => Gtk.Widget` which is a function that returns a `Gtk.Widget`
+* `object` a plain JavaScript object with properties discussed below
+
+These are the properties every widget has.
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| type     | string or function | | Read below. |
+| className | string | | Class CSS selector. If you want to add more than one just separate them by spaces, e.g `"one two"`.
+| style | string | | Inline CSS. |
+| halign | string | fill | Horizontal alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`. |
+| valign | string | fill | Vertical alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`. |
+| hexpand | boolean | false | Expand horizontally. |
+| vexpand | boolean | false | Expand vertically. |
+| sensitive | boolean | | Sensitivity of the widget. Default value is based on the widget. |
+| tooltip | string | | Tooltip popup when the widget is hovered over. |
+| visible | boolean | true | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()` |
+| properties | [key, value][] | [] | Read below. |
+| connections | tuple[] | [] | Read below. |
+
+#### Type
+The type can be a `string` which should be the name of a builtin widget or a user defined one. The type can also be a function that returns a `Gtk.Widget`, it is useful if you want a Gtk widget that is not predefined, e.g the calendar widget.
+```js
+// if you just want a plain calendar
+{
+  type: imports.gi.Gtk.Calendar.new,
+  // other properties like className, style, halign, etc
+}
+
+// or if you want to set things on the calendar
+{
+  type: () => {
+    const calendar = imports.gi.Gtk.Calendar.new();
+    // imperatively
+    // you can do anything with the widget here
+    return calendar;
+  },
+  // other properties like className, style, halign, etc
+}
+```
+#### User defined types
+```js
+// define a function on Widget.widgets that returns a Gtk.Widget
+ags.Widget.widgets['name-of-your-type'] = ({ prop1, prop2 }) => {
+  // these are equivalent
+  const label1 = new Gtk.Label({ label: 'hello' });
+  const label2 = ags.Widget({ type: 'label', label: 'hello' });
+
+  return label1;
+}
+
+// prop1 and prop2 can be passed when you use this type
+const myLabel = ags.Widget({
+  type: 'name-of-your-type',
+  prop1: 'hello',
+  prop2: 'mom',
+});
+```
+You don't necessarily have to define widgets like this, you can also use the `GJS` module system and export/import your functions.
+
+#### Connections
+```js
+// let say you want a label that shows the currently focused clients 
+const myLabelImperative = () => {
+  // make the label and initalize its text
+  const label = new Gtk.Label({
+    label: Hyprland.active.client.title,
+  });
+
+  // connect to Hyprland Service so whenever it updates we set the title
+  Hyprland.connect(label, () => {
+    label.label = Hyprland.active.title;
+  });
+
+  // return the label
+  return label;
+};
+
+// ↑ this looks kind of ugly so lets use the connections property instead
+const myLabelDeclarative = {
+  type: 'label',
+  // no need to initalize it with the label property
+  label: Hyprland.active.client, // unnecessary
+  // connections sets up the connect and calls the function once
+  connections: [
+    // [Service, callback]
+    [Hyprland, label => label.label = Hyprland.active.client],
+  ],
+};
+
+// the tuple can also be a ['signal', callback]
+// where the signal is a signal that the widget emits
+// e.g when button is clicked it emits the 'clicked' signal
+const myButton = {
+  type: 'button',
+  connections: [
+    ['clicked', button => { /*do something*/ }],
+  ],
+};
+
+// and lastly it can be [GObject.Object, connectionId]
+// since ags.App is not a Service you can't do
+// connections: [App, widget => {}]
+// but you can do
+const myLabel = {
+  type: 'label',
+  connections: [
+    [App, App.connect('window-toggled', (app, windowName, visible) => {
+      // unfortunately you can't access the label here
+      // so the only option is the ugly way
+    })],
+  ],
+};
+
+const myUglyLabel = () => {
+  const label = ags.Widget({
+    type: 'label',
+    connections: [
+      [App, App.connect('window-toggled', (app, window) => {
+        // now you can
+        label.label = window;
+      })],
+    ],
+  });
+  return label;
+};
+```
+
+#### Properties
+```js
+// lets make a button that counts the times it was clicked
+const counter1 = {
+  type: 'button',
+  child: { type: 'label', label: '0' },
+  onClick: button => {
+    const label = button.get_child();
+    // convert string to number, increment it, then back to string
+    label.label = `${Number(label.label)+1}`;
+  },
+};
+
+// what if we dont set the label to a number but something else?
+// how do we keep track of the number?
+const counter2 = {
+  type: 'button',
+  child: { type: 'label', label: 'something' },
+  properties: [
+    // this does button._counter = 0
+    ['counter', 0],
+  ],
+  onClick: button => {
+    const label = button.get_child();
+    if (button._counter > 5)
+      label.label = 'more than five';
+  },
+};
+
+// you can also set any property on any object, that is the beauty of JavaScript
+// but make sure that the property you are trying to set is not something
+// predefined for Gtk.Widget like Gtk.Label's label property
+// that is why it prefixes it with an underscore
+const label = {
+  type: 'label',
+  // this is label._label
+  properties: [
+    ['label', 'hi mom'],
+  ],
+  // this is label.label
+  label: 'hi ma',
+};
+
+// DISCLAMER
+// ags.Widget property names are not always equivalent to the Gtk.Widget one
+const box = {
+  type: 'box',
+  orientation: 'vertical',
+  connections: [
+    [SomeService, box => {
+      // this throws an error because Gtk.Box.orientation is not a string
+      box.orientation = 'horizontal';
+
+      // correct way is to use the Gtk value
+      box.orientation = Gtk.Orientation.HORIZONTAL;
+    }],
+  ],
+};
+```
+
+
+## Basic Widgets
+
+### Box
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| orientation | string | horizontal | Valid values are `"vertical"` or `"v"`, `"horizontal"` or `"h"`. |
+| homogeneous | boolean | false | Males children widgets the same length or width depending on orientation. |
+| children | Widget[] | [] | The list of child widgets. |
+
+### Label
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| label | string | | The text to show. |
+| maxWidth | number | 
