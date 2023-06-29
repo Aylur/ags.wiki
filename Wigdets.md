@@ -192,8 +192,29 @@ const box = {
 ```
 
 
-## Basic Widgets
+# Basic Widgets
 
+Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a subprocess, if it is a function that function just gets called.
+Now I am going to assume you are not familiar with programming, so here is a disclamer.
+```js
+// lets say you want a button that opens a window
+const button = {
+  type: 'button',
+  child: 'Click Me',
+
+  // don't do this, as this will call this method when the widget gets created
+  // not correct, this is a function call
+  onClick: App.toggleWindow('some-window'),
+
+  // make it a callback method instead
+  // correct, this is a function definition
+  onClick: () => App.toggleWindow(),
+
+  // or with the function keyword
+  // correct
+  onClick: function() { App.toggleWindow('window'); },
+}
+```
 ### Box
 
 | Property | Type | Default | Description |
