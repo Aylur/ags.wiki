@@ -233,7 +233,7 @@ const button = {
 | onScrollUp | Command |
 | onScrollDown | Command |
 
-### centerbox extends box
+### centerbox
 
 This is a Box with exactly three children
 
