@@ -343,3 +343,31 @@ const workspaceProgress = {
   ],
 };
 ```
+
+### revealer
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| child | Widget | | |
+| transition | string | crossfade | Valid values are `"none"`, `"crossfade"`, `"slide_left"`, `"slide_right"`, `"slide_down"`, `"slide_up"`. |
+| duration | number | 300 | Duration of the animation in milliseconds. |
+
+### scrollable
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| child | Widget | | |
+| hscroll | string | automatic | Valid values are `"always`, `"automatic"`, `"external"`, `"never"`. |
+| vscroll | string | automatic | Valid values are `"always`, `"automatic"`, `"external"`, `"never"`. |
+
+### slider
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| orientation | string | horizontal | Valid values are `"vertical"` or `"v"`, `"horizontal"` or `"h"`. |
+| inverted | boolean | false | Inverts direction of the slider. |
+| value | number | 0 | Initial value number between min and max. |
+| min | number | 0 | Min value. |
+| max | number | 100 | Max value. |
+| drawValue | boolean | false | Draws its value on the screen. |
+| onChange | Command | | If Command is a string "{}" placeholder will get swapped with the value, and if Command is a function it will get called with the value as its only parameter instead of the widget. |
