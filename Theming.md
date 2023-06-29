@@ -1,4 +1,3 @@
-# Theming
 Since the widget toolkit is **GTK** the theeming is done with **CSS**.
 
 * [CSS tutorial](https://www.w3schools.com/css/)
