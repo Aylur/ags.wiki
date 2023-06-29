@@ -194,7 +194,7 @@ const box = {
 
 # Basic Widgets
 
-Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a subprocess, if it is a function that function just gets called.
+Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a subprocess, if it is a function that function gets called with the widget as the only parameter.
 Now I am going to assume you are not familiar with programming, so here is a disclamer.
 ```js
 // lets say you want a button that opens a window
@@ -216,6 +216,7 @@ const button = {
 }
 ```
 ### Box
+type: `box`
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -223,9 +224,48 @@ const button = {
 | homogeneous | boolean | false | Males children widgets the same length or width depending on orientation. |
 | children | Widget[] | [] | The list of child widgets. |
 
-### Label
+### Button
+type: `box`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| label | string | | The text to show. |
-| maxWidth | number | 
+| Property | Type |
+|----------|------|
+| child | Widget |
+| onClick | Command |
+| onSecondaryClick | Command |
+| onScrollUp | Command |
+| onScrollDown | Command |
+
+### CenterBox extends Box
+type: `centerbox`
+
+This is a Box with exactly three children
+
+### Dynamic
+type: 'dynamic'
+
+```js
+// Dynamic is a Gtk.Box which has an update method
+// that sets what children are shown
+const dynamicWidget = ({
+  type: 'dynamic',
+  items: [
+    // value can be anything, widget is a Widget
+    { value: 1, widget: { type: 'label', label: 'first workspace is active'} },
+    { value: 2, widget: { type: 'label', label: 'second workspace is active'} },
+  ],
+  connections: [[Hyprland, dynamic => {
+    const ws = Hyprland.active.workspace.id;
+
+    // the dynamic.update takes a function as its only argument
+    // that function gets called with a value
+    // if that function returns true the corresponding widget gets shown
+    const update = function(value) {
+      return value === ws;
+      // if you are not familiar with js look up the difference between == and ===
+    }
+
+    // if ws == 1 then 'first workspace is active' is shown
+    dynamic.update(update);
+  }]],
+});
+```
