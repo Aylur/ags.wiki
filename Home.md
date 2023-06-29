@@ -12,7 +12,7 @@ It is a program that lets users define GTK windows and widgets in a declarative 
 
 # Docs
 * [Window](https://github.com/Aylur/ags/wiki/windows)
-* [Widgets](https://github.com/Aylur/ags/wiki/window)
+* [Widgets](https://github.com/Aylur/ags/wiki/wigdets)
 * [Utils](https://github.com/Aylur/ags/wiki/utils)
 * [Services](https://github.com/Aylur/ags/wiki/services)
 
