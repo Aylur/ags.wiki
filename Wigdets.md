@@ -23,7 +23,7 @@ These are the properties every widget has.
 | properties | [key, value][] | [] | Read below. |
 | connections | tuple[] | [] | Read below. |
 
-#### Type
+### Type
 The type can be a `string` which should be the name of a builtin widget or a user defined one. The type can also be a function that returns a `Gtk.Widget`, it is useful if you want a Gtk widget that is not predefined, e.g the calendar widget.
 ```js
 // if you just want a plain calendar
@@ -43,7 +43,7 @@ The type can be a `string` which should be the name of a builtin widget or a use
   // other properties like className, style, halign, etc
 }
 ```
-#### User defined types
+### User defined types
 ```js
 // define a function on Widget.widgets that returns a Gtk.Widget
 ags.Widget.widgets['name-of-your-type'] = ({ prop1, prop2 }) => {
@@ -63,7 +63,7 @@ const myLabel = ags.Widget({
 ```
 You don't necessarily have to define widgets like this, you can also use the `GJS` module system and export/import your functions.
 
-#### Connections
+### Connections
 ```js
 // let say you want a label that shows the currently focused clients 
 const myLabelImperative = () => {
@@ -131,7 +131,7 @@ const myUglyLabel = () => {
 };
 ```
 
-#### Properties
+### Properties
 ```js
 // lets make a button that counts the times it was clicked
 const counter1 = {
