@@ -18,27 +18,31 @@ You can write anything in this file, all that matters is that there is a `config
 
 Only mandatory field is `windows` everything else is optional
 
-* `windows`: list of [Windows](https://github.com/Aylur/ags/wiki/windows).
-* `style`: path to a css file.
-* `stackTraceOnError`: self explanatory, not very useful though, at least not when working on the config
-* `baseIconSize`: the default size value for Icon widgets
-* `notificationPopupTimeout`: how long should a notification popup show
-* `exitOnError`: self explanatory, this is useful it some error is not apparent
-* `closeWindowDelay`: delays the closing of a window, this is useful for making animations with a revealer
+| Field | Description |
+|-------|-------------|
+| `baseIconSize` | the default size value for Icon widgets
+| `closeWindowDelay` | delays the closing of a window, this is useful for making animations with a revealer
+| `exitOnError` | self explanatory, this is useful it some error is not apparent
+| `notificationPopupTimeout` | how long should a notification popup show
+| `stackTraceOnError` | self explanatory, not very useful though, at least not when working on the config
+| `style` | path to a css file.
+| `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/windows).
+
+
 
 
 ```js
 var config = {
-  windows: [
-    /* Window definitions go here */
-  ],
-  style: '/home/username/.config/ags/style.css',
-  stackTraceOnError: false,
   baseIconSize: 18,
-  notificationPopupTimeout: 5000,
-  exitOnError: false,
   closeWindowDelay: {
     'window-name': 500,
-  }
+  },
+  exitOnError: false,
+  notificationPopupTimeout: 5000,
+  stackTraceOnError: false,
+  style: '/home/username/.config/ags/style.css',
+  windows: [
+    /* Window definitions go here */
+  ]
 }
 ```
