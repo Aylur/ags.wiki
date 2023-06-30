@@ -1,4 +1,4 @@
-## Running external commands
+# Running external commands
 
 ### Synchronously
 ```js
@@ -20,20 +20,20 @@ function onFailure(output, proc) {}
 ags.Utils.execAsync('some command', onSuccess, onFailure);
 ```
 
-## Writing and reading files
+# Writing and reading files
 ```js
 const contents = ags.Utils.readFile('path-to-file'); // returns a string
 ags.Utils.writeFile('Contents: Hi Mom', 'path-to-file'); // asynchronous, returns nothing
 ```
 
-## Timeout and Interval
+# Timeout and Interval
 ```js
 // setTimeout and setInterval JavaScript functions don't work in gjs, instead
 ags.Utils.timeout(1000, () => { /* runs with a second delay */ });
 ags.Utils.interval(1000, () => { /* runs every other second */ });
 ```
 
-## Changing CSS
+# Changing CSS
 ```js
 ags.Utils.applyCss('path-to-file');
 ```
