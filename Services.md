@@ -91,7 +91,7 @@ signals when a device is added/removed/connected/disconnected and on connected d
 * `address`: `string`
 * `pid`: `number`
 * `workspace`: `{ id: number, name: string }`
-* ``: ``
-* ``: ``
-* ``: ``
-
+* `monitor`: `number` id of monitor
+* `class`: `string`
+* `title`: `string`
+* `floating`: `boolean`
