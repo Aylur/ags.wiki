@@ -20,7 +20,7 @@ These are the properties every widget has.
 | sensitive | boolean | | Sensitivity of the widget. Default value is based on the widget. |
 | tooltip | string | | Tooltip popup when the widget is hovered over. |
 | visible | boolean | true | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()` |
-| properties | [key, value][] | [] | Read below. |
+| properties | tuple[] | [] | Read below. |
 | connections | tuple[] | [] | Read below. |
 
 ### Type
@@ -46,10 +46,9 @@ const complex = {
 ### User defined types
 ```js
 // define a function on Widget.widgets that returns a Gtk.Widget
-// define a function on Widget.widgets that returns a Gtk.Widget
 ags.Widget.widgets['name-of-your-type'] = ({ prop1, prop2 }) => {
   // these are equivalent
-  const label1 = new Gtk.Label({ label: 'hello' });
+  const label1 = new imports.gi.Gtk.Label({ label: 'hello' });
   const label2 = ags.Widget({ type: 'label', label: 'hello' });
 
   return label1;
@@ -84,14 +83,16 @@ You don't necessarily have to define widgets like this, you can also use the `GJ
 
 ### Connections
 ```js
-// let say you want a label that shows the currently focused clients 
+const { Hyprland } = ags.Service;
+
+// let's say you want a label that shows the currently focused clients 
 const myLabelImperative = () => {
   // make the label and initalize its text
-  const label = new Gtk.Label({
+  const label = new imports.gi.Gtk.Label({
     label: Hyprland.active.client.title,
   });
 
-  // connect to Hyprland Service so whenever it updates we set the title
+  // connect to Hyprland Service so whenever it updates we set the label's text
   Hyprland.connect(label, () => {
     label.label = Hyprland.active.title;
   });
@@ -103,8 +104,10 @@ const myLabelImperative = () => {
 // ↑ this looks kind of ugly so lets use the connections property instead
 const myLabelDeclarative = {
   type: 'label',
+
   // no need to initalize it with the label property
   label: Hyprland.active.client, // unnecessary
+
   // connections sets up the connect and calls the function once
   connections: [
     // [Service, callback]
@@ -113,7 +116,7 @@ const myLabelDeclarative = {
 };
 
 // the tuple can also be a ['signal', callback]
-// where the signal is a signal that the widget emits
+// where the signal is the name of a signal that the widget emits
 // e.g when button is clicked it emits the 'clicked' signal
 const myButton = {
   type: 'button',
@@ -129,7 +132,7 @@ const myButton = {
 const myLabel = {
   type: 'label',
   connections: [
-    [App, App.connect('window-toggled', (app, windowName, visible) => {
+    [ags.App, ags.App.connect('window-toggled', (app, windowName, visible) => {
       // unfortunately you can't access the label here
       // so the only option is the ugly way
     })],
@@ -140,7 +143,7 @@ const myUglyLabel = () => {
   const label = ags.Widget({
     type: 'label',
     connections: [
-      [App, App.connect('window-toggled', (app, window) => {
+      [ags.App, ags.App.connect('window-toggled', (app, window) => {
         // now you can
         label.label = window;
       })],
@@ -150,9 +153,11 @@ const myUglyLabel = () => {
 };
 ```
 
+For the Gtk signals like button's `clicked` signal refer to the [GTK3 docs](https://gjs-docs.gnome.org/gtk30~3.0/)
+
 ### Properties
 ```js
-// lets make a button that counts the times it was clicked
+// let's make a button that counts the times it was clicked
 const counter1 = {
   type: 'button',
   child: { type: 'label', label: '0' },
@@ -216,7 +221,7 @@ const box = {
 Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a subprocess, if it is a function that function gets called with the widget as the only parameter.
 Now I am going to assume you are not familiar with programming, so here is a disclamer.
 ```js
-// lets say you want a button that opens a window
+// let's say you want a button that opens a window
 const button = {
   type: 'button',
   child: 'Click Me',
@@ -234,6 +239,7 @@ const button = {
   onClick: function() { App.toggleWindow('window'); },
 }
 ```
+
 ### box
 
 | Property | Type | Default | Description |
