@@ -83,6 +83,15 @@ signals when a device is added/removed/connected/disconnected and on connected d
 * `focused`: `boolean`
 * `activeWorkspace`: `{ id: number, name: string }`
 ### Workspace
+* `id`: `number`
+* `name`: `string`
+* `windows`: `number` number of clients on this workspace
+* `monitor`: `string` name of monitor
+### Client
+* `address`: `string`
+* `pid`: `number`
+* `workspace`: `{ id: number, name: string }`
 * ``: ``
 * ``: ``
 * ``: ``
+
