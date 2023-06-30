@@ -22,7 +22,7 @@ Only mandatory field is `windows` everything else is optional
 |-------|-------------|
 | `baseIconSize` | the default size value for Icon widgets
 | `closeWindowDelay` | delays the closing of a window, this is useful for making animations with a revealer
-| `exitOnError` | self explanatory, this is useful it some error is not apparent
+| `exitOnError` | self explanatory, this is useful if some error is not apparent
 | `notificationPopupTimeout` | how long should a notification popup show
 | `stackTraceOnError` | self explanatory, not very useful though, at least not when working on the config
 | `style` | path to a css file.
@@ -35,10 +35,10 @@ Only mandatory field is `windows` everything else is optional
 var config = {
   baseIconSize: 18,
   closeWindowDelay: {
-    'window-name': 500,
+    'window-name': 500, // milliseconds
   },
   exitOnError: false,
-  notificationPopupTimeout: 5000,
+  notificationPopupTimeout: 5000, // milliseconds
   stackTraceOnError: false,
   style: '/home/username/.config/ags/style.css',
   windows: [
