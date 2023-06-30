@@ -20,9 +20,7 @@ const widget2 = ags.Widget({
 # Applications
 signals when an application gets installed/uninstalled
 * `query`: `(string) => app[]` takes a string and returns a list of apps that matches
-
 ### App
-
 * `app`: `Gio.AppInfo`
 * `name`: `string`
 * `desktop`: `string|null` the .desktop file
@@ -34,10 +32,9 @@ signals when an application gets installed/uninstalled
 
 # Audio
 signals when a stream is added/removed or when the default speaker/microphone changes
-* `speaker`: Stream
-* `microphone`: Stream
-* `apps`: Stream[]
-
+* `speaker`: `Stream`
+* `microphone`: `Stream`
+* `apps`: `Stream[]`
 ### Stream
 * `name`: `string`
 * `description` `string`|`null`
@@ -53,3 +50,39 @@ signals when the state changes
 * `charging`: `boolean`
 * `charged`: `boolean`
 
+# Bluetooth
+signals when a device is added/removed/connected/disconnected and on connected device changes
+* `toggle`: `() => void`
+* `enabled`: `boolean`
+* `devices`: `Device[]`
+* `connectedDevices`: `Device[]`
+### Device
+* `address`: `string`
+* `batteryLevel`: `number`
+* `batteryPercentage`: `number`
+* `connected`: `boolean`
+* `iconName`: `string`
+* `alias`: `string`
+* `name`: `string`
+* `trusted`: `boolean`
+* `paired`: `boolean`
+
+# Hyprland
+* `active`: `Active`
+* `monitors`: `Map<name, Monitor>`
+* `workspaces`: `Map<id, Workspace>`
+* `clients`: `Map<address, Client>`
+* `HyprctlGet`: `(string) => object`
+### Active
+* `client`: `{ address: string, title: string, class: string }`
+* `monitor`: `string`
+* `workspace`: `{ id: number, name: string }`
+### Monitor
+* `id`: `monitor`
+* `name`: `string`
+* `focused`: `boolean`
+* `activeWorkspace`: `{ id: number, name: string }`
+### Workspace
+* ``: ``
+* ``: ``
+* ``: ``
