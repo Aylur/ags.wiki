@@ -320,10 +320,10 @@ const dynamicWidget = ({
 ### icon
 this is a Gtk.Image
 
-| Property | Type |
-|----------|------|
-| icon | string |
-| size | number |
+| Property | Type | Description |
+|----------|------|-------------|
+| icon | string | Name of the icon. |
+| size | number | |
 
 ### label
 
