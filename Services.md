@@ -1,5 +1,5 @@
 A Service is a singleton GObject.Object that only gets constructed when a widgets tries to interact with it.
-`Service.connect` connects to the Service's 'changed' signal and disconnects if the widget is destroyed
+`Service.connect` connects to the Service's 'changed' signal and disconnects when the widget gets destroyed
 ```js
 // imperatively
 const widget1 = ags.Widget({/* some widget */});
@@ -159,3 +159,8 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 ### Wired
 * `internet`: `"connected"|"connecting"|"disconnected"`
 * `state`: `"enabled"|"disabled"|"unknown"`
+
+# Notifications
+* ``: ``
+* ``: ``
+* ``: ``
