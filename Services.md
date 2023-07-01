@@ -177,4 +177,5 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `body`: `string`
 * `actions`: `{ action: string, label: string }[]`
 * `urgency`: `"low"|"normal"|"critical"`
+* `time`: `number` you can `GLib.DateTime.new_from_unix_local(time)`
 * `image`: `string|null` path to the image
