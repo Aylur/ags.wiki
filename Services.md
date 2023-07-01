@@ -97,6 +97,28 @@ Only signals when a Stream is added/removed or the default speaker/microphone ch
 Doesn't signal on position change
 * `getPlayer`: `(string) => Player|null`
 * `getPlayer`: `((Map<string, Player>) => Player|null) => Player|null`
+```js
+const prefer = name => players => {
+    let last;
+    for (const [busName, player] of players) {
+        if (busName.includes(name))
+            return player;
+
+        last = player;
+    }
+
+    return last;
+};
+
+// returns Spotify player or null
+ags.Service.Mpris.getPlayer('spotify') 
+
+// returns first available player or null
+ags.Service.Mpirs.getPlayer('')
+
+// returns Spotify player if available or the last available player or null
+ags.Service.Mpris.getPlayer(prefer('spotify'))
+```
 ### Player
 * `busName`: `string` starts with org.mpris.MediaPlayer.
 * `name`: `string` stripped from busName like `spotify` or `firefox`
