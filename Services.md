@@ -95,3 +95,10 @@ signals when a device is added/removed/connected/disconnected and on connected d
 * `class`: `string`
 * `title`: `string`
 * `floating`: `boolean`
+
+# Mpris
+* `getPlayer`: `(string) => Player|null`
+* `getPlayer`: `((Map<string, Player>) => Player|null) => Player|null`
+### Player
+* ``: ``
+* ``: ``
