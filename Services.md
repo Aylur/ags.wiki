@@ -120,7 +120,7 @@ ags.Service.Mpirs.getPlayer('')
 ags.Service.Mpris.getPlayer(prefer('spotify'))
 ```
 ### Player
-* `busName`: `string` starts with org.mpris.MediaPlayer.
+* `busName`: `string`
 * `name`: `string` stripped from busName like `spotify` or `firefox`
 * `identity`: `string` name of the player like `Spotify` or `Mozilla Firefox`
 * `entry`: `string` .desktop entry without the extension
@@ -144,3 +144,18 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `previous`: `() => void`
 * `shuffle`: `() => void`
 * `loop`: `() => void`
+
+# Network
+* `toggleWifi`: `() => void`
+* `connectivity`: `"unknown"|"none"|"portal"|"limited"|"full"`
+* `primary`: `"wifi"|"wired"`
+* `wifi`: `Wifi`
+* `wired`: `Wired`
+### Wifi
+* `ssid`: `string`
+* `strength`: `number`
+* `internet`: `"connected"|"connecting"|"disconnected"`
+* `enabled`: `boolean`
+### Wired
+* `internet`: `"connected"|"connecting"|"disconnected"`
+* `state`: `"enabled"|"disabled"|"unknown"`
