@@ -32,8 +32,3 @@ ags.Utils.writeFile('Contents: Hi Mom', 'path-to-file'); // asynchronous, return
 ags.Utils.timeout(1000, () => { /* runs with a second delay */ });
 ags.Utils.interval(1000, () => { /* runs every other second */ });
 ```
-
-# Changing CSS
-```js
-ags.Utils.applyCss('path-to-file');
-```
