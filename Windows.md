@@ -18,16 +18,14 @@ Windows can only be defined by passing a list in the config object.
 # Example
 A bar on the top of the screen as an example.
 ```js
-var config = {
-  windows: [
-    {
-      name: 'bar',
-      className: 'bar',
-      monitor: 0,
-      anchor: ['top', 'left', 'right'],
-      exclusive: true,
-      child: { /*Widget*/ },
-    },
-  ],
-};
+// ags.window returns a Gtk.Window
+// but you probably don't need this
+const window = ags.Window({
+  name: 'bar',
+  className: 'bar',
+  monitor: 0,
+  anchor: ['top', 'left', 'right'],
+  exclusive: true,
+  child: { /*Widget*/ },
+});
 ```
