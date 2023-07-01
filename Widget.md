@@ -130,24 +130,10 @@ const myButton = {
 const myLabel = {
   type: 'label',
   connections: [
-    [ags.App, ags.App.connect('window-toggled', (app, windowName, visible) => {
-      // unfortunately you can't access the label here
-      // so the only option is the ugly way
+    [ags.App, ags.App.onWindowToggled('window-toggled', (label, windowName, visible) => {
+      // do something
     })],
   ],
-};
-
-const myUglyLabel = () => {
-  const label = ags.Widget({
-    type: 'label',
-    connections: [
-      [ags.App, ags.App.connect('window-toggled', (app, window) => {
-        // now you can
-        label.label = window;
-      })],
-    ],
-  });
-  return label;
 };
 ```
 
