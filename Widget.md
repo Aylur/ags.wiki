@@ -1,7 +1,7 @@
 A widget can be one of
 * `string` which is just a short hand for `{ type: "label", label: "string" }`
 * `Gtk.Widget` it can be an instance of an existing `Gtk.Widget`, but makes sure you only assign it as a child once, because a widget can only have one parent
-* `() => Gtk.Widget` which is a function that returns a `Gtk.Widget`
+* `() => Gtk.Widget` which is a function that returns a `Gtk.Widget` e.g `ags.Widget` also returns a `Gtk.Widget`
 * `object` a plain JavaScript object with properties discussed below
 
 These are the properties every widget has.
