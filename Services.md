@@ -161,6 +161,20 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `state`: `"enabled"|"disabled"|"unknown"`
 
 # Notifications
-* ``: ``
-* ``: ``
-* ``: ``
+* `clear`: `() => void`
+* `invoke`: `(id: number, action: string) => void`
+* `close`: `(id: number) => void`
+* `dismiss`: `(id: number) => void` this just dismisses the popup
+* `dnd`: `boolean`
+* `popups`: `Notification[]`
+* `notifications`: `Notification[]`
+### Notification
+* `id`: `number`
+* `appName`: `string`
+* `appEntry`: `string` .desktop file
+* `appIcon`: `string`
+* `summary`: `string` title
+* `body`: `string`
+* `actions`: `{ action: string, label: string }[]`
+* `urgency`: `"low"|"normal"|"critical"`
+* `image`: `string|null` path to the image
