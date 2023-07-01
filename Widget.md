@@ -391,6 +391,6 @@ const workspaceProgress = {
 | inverted | boolean | false | Inverts direction of the slider. |
 | value | number | 0 | Initial value number between min and max. |
 | min | number | 0 | Min value. |
-| max | number | 100 | Max value. |
+| max | number | 1 | Max value. |
 | drawValue | boolean | false | Draws its value on the screen. |
 | onChange | Command | | If Command is a string "{}" placeholder will get swapped with the value, and if Command is a function it will get called with the value as its only parameter instead of the widget. |
