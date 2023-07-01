@@ -1,5 +1,3 @@
-# Widgets
-
 A widget can be a
 * `string` which is just a short hand for `{ type: "label", label: "string" }`
 * `Gtk.Widget` it can be an instance of an existing `Gtk.Widget`, but makes sure you only assign it as a child once, because a widget can only have one parent
