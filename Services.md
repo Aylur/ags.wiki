@@ -36,7 +36,7 @@ Only signals when a Stream is added/removed or the default speaker/microphone ch
 * `apps`: `Stream[]`
 ### Stream
 * `name`: `string`
-* `description` `string`|`null`
+* `description`: `string|null`
 * `iconName`: `string`
 * `id`: `number`
 * `isMuted`: `boolean`
