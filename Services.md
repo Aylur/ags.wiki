@@ -18,7 +18,6 @@ const widget2 = ags.Widget({
 ```
 
 # Applications
-signals when an application gets installed/uninstalled
 * `query`: `(string) => app[]` takes a string and returns a list of apps that matches
 ### App
 * `app`: `Gio.AppInfo`
@@ -31,7 +30,7 @@ signals when an application gets installed/uninstalled
 * `match`: `(string) => boolean`
 
 # Audio
-signals when a stream is added/removed or when the default speaker/microphone changes
+Only signals when a Stream is added/removed or the default speaker/microphone changed
 * `speaker`: `Stream`
 * `microphone`: `Stream`
 * `apps`: `Stream[]`
@@ -44,14 +43,12 @@ signals when a stream is added/removed or when the default speaker/microphone ch
 * `volume`: `number` between 0 and 1
 
 # Battery
-signals when the state changes
 * `available`: `boolean`
 * `percent`: `number`
 * `charging`: `boolean`
 * `charged`: `boolean`
 
 # Bluetooth
-signals when a device is added/removed/connected/disconnected and on connected device changes
 * `toggle`: `() => void`
 * `enabled`: `boolean`
 * `devices`: `Device[]`
@@ -97,8 +94,31 @@ signals when a device is added/removed/connected/disconnected and on connected d
 * `floating`: `boolean`
 
 # Mpris
+Doesn't signal on position change
 * `getPlayer`: `(string) => Player|null`
 * `getPlayer`: `((Map<string, Player>) => Player|null) => Player|null`
 ### Player
-* ``: ``
-* ``: ``
+* `busName`: `string` starts with org.mpris.MediaPlayer.
+* `name`: `string` stripped from busName like `spotify` or `firefox`
+* `identity`: `string` name of the player like `Spotify` or `Mozilla Firefox`
+* `entry`: `string` .desktop entry without the extension
+* `trackArtists`: `string[]` list of artists
+* `trackTitle`: `string`
+* `trackCoverUrl`: `string` url to the cover art
+* `coverPath`: `string` path to the cached cover art
+* `playBackStatus`: `'Playing'|'Paused'|'Stopped'`
+* `canGoNext`: `boolean`
+* `canGoPrev`: `boolean`
+* `canPlay`: `boolean`
+* `shuffleStatus`: `boolean`
+* `loopStatus`: `'None'|'Track'|'Playlist'`
+* `volume`: `number` between 0 and 1, -1 if the player doesn't support it
+* `length`: `number` in seconds, -1 if the player doesn't support it
+* `position`: `number` in seconds, -1 if the player doesn't support it
+* `playPause`: `() => void`
+* `play`: `() => void`
+* `stop`: `() => void`
+* `next`: `() => void`
+* `previous`: `() => void`
+* `shuffle`: `() => void`
+* `loop`: `() => void`
