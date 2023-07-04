@@ -30,11 +30,20 @@ ags.App.toggleWindow('popup-window');
 # Window toggled signal
 ```js
 // this is only signaled when using App.toggleWindow
-ags.App.connect('window-toggled', (_app, windowName, visible) => {
+ags.App.instance.connect('window-toggled', (_app, windowName, visible) => {
     // _app is the App instance
     print(windowName, 'name of toggled window');
     print(visible, 'wether the window is visible or not');
 });
+
+const widget = {
+  type: 'some-widget',
+  connections: [
+    [App, (widget, windowName, visible) => {
+      print(`${windowName} is ${visible ? 'visible' : 'not visible'}`);
+    }],
+  ],
+};
 ```
 
 # Applying CSS
