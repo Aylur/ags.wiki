@@ -2,24 +2,25 @@ A widget can be one of
 * `string` which is just a short hand for `{ type: "label", label: "string" }`
 * `Gtk.Widget` it can be an instance of an existing `Gtk.Widget`, but makes sure you only assign it as a child once, because a widget can only have one parent
 * `() => Gtk.Widget` which is a function that returns a `Gtk.Widget` e.g `ags.Widget` also returns a `Gtk.Widget`
-* `object` a plain JavaScript object with properties discussed below
+* `object` a plain JavaScript object, with the only mandatory property being `type`, everything else is optional
 
 These are the properties every widget has.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| type     | string or function | | Read below. |
-| className | string | | Class CSS selector. If you want to add more than one just separate them by spaces, e.g `"one two"`.
-| style | string | | Inline CSS. |
-| halign | string | fill | Horizontal alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`. |
-| valign | string | fill | Vertical alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`. |
-| hexpand | boolean | false | Expand horizontally. |
-| vexpand | boolean | false | Expand vertically. |
-| sensitive | boolean | | Sensitivity of the widget. Default value is based on the widget. |
-| tooltip | string | | Tooltip popup when the widget is hovered over. |
-| visible | boolean | true | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()` |
-| properties | tuple[] | [] | Read below. |
-| connections | tuple[] | [] | Read below. |
+| type     | string or function | | Read below
+| className | string | | Class CSS selector. If you want to add more than one just separate them by spaces, e.g `"one two"`
+| style | string | | Inline CSS
+| halign | string | fill | Horizontal alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`
+| valign | string | fill | Vertical alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`
+| hexpand | boolean | false | Expand horizontally
+| vexpand | boolean | false | Expand vertically
+| sensitive | boolean | | Sensitivity of the widget. Default value is based on the widget
+| tooltip | string | | Tooltip popup when the widget is hovered over
+| visible | boolean | true | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()`
+| properties | | tuple[] | Read below
+| connections | connection[] | [] | Read below
+| setup | function | | Read below
 
 ### Type
 The type can be a `string` which should be the name of a builtin widget or a user defined one. The type can also be a function that returns a `Gtk.Widget`, it is useful if you want a Gtk widget that is not predefined, e.g the calendar widget.
@@ -39,7 +40,16 @@ const complex = {
     return calendar;
   },
   // other properties like className, style, halign, etc
-}
+};
+
+// or you can use the setup prop
+const withSetup = {
+    type: 'some-widget',
+    setup: widget => {
+        // imperatively
+        // you can do anything with the widget here
+    },
+};
 ```
 ### User defined types
 ```js
@@ -63,10 +73,9 @@ const myLabel = ags.Widget({
 
 ags.Widget.widgets['name-of-your-type'] = ({ prop1, prop2, ...rest }) => {
   // pass the other properties
-  const label1 = new Gtk.Label({ ...rest, label: 'hello' }); // this won't work
-  const label2 = ags.Widget({ ...rest, type: 'label', label: 'hello' });
+  const label = ags.Widget({ ...rest, type: 'label', label: 'hello' });
 
-  return label2;
+  return label;
 }
 
 const myLabel2 = ags.Widget({
@@ -83,7 +92,7 @@ You don't necessarily have to define widgets like this, you can also use the `GJ
 ```js
 const { Hyprland } = ags.Service;
 
-// let's say you want a label that shows the currently focused clients 
+// let's say you want a label that shows the currently focused window's title 
 const myLabelImperative = () => {
   // make the label and initalize its text
   const label = new imports.gi.Gtk.Label({
@@ -91,29 +100,33 @@ const myLabelImperative = () => {
   });
 
   // connect to Hyprland Service so whenever it updates we set the label's text
-  Hyprland.connect(label, () => {
+  const id = Hyprland.instance.connect('changed', () => {
     label.label = Hyprland.active.title;
   });
+  // disconnect if the label gets destroyed
+  label.connect('destroy', () => Hyprland.instance.disconnect(id));
 
   // return the label
   return label;
 };
 
-// ↑ this looks kind of ugly so lets use the connections property instead
+// ↑ that looks kind of ugly so lets use the connections property instead
 const myLabelDeclarative = {
   type: 'label',
 
   // no need to initalize it with the label property
   label: Hyprland.active.client, // unnecessary
 
-  // connections sets up the connect and calls the function once
+  // connections sets up the connect, disconnect and calls the function once
   connections: [
-    // [Service, callback]
-    [Hyprland, label => label.label = Hyprland.active.client],
+    // [Service, callback, event] event is 'changed' by default
+    [Hyprland, label => {
+      label.label = Hyprland.active.client;
+    }],
   ],
 };
 
-// the tuple can also be a ['signal', callback]
+// the connection can also be a ['signal', callback]
 // where the signal is the name of a signal that the widget emits
 // e.g when button is clicked it emits the 'clicked' signal
 const myButton = {
@@ -123,32 +136,6 @@ const myButton = {
   ],
 };
 
-// and lastly it can be [GObject.Object, connectionId]
-// since ags.App is not a Service you can't do
-// connections: [App, widget => {}]
-// but you can do
-const myLabel = {
-  type: 'label',
-  connections: [
-    [ags.App, ags.App.connect('window-toggled', (app, windowName, visible) => {
-      // unfortunately you can't access the label here
-      // so the only option is the ugly way
-    })],
-  ],
-};
-
-const myUglyLabel = () => {
-  const label = ags.Widget({
-    type: 'label',
-    connections: [
-      [ags.App, ags.App.connect('window-toggled', (app, window) => {
-        // now you can
-        label.label = window;
-      })],
-    ],
-  });
-  return label;
-};
 ```
 
 For the Gtk signals like button's `clicked` signal refer to the [GTK3 docs](https://gjs-docs.gnome.org/gtk30~3.0/)
@@ -175,6 +162,10 @@ const counter2 = {
     // this does button._counter = 0
     ['counter', 0],
   ],
+  // you could also use setup
+  setup: button => {
+    button._counter = 0;
+  },
   onClick: button => {
     const label = button.get_child();
     if (button._counter > 5)
@@ -182,10 +173,10 @@ const counter2 = {
   },
 };
 
-// you can also set any property on any object, that is the beauty of JavaScript
+// you can set any property on any object, that is the beauty of JavaScript
 // but make sure that the property you are trying to set is not something
 // predefined for Gtk.Widget like Gtk.Label's label property
-// that is why it prefixes it with an underscore
+// prefixing with an underscore is good practice to avoid conflicts
 const label = {
   type: 'label',
   // this is label._label
@@ -297,10 +288,10 @@ const dynamicWidget = ({
 
 | Property | Type | Description |
 |----------|------|-------------|
-| placeholder | string | |
-| onChange | Command | |
-| onAccept | Command | |
-| password | boolean | Replaces the input with * characters |
+| placeholder | string | Placeholder when the entry is empty
+| onChange | Command | When the text buffer changes
+| onAccept | Command | When the user presses Enter
+| password | boolean | Replaces the input with * characters
 
 ### eventbox
 
