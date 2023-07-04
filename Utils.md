@@ -28,7 +28,13 @@ ags.Utils.writeFile('Contents: Hi Mom', 'path-to-file'); // asynchronous, return
 
 # Timeout and Interval
 ```js
-// setTimeout and setInterval JavaScript functions don't work in gjs, instead
+// setTimeout and setInterval JavaScript functions are not what you would except
 ags.Utils.timeout(1000, () => { /* runs with a second delay */ });
-ags.Utils.interval(1000, () => { /* runs every other second */ });
+ags.Utils.interval(widget, 1000, () => {
+  // runs immediately and every other second
+  // untill the widget is destroyed
+});
+const id = ags.Utils.interval(null, 1000, () => {
+  // runs untill GLib.source_remove(id) is called
+});
 ```
