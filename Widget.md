@@ -18,8 +18,8 @@ These are the properties every widget has.
 | sensitive | boolean | | Sensitivity of the widget. Default value is based on the widget
 | tooltip | string | | Tooltip popup when the widget is hovered over
 | visible | boolean | true | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()`
-| properties | | tuple[] | Read below
-| connections | connection[] | [] | Read below
+| properties | tuple[] | | Read below
+| connections | connection[] | | Read below
 | setup | function | | Read below
 
 ### Type
