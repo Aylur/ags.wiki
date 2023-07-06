@@ -3,7 +3,7 @@ A Service is a singleton GObject.Object that only gets constructed when a widget
 ```js
 // imperatively
 const widget1 = ags.Widget({/* some widget */});
-Service.connect(widget1, () => {
+Service.instance.connect(widget1, () => {
   // do something
 });
 
