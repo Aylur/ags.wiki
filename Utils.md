@@ -30,7 +30,7 @@ ags.Utils.writeFile('Contents: Hi Mom', 'path-to-file'); // asynchronous, return
 ```js
 // setTimeout and setInterval JavaScript functions are not what you would except
 ags.Utils.timeout(1000, () => { /* runs with a second delay */ });
-ags.Utils.interval(widget, 1000, () => {
+const widget = ags.Utils.interval(Widget, 1000, () => {
   // runs immediately and every other second
   // untill the widget is destroyed
 });
