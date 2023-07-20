@@ -16,12 +16,12 @@
 
 ```bash
 # Arch
-yay -S nodejs gjs gtk3 gtk-layer-shell socat gnome-bluetooth-3.0 upower networkmanager
+sudo pacman -S nodejs gjs gtk3 gtk-layer-shell socat gnome-bluetooth-3.0 upower networkmanager gobject-introspection
 ```
 
 ```bash
 # Fedora
-sudo dnf install nodejs gjs gtk3 gtk-layer-shell socat gnome-bluetooth upower NetworkManager
+sudo dnf install nodejs meson gjs-devel gtk3-devel gtk-layer-shell socat gnome-bluetooth upower NetworkManager pulseaudio-libs-devel
 ```
 
 ```bash
