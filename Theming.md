@@ -5,6 +5,7 @@ Since the widget toolkit is **GTK** the theeming is done with **CSS**.
 * [GTK CSS Properties Overview wiki ](https://docs.gtk.org/gtk3/css-properties.html)
 
 If you are not sure about the widget hierarchy or any CSS selector, you can use the [GTK inspector](https://wiki.gnome.org/Projects/GTK/Inspector)
+
 ```bash
 # to bring up the inspector run
 ags inspector

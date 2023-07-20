@@ -1,31 +1,15 @@
-# Interacting with windows
-```js
-// in config.js
-const popup = {
-    name: 'popup-window',
-    popup: true,
-    child: /* some widget */
-};
-
-var config = {
-    windows: [
-        popup,
-    ],
-};
-
-// in any js file
-// returns Gtk.Window or undefined if there is no window with given name
-const window = ags.App.getWindow('window-name')
-
-// opening the window
-ags.App.getWindow('popup-window').show();
-
-// hiding the window
-ags.App.getWindow('popup-window').hide();
-
-// or toggle
-ags.App.toggleWindow('popup-window');
-```
+## signals
+* `window-toggled`: `(windowName: string, visible: boolean)`
+* `config-parsed`: emitted on startup
+## properties
+* `windows`: `Gtk.Window[]`
+## methods
+* `getWindow`: `(name: string) => Gtk.Window | undefined`
+* `closeWindow`: `(name: string) => void`
+* `openWindow`: `(name: string) => void`
+* `toggleWindow`: `(name: string) => void`
+* `quit`: `() => void`
+* `applyCss`: `(path: string) => void`
 
 # Window toggled signal
 ```js
@@ -41,7 +25,7 @@ const widget = {
   connections: [
     [App, (widget, windowName, visible) => {
       print(`${windowName} is ${visible ? 'visible' : 'not visible'}`);
-    }],
+    }, 'window-toggled'],
   ],
 };
 ```

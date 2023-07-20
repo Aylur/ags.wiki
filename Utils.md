@@ -30,11 +30,11 @@ ags.Utils.writeFile('Contents: Hi Mom', 'path-to-file'); // asynchronous, return
 ```js
 // setTimeout and setInterval JavaScript functions are not what you would except
 ags.Utils.timeout(1000, () => { /* runs with a second delay */ });
-const widget = ags.Utils.interval(Gtk.Widget, 1000, () => {
-  // runs immediately and every other second
+const widget = ags.Utils.interval(1000, () => {
+  // runs immediately and once every second
   // untill the widget is destroyed
-});
-const id = ags.Utils.interval(null, 1000, () => {
+}, Gtk.Widget);
+const id = ags.Utils.interval(1000, () => {
   // runs untill GLib.source_remove(id) is called
 });
 ```

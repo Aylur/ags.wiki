@@ -1,26 +1,26 @@
 A widget can be one of
 * `string` which is just a short hand for `{ type: "label", label: "string" }`
-* `Gtk.Widget` it can be an instance of an existing `Gtk.Widget`, but makes sure you only assign it as a child once, because a widget can only have one parent
-* `() => Gtk.Widget` which is a function that returns a `Gtk.Widget` e.g `ags.Widget` also returns a `Gtk.Widget`
+* `Gtk.Widget` it can be an instance of an existing `Gtk.Widget`, but makes sure you only assign it as a child once, because a widget can only belong to one parent
+* `() => Gtk.Widget` which is a function that returns a `Gtk.Widget`, `ags.Widget` also returns a `Gtk.Widget`
 * `object` a plain JavaScript object, with the only mandatory property being `type`, everything else is optional
 
 These are the properties every widget has.
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| type     | string or function | | Read below
-| className | string | | Class CSS selector. If you want to add more than one just separate them by spaces, e.g `"one two"`
-| style | string | | Inline CSS
-| halign | string | fill | Horizontal alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`
-| valign | string | fill | Vertical alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`
-| hexpand | boolean | false | Expand horizontally
-| vexpand | boolean | false | Expand vertically
-| sensitive | boolean | | Sensitivity of the widget. Default value is based on the widget
-| tooltip | string | | Tooltip popup when the widget is hovered over
-| visible | boolean | true | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()`
-| properties | tuple[] | | Read below
-| connections | connection[] | | Read below
-| setup | function | | Read below
+| Property | Type | Description |
+|----------|------|-------------|
+| type     | string or function | Read below
+| className | string | Class CSS selector. If you want to add more than one just separate them by spaces, e.g `"one two"`.
+| style | string | Inline CSS.
+| halign | string |  Horizontal alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`.
+| valign | string |  Vertical alignment. Valid values are `"start"`, `"center"`, `"end"`, `"fill"`.
+| hexpand | boolean  | Expand horizontally.
+| vexpand | boolean |  Expand vertically.
+| sensitive | boolean | Sensitivity of the widget.
+| tooltip | string | Tooltip popup when the widget is hovered over.
+| visible | boolean | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()`.
+| properties | tuple[] | Read below.
+| connections | connection[] | Read below.
+| setup | function | Read below.
 
 ### Type
 The type can be a `string` which should be the name of a builtin widget or a user defined one. The type can also be a function that returns a `Gtk.Widget`, it is useful if you want a Gtk widget that is not predefined, e.g the calendar widget.
@@ -51,42 +51,54 @@ const withSetup = {
     },
 };
 ```
+
 ### User defined types
 ```js
 // define a function on Widget.widgets that returns a Gtk.Widget
 ags.Widget.widgets['name-of-your-type'] = ({ prop1, prop2 }) => {
-  // these are equivalent
   const label1 = new imports.gi.Gtk.Label({ label: 'hello' });
+  // or
   const label2 = ags.Widget({ type: 'label', label: 'hello' });
 
-  return label1;
+  return label2;
 }
 
 // prop1 and prop2 can be passed when you use this type
-const myLabel = ags.Widget({
+const myLabel1 = ags.Widget({
   type: 'name-of-your-type',
   prop1: 'hello',
   prop2: 'mom',
-  className: 'awesome-label', // this won't work though
-  hexpand: true, // neither will this
 });
 
-ags.Widget.widgets['name-of-your-type'] = ({ prop1, prop2, ...rest }) => {
-  // pass the other properties
-  const label = ags.Widget({ ...rest, type: 'label', label: 'hello' });
-
-  return label;
-}
+// doing this is essentially the same
+const nameOfYourType = ({ prop1, prop2 }) => Widget({
+  type: 'label',
+  label: prop1+' '+prop2,
+  className: 'my-type',
+});
 
 const myLabel2 = ags.Widget({
-  type: 'name-of-your-type',
-  prop1: 'hello',
-  prop2: 'mom',
-  className: 'awesome-label', // now it works
-  hexpand: true, // this too
+  type: () => nameOfYourType({
+	prop1: 'hello',
+	prop2: 'mom',
+  }),
+  className: 'my-type',
 });
 ```
-You don't necessarily have to define widgets like this, you can also use the `GJS` module system and export/import your functions.
+
+The base properties like `className` can't be passed down.
+```js
+const myType = ({ className }) => {
+  print(className); // className will always be undefined here
+  return ags.Widget({ type: 'label' });
+};
+
+const label = ags.Widget({
+  type: myType,
+  className: 'my-label' // the className will be set, but it won't be passed down
+});
+```
+What `ags.Widget` is doing is it constructs the widget given by type, then sets `className` and other properties that a widget has on it.
 
 ### Connections
 ```js
@@ -122,7 +134,7 @@ const myLabelDeclarative = {
     // [Service, callback, event] event is 'changed' by default
     [Hyprland, label => {
       label.label = Hyprland.active.client;
-    }],
+    }, 'changed'],
   ],
 };
 
@@ -134,6 +146,13 @@ const myButton = {
   connections: [
     ['clicked', button => { /*do something*/ }],
   ],
+};
+
+// [number, callback] is also valid
+const clock = {
+  type: 'label',
+  // will run every second
+  connections: [[1000, label => label.label = exec('date')]],
 };
 
 ```
@@ -188,7 +207,7 @@ const label = {
 };
 
 // DISCLAMER
-// ags.Widget property names are not always equivalent to the Gtk.Widget one
+// ags.Widget property names are not always equivalent to the Gtk.Widget ones
 const box = {
   type: 'box',
   orientation: 'vertical',
@@ -207,8 +226,9 @@ const box = {
 
 # Basic Widgets
 
-Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a subprocess, if it is a function that function gets called with the widget as the only parameter.
-Now I am going to assume you are not familiar with programming, so here is a disclamer.
+Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a **subprocess**, if it is a function, that function gets called with the widget as the only parameter.
+
+Now I am going to assume you are not familiar with programming, so here is a disclaimer.
 ```js
 // let's say you want a button that opens a window
 const button = {
@@ -216,15 +236,12 @@ const button = {
   child: 'Click Me',
 
   // don't do this, as this will call this method when the widget gets created
-  // not correct, this is a function call
   onClick: App.toggleWindow('some-window'),
 
   // make it a callback method instead
-  // correct, this is a function definition
   onClick: () => App.toggleWindow(),
 
   // or with the function keyword
-  // correct
   onClick: function() { App.toggleWindow('window'); },
 }
 ```
@@ -233,9 +250,9 @@ const button = {
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| orientation | string | horizontal | Valid values are `"vertical"` or `"v"`, `"horizontal"` or `"h"`. |
-| homogeneous | boolean | false | Males children widgets the same length or width depending on orientation. |
-| children | Widget[] | [] | The list of child widgets. |
+| orientation | string | horizontal | Valid values are `"vertical"` or `"v"`, `"horizontal"` or `"h"`.
+| homogeneous | boolean | false | Males children widgets the same length or width depending on orientation.
+| children | Widget[] | | The list of child widgets.
 
 ### button
 
@@ -249,7 +266,7 @@ const button = {
 
 ### centerbox
 
-This is a Box with exactly three children
+This is a `box` with exactly three children
 
 ### dynamic
 
@@ -259,7 +276,7 @@ This is a Box with exactly three children
 
 ```js
 // Dynamic is a Gtk.Box which has an update method
-// that sets what children are shown
+// that sets what child is shown
 const dynamicWidget = ({
   type: 'dynamic',
   items: [
@@ -278,7 +295,8 @@ const dynamicWidget = ({
       // if you are not familiar with js look up the difference between == and ===
     }
 
-    // if ws == 1 then 'first workspace is active' is shown
+    // if ws === 1 then 'first workspace is active' is shown
+	// if no match was found the widget gets hidden
     dynamic.update(update);
   }]],
 });
@@ -288,10 +306,11 @@ const dynamicWidget = ({
 
 | Property | Type | Description |
 |----------|------|-------------|
-| placeholder | string | Placeholder when the entry is empty
-| onChange | Command | When the text buffer changes
-| onAccept | Command | When the user presses Enter
-| password | boolean | Replaces the input with * characters
+| placeholder | string | Placeholder when the entry is empty.
+| onChange | Command | When the text buffer changes.
+| onAccept | Command | When the user presses Enter.
+| password | boolean | Replaces the input with * characters.
+| text | string |
 
 ### eventbox
 
@@ -330,9 +349,11 @@ this is a Gtk.Image
 ### overlay
 
 Takes the size of the first child, then places subsequent children on top of each other and won't render them outside the container.
+
 | Property | Type |
 |----------|------|
-| children | Widget[] |
+| children | Widget[]
+| passthrough | boolean
 
 ### progressbar
 
@@ -385,3 +406,10 @@ const workspaceProgress = {
 | max | number | 1 | Max value. |
 | drawValue | boolean | false | Draws its value on the screen. |
 | onChange | Command | | If Command is a string "{}" placeholder will get swapped with the value, and if Command is a function it will get called with the value as its only parameter instead of the widget. |
+
+### switch
+
+| Property | Type |
+|----------|------|
+| active | boolean
+| onActive | Command

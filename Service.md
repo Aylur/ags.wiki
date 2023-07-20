@@ -1,5 +1,5 @@
 A Service is a singleton GObject.Object that only gets constructed when a widgets tries to interact with it.
-`Service.connect` connects to the Service's 'changed' signal and disconnects when the widget gets destroyed
+`Service.instance.connect` connects to the Service's 'changed' signal and disconnects when the widget gets destroyed
 ```js
 // imperatively
 const widget1 = ags.Widget({/* some widget */});
@@ -18,11 +18,14 @@ const widget2 = ags.Widget({
 ```
 
 # Applications
+## signals
+* `changed`: should emit when an app is installed/removed, but doesn't always work
+## methods
 * `query`: `(string) => app[]` takes a string and returns a list of apps that matches
 ### App
 * `app`: `Gio.AppInfo`
 * `name`: `string`
-* `desktop`: `string|null` the .desktop file
+* `desktop`: `string|null`: the .desktop file
 * `description`: `string|null`
 * `executable`: `string`
 * `iconName`: `string`
@@ -30,30 +33,44 @@ const widget2 = ags.Widget({
 * `match`: `(string) => boolean`
 
 # Audio
-Only signals when a Stream is added/removed or the default speaker/microphone changed
-* `speaker`: `Stream`
-* `microphone`: `Stream`
+## signals
+* `changed`: when a stream is added/removed and when the default sink/source changed
+* `speaker-changed`
+* `microphone-changed`
+## properties
+* `speaker`: `Stream`: writable
+* `microphone`: `Stream`: writable
 * `apps`: `Stream[]`
+* `speakers`: `Stream[]`
+* `microphones`: `Stream[]`
 ### Stream
 * `name`: `string`
 * `description`: `string|null`
 * `iconName`: `string`
 * `id`: `number`
-* `isMuted`: `boolean`
-* `volume`: `number` between 0 and 1
+* `isMuted`: `boolean`: writable 
+* `volume`: `number`: writable, between 0 and 1
 
 # Battery
+## signals
+* `changed`
+## properties
 * `available`: `boolean`
 * `percent`: `number`
 * `charging`: `boolean`
 * `charged`: `boolean`
 
 # Bluetooth
-* `toggle`: `() => void`
-* `enabled`: `boolean`
+## signals
+* `changed`
+## properties
+* `enabled`: `boolean`: writable
 * `devices`: `Device[]`
 * `connectedDevices`: `Device[]`
+## methods
+* `toggle`: `() => void`
 ### Device
+#### properties
 * `address`: `string`
 * `batteryLevel`: `number`
 * `batteryPercentage`: `number`
@@ -63,12 +80,20 @@ Only signals when a Stream is added/removed or the default speaker/microphone ch
 * `name`: `string`
 * `trusted`: `boolean`
 * `paired`: `boolean`
+#### methods
+* `setConnection`: `(connect: boolean) => void`
 
 # Hyprland
+## signals
+* `changed`
+* `urgent-window`: `(windowaddress: int)`
+* `keyboard-layout`: `(keyboardname: string, layoutname: string)`
+## properties
 * `active`: `Active`
 * `monitors`: `Map<name, Monitor>`
 * `workspaces`: `Map<id, Workspace>`
 * `clients`: `Map<address, Client>`
+## methods
 * `HyprctlGet`: `(string) => object`
 ### Active
 * `client`: `{ address: string, title: string, class: string }`
@@ -94,7 +119,9 @@ Only signals when a Stream is added/removed or the default speaker/microphone ch
 * `floating`: `boolean`
 
 # Mpris
-Doesn't signal on position change
+## signals
+* `changed`: doesn't signal on position change
+## methods
 * `getPlayer`: `(string) => Player|null`
 * `getPlayer`: `((Map<string, Player>) => Player|null) => Player|null`
 ```js
@@ -120,6 +147,11 @@ ags.Service.Mpirs.getPlayer('')
 ags.Service.Mpris.getPlayer(prefer('spotify'))
 ```
 ### Player
+#### signals
+* `changed`
+* `position`: `(positon: number)`
+* `closed`
+#### properties
 * `busName`: `string`
 * `name`: `string` stripped from busName like `spotify` or `firefox`
 * `identity`: `string` name of the player like `Spotify` or `Mozilla Firefox`
@@ -128,15 +160,16 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `trackTitle`: `string`
 * `trackCoverUrl`: `string` url to the cover art
 * `coverPath`: `string` path to the cached cover art
-* `playBackStatus`: `'Playing'|'Paused'|'Stopped'`
+* `playBackStatus`: `"Playing"|"Paused"|"Stopped"`
 * `canGoNext`: `boolean`
 * `canGoPrev`: `boolean`
 * `canPlay`: `boolean`
 * `shuffleStatus`: `boolean`
-* `loopStatus`: `'None'|'Track'|'Playlist'`
-* `volume`: `number` between 0 and 1, -1 if the player doesn't support it
-* `length`: `number` in seconds, -1 if the player doesn't support it
-* `position`: `number` in seconds, -1 if the player doesn't support it
+* `loopStatus`: `"None"|"Track"|"Playlist"`
+* `volume`: `number`
+* `length`: `number`
+* `position`: `number`
+#### methods
 * `playPause`: `() => void`
 * `play`: `() => void`
 * `stop`: `() => void`
@@ -146,29 +179,52 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `loop`: `() => void`
 
 # Network
-* `toggleWifi`: `() => void`
+## signals
+* `changed`
+## properties
 * `connectivity`: `"unknown"|"none"|"portal"|"limited"|"full"`
 * `primary`: `"wifi"|"wired"`
-* `wifi`: `Wifi`
 * `wired`: `Wired`
+* `wifi`: `Wifi`
+## methods
+* `toggleWifi`: `() => void`
 ### Wifi
+#### properties
 * `ssid`: `string`
 * `strength`: `number`
 * `internet`: `"connected"|"connecting"|"disconnected"`
 * `enabled`: `boolean`
+* `accessPoints`: `AccessPoint`
+#### methods
+* `scan`: `() => void`
+### AccessPoint
+#### properties
+* `bssid`: `string`
+* `address`: `string`
+* `lastSeen`: `number`
+* `ssid`: `string`
+* `active`: `boolean`
+* `strength`: `number`
 ### Wired
 * `internet`: `"connected"|"connecting"|"disconnected"`
 * `state`: `"enabled"|"disabled"|"unknown"`
 
 # Notifications
-* `clear`: `() => void`
-* `invoke`: `(id: number, action: string) => void`
-* `close`: `(id: number) => void`
-* `dismiss`: `(id: number) => void` this just dismisses the popup
+## signals
+* `dismissed`: `(id: number)`
+* `notified`: `(id: number)`
+* `closed`: `(id: number)`
+## properties
 * `dnd`: `boolean`
 * `popups`: `Notification[]`
 * `notifications`: `Notification[]`
+## methods
+* `clear`: `() => void`
+* `invoke`: `(id: number, action: string) => void`
+* `close`: `(id: number) => void`
+* `dismiss`: `(id: number) => void`
 ### Notification
+#### properties
 * `id`: `number`
 * `appName`: `string`
 * `appEntry`: `string` .desktop file

@@ -11,10 +11,10 @@ It is a program that lets users define GTK windows and widgets in a declarative 
 * [Examples](https://github.com/Aylur/ags/wiki/examples)
 
 # Docs
-* [Window](https://github.com/Aylur/ags/wiki/windows)
+* [Window](https://github.com/Aylur/ags/wiki/window)
 * [Widget](https://github.com/Aylur/ags/wiki/widget)
 * [Utils](https://github.com/Aylur/ags/wiki/utils)
-* [Services](https://github.com/Aylur/ags/wiki/services)
+* [Service](https://github.com/Aylur/ags/wiki/service)
 * [App](https://github.com/Aylur/ags/wiki/app)
 
 # Gnome JavaScript
