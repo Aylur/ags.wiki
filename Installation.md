@@ -19,6 +19,11 @@ sudo dnf install nodejs meson gjs-devel gtk3-devel gtk-layer-shell socat gnome-b
 ```
 
 ```bash
+# Ubuntu
+sudo apt install npm node-typescript meson libgjs-dev gjs libgtk-layer-shell-dev libgtk-3-dev libpulse-dev socat network-manager-dev libgnome-bluetooth-3.0-dev
+```
+
+```bash
 # clone
 git clone --recursive https://github.com/Aylur/ags.git
 cd ags
