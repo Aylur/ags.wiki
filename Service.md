@@ -195,6 +195,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `internet`: `"connected"|"connecting"|"disconnected"`
 * `enabled`: `boolean`
 * `accessPoints`: `AccessPoint`
+* `state`: `string`: [NM.DeviceState](https://gjs-docs.gnome.org/nm10~1.0/nm.devicestate) as lowercase string
 #### methods
 * `scan`: `() => void`
 ### AccessPoint
@@ -208,6 +209,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 ### Wired
 * `internet`: `"connected"|"connecting"|"disconnected"`
 * `state`: `"enabled"|"disabled"|"unknown"`
+* `state`: `string`: [NM.DeviceState](https://gjs-docs.gnome.org/nm10~1.0/nm.devicestate) as lowercase string
 
 # Notifications
 ## signals
