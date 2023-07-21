@@ -1,12 +1,6 @@
 # From source
 
-## Dependencies
-* nodejs or typescript
-* gjs
-* gtk3
-* gtk-layer-shell
-
-## Optional
+## Optional dependencies
 * socat (Hyprland)
 * gnome-bluetooth-3.0 (Bluetooth)
 * upower (Battery)
@@ -28,7 +22,7 @@ sudo dnf install nodejs meson gjs-devel gtk3-devel gtk-layer-shell socat gnome-b
 # clone
 git clone --recursive https://github.com/Aylur/ags.git
 cd ags
-npm install # this install typescript locally
+npm install
 
 # build and install
 meson setup build
