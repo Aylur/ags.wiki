@@ -24,6 +24,14 @@ sudo apt install npm node-typescript meson libgjs-dev gjs libgtk-layer-shell-dev
 ```
 
 ```bash
+# Nix
+nix profile install github:Aylur/ags
+
+# or try it without installing
+nix run github:Aylur/ags
+```
+
+```bash
 # clone
 git clone --recursive https://github.com/Aylur/ags.git
 cd ags
