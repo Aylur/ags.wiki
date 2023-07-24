@@ -6,7 +6,7 @@
 const stdoutContent = ags.Utils.exec('notify-send "Hi Mom"'); // returns string
 
 // or if you want something in bash you need to pass an array of strings
-const pipedCommand = ags.Utils.exec(['bash', '-c', "uptime | awk '{print $3}' | tr ',' ' '"]);
+const pipedCommand = ags.Utils.exec(`bash -c "uptime | awk '{print $3}' | tr ',' ' '"`);
 ```
 
 ### Asynchronously
@@ -18,6 +18,20 @@ function onSuccess(output, proc) {
 }
 function onFailure(output, proc) {}
 ags.Utils.execAsync('some command', onSuccess, onFailure);
+
+// while exec takes a a string execAsync actually takes an array
+// you can still pass a string, but it gets split into an array by whitespace
+// for example, this is invalid
+ags.Utils.execAsync('date "+%H:%M:%S %b %e."', date => {});
+
+// this is the correct way
+ags.Utils.execAsync(["date", "+%H:%M:%S %b %e."], date => {});
+```
+Both `exec` and `execAsync` launches the given binary on its own, meaning if you want to use `|` pipes or any other shell operator then launch it with bash like seen above.
+
+Their output will also have newline at the end, if don't need it do
+```js
+const something = ags.Utils.exec('some-command-with-output').trim();
 ```
 
 # Writing and reading files
