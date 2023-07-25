@@ -14,6 +14,7 @@
 | margin | number[] or number | 0 | Corresponds to CSS notation, e.g `[0, 6]` would have 0 margin on the top and bottom and would have 6 on the right and left, while `6` would have 6 on all sides.
 | monitor | number | | Which monitor to show the window on. If it is left undefined the window will show on the currently focused monitor.
 | popup | boolean | false | This makes the window not show by default but only when it is explicitly opened. If it is set to `true` pressing `ESC` while the window has focus will close it.
+| setup | function | | a function which gets called with the window as the only argument.
 
 # Example
 A bar on the top of the screen as an example.
