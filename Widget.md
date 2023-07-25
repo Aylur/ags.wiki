@@ -226,7 +226,7 @@ const box = {
 
 # Basic Widgets
 
-Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a **subprocess**, if it is a function, that function gets called with the widget as the only parameter.
+Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a **subprocess asynchronously**, if it is a function, that function gets called with the widget as the first parameter.
 
 Now I am going to assume you are not familiar with programming, so here is a disclaimer.
 ```js
@@ -405,11 +405,11 @@ const workspaceProgress = {
 | min | number | 0 | Min value. |
 | max | number | 1 | Max value. |
 | drawValue | boolean | false | Draws its value on the screen. |
-| onChange | Command | | If Command is a string "{}" placeholder will get swapped with the value, and if Command is a function it will get called with the value as its only parameter instead of the widget. |
+| onChange | Command | | If onChange is a string "{}" placeholder will get swapped with the value, and if onChange is a function it will get called with the value as its second parameter. |
 
 ### switch
 
 | Property | Type |
 |----------|------|
 | active | boolean
-| onActive | Command
+| onActivate | Command
