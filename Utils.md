@@ -27,7 +27,12 @@ ags.Utils.execAsync('date "+%H:%M:%S %b %e."', date => {});
 // this is the correct way
 ags.Utils.execAsync(["date", "+%H:%M:%S %b %e."], date => {});
 ```
-Both `exec` and `execAsync` launches the given binary on its own, meaning if you want to use `|` pipes or any other shell operator then launch it with bash like seen above.
+Both `exec` and `execAsync` launches the given binary on its own, meaning if you want to use `|` pipes or any other shell operator then launch it with bash.
+
+```js
+ags.Utils.execAsync(['bash', '-c', ['something | something && something']);
+ags.Utils.exec('bash -c "something | something && something"');
+```
 
 Their output will also have newline at the end, if don't need it do
 ```js
