@@ -1,20 +1,20 @@
 A Service is essentially a singleton [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject.object). 
 ```js
 // imperatively
-const widget1 = ags.Widget({/* some widget */});
+const widget1 = ags.Widget({/* some widget */ });
 // you need to handle the disconnection
 const id = Service.instance.connect('changed', () => {
-  // do something
+    // do something
 });
 
 // using connections property
 const widget2 = ags.Widget({
-	connections: [
-		// disconnection is handled when the widget gets destroyed
-	    [Service, widget => {
-			// do something
-	    }, 'changed'],
-	],
+    connections: [
+        // disconnection is handled when the widget gets destroyed
+        [Service, widget => {
+            // do something
+        }, 'changed'],
+    ],
 });
 ```
 
@@ -27,28 +27,28 @@ The easiest way to explain it is just to show the source code.
 ```typescript
 class Service extends GObject.Object {
     static {
-	    // every subclass derived from GObject.Object has to register
+        // every subclass derived from GObject.Object has to register
         GObject.registerClass({
             Signals: { 'changed': {} },
         }, this);
     }
 
-	// this is a dumbed down verison of registerClass,
-	// that only lets define signals
-	// and their emitted values using strings instead of GObject.TYPE_TYPE
+    // this is a dumbed down verison of registerClass,
+    // that only lets define signals
+    // and their emitted values using strings instead of GObject.TYPE_TYPE
     static register(service: any, signals?: { [signal: string]: string[] }) {
         const Signals: {
             [signal: string]: { param_types: GObject.GType<unknown>[] }
         } = {};
 
-		// you don't have to understand this
-		// check the example below
+        // you don't have to understand this
+        // check the example below
         if (signals) {
             Object.keys(signals).forEach(signal =>
                 Signals[signal] = {
                     param_types: signals[signal].map(t =>
-	                    GObject[`TYPE_${t.toUpperCase()}`]
-	                ),
+                        GObject[`TYPE_${t.toUpperCase()}`]
+                    ),
                 },
             );
         }
@@ -56,14 +56,14 @@ class Service extends GObject.Object {
         GObject.registerClass({ Signals }, service);
     }
 
-	// this just sets ags.Service[name] to have access to it globally
+    // this just sets ags.Service[name] to have access to it globally
     static export(api: any, name: string) {
         (Service as { [key: string]: any })[name] = api;
     }
 
-	// this is what gets called from a widget's connections prop
-	// to have a different default event instead of 'changed'
-	// you can overwrite it in the subclass
+    // this is what gets called from a widget's connections prop
+    // to have a different default event instead of 'changed'
+    // you can overwrite it in the subclass
     connectWidget(widget: Gtk.Widget, callback: (widget: Gtk.Widget, ...args: any[]) => void, event = 'changed') {
         ags.Utils.connect(this, widget, callback, event);
     }
@@ -75,24 +75,24 @@ Here is an example Service for `brightnessctl`
 // the service class itself
 class BrightnessService extends Service {
     static {
-	    Service.register(this, {
-			// 'name-of-signal': [type as a string from GObject.TYPE_<type>],
-			
-			// example
-		    'screen': ['float'],
-	    });
-	}
+        Service.register(this, {
+            // 'name-of-signal': [type as a string from GObject.TYPE_<type>],
+
+            // example
+            'screen': ['float'],
+        });
+    }
 
     _screen = 0;
-    
+
     get screen() { return this._screen; }
 
     set screen(percent) {
         if (percent < 0)
-            percent = 0;
+        percent = 0;
 
         if (percent > 1)
-            percent = 1;
+        percent = 1;
 
         execAsync(`brightnessctl s ${percent * 100}% -q`, () => {
             this._screen = percent;
@@ -104,31 +104,31 @@ class BrightnessService extends Service {
     constructor() {
         super();
 
-		const current = Number(exec('brightnessctl g'));
-		const max = Number(exec('brightnessctl m'));
+        const current = Number(exec('brightnessctl g'));
+        const max = Number(exec('brightnessctl m'));
         this._screen = current / max;
     }
 
-	// overwriting connectWidget method, let's you
-	// change the default event 
-	connectWidget(widget, callback, event = 'screen') {
+    // overwriting connectWidget method, let's you
+    // change the default event 
+    connectWidget(widget, callback, event = 'screen') {
         ags.Utils.connect(this, widget, callback, event);
     }
 }
 
 // to make it readable, let's organize the interface in another class
 class Brightness {
-	// makes it accessible from ags.Service.Brightness globally
+    // makes it accessible from ags.Service.Brightness globally
     static { Service.export(this, 'Brightness'); }
 
-	// to make it work with a widget's connections prop
-	// make sure it has an instance property which should be
-	// the singleton instance of the service
+    // to make it work with a widget's connections prop
+    // make sure it has an instance property which should be
+    // the singleton instance of the service
     static instance = new BrightnessService();
 
-	// this is not necessary, but
-	// Brightness.screen looks better than
-	// Brightness.instance.screen
+    // this is not necessary, but
+    // Brightness.screen looks better than
+    // Brightness.instance.screen
     static get screen() { return Brightness.instance.screen; }
     static set screen(value) { Brightness.instance.screen = value; }
 }
