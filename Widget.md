@@ -1,4 +1,4 @@
-[list of builtin widgets]()
+### [list of basic widgets](https://github.com/Aylur/ags/wiki/Basic-Widgets)
 
 A widget can be one of
 * `string` which is just a short hand for `{ type: "label", label: "string" }`
