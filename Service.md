@@ -18,7 +18,7 @@ const widget2 = ags.Widget({
 });
 ```
 
-## [Builtin Services]()
+### [Builtin Services](https://github.com/Aylur/ags/wiki/Builtin-Services)
 Builtin Services will only be constructed if something accesses their instances. This means for example that the Notification Daemon will not run until something connects to it.
 
 ## Writing custom Services
