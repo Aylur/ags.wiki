@@ -1,5 +1,4 @@
 Prerequisites: JavaScript.
-
 # Config
 
 When you start `ags`, it will try to get one `js object` which is the whole config. Even if you mutate this object after initialization, the config **will not be reloaded**.
