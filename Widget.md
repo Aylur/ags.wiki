@@ -46,11 +46,11 @@ const complex = {
 
 // or you can use the setup prop
 const withSetup = {
-    type: 'some-widget',
-    setup: widget => {
-        // imperatively
-        // you can do anything with the widget here
-    },
+  type: 'some-widget',
+  setup: widget => {
+    // imperatively
+    // you can do anything with the widget here
+  },
 };
 ```
 
@@ -76,15 +76,15 @@ const myLabel1 = ags.Widget({
 const nameOfYourType = ({ prop1, prop2 }) => Widget({
   type: 'label',
   label: prop1+' '+prop2,
-  className: 'my-type',
+  className: 'my-label-type',
 });
 
 const myLabel2 = ags.Widget({
   type: () => nameOfYourType({
-	prop1: 'hello',
-	prop2: 'mom',
+    prop1: 'hello',
+    prop2: 'mom',
   }),
-  className: 'my-type',
+  className: 'second-class-name',
 });
 ```
 
@@ -131,10 +131,11 @@ const myLabelDeclarative = {
   // no need to initalize it with the label property
   label: Hyprland.active.client, // unnecessary
 
-  // connections sets up the connect, disconnect and calls the function once
+  // connections sets up the connect, disconnect and calls the function
   connections: [
     // [Service, callback, event] event is 'changed' by default
     [Hyprland, label => {
+      // this gets run whenever Hyprland signals
       label.label = Hyprland.active.client;
     }, 'changed'],
   ],
@@ -153,7 +154,7 @@ const myButton = {
 // [number, callback] is also valid
 const clock = {
   type: 'label',
-  // will run every second
+  // will run immediately upon construction and every second
   connections: [[1000, label => label.label = exec('date')]],
 };
 
@@ -223,4 +224,26 @@ const box = {
     }],
   ],
 };
+```
+
+## Setting styles and classNames dynamically
+```js
+// ags.Widget also sets two util functions
+// toggleClassName(className: string, condition = true) => void;
+const button1 = ags.Widget({
+  type: 'button',
+  setup: button => {
+    const someCondition = true;
+    button.toggleClassName('my-button', someCondition);
+  },
+});
+
+// setStyle(css: string) => void
+const button2 = ags.Widget({
+  type: 'button',
+  setup: button => {
+    // will reset previous styles
+    button.setStyle('background-color: red;');
+  },
+});
 ```
