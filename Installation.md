@@ -10,17 +10,17 @@
 
 ```bash
 # Arch
-sudo pacman -S npm meson gjs gtk3 gtk-layer-shell socat gnome-bluetooth-3.0 upower networkmanager gobject-introspection
+sudo pacman -S typescript npm meson gjs gtk3 gtk-layer-shell socat gnome-bluetooth-3.0 upower networkmanager gobject-introspection
 ```
 
 ```bash
 # Fedora
-sudo dnf install npm meson gjs-devel gtk3-devel gtk-layer-shell socat gnome-bluetooth upower NetworkManager pulseaudio-libs-devel
+sudo dnf install typescript npm meson gjs-devel gtk3-devel gtk-layer-shell socat gnome-bluetooth upower NetworkManager pulseaudio-libs-devel
 ```
 
 ```bash
 # Ubuntu
-sudo apt install npm meson libgjs-dev gjs libgtk-layer-shell-dev libgtk-3-dev libpulse-dev socat network-manager-dev libgnome-bluetooth-3.0-dev
+sudo apt install node-typescript npm meson libgjs-dev gjs libgtk-layer-shell-dev libgtk-3-dev libpulse-dev socat network-manager-dev libgnome-bluetooth-3.0-dev
 ```
 
 ```bash
