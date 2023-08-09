@@ -35,4 +35,4 @@ Only mandatory field is `windows` everything else is optional
 | `notificationPopupTimeout` | how long should a notification be flagged for popup
 | `stackTraceOnError` | self explanatory, not very useful though, at least not when working on the config
 | `style` | path to a css file.
-| `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/Windows).
+| `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/window).
