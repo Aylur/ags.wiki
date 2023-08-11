@@ -39,6 +39,10 @@ const button = {
 | child | Widget |
 | onClick | Command |
 | onSecondaryClick | Command |
+| onMiddleClick | Command |
+| onClickRelease | Command |
+| onSecondaryClickRelease | Command |
+| onMiddleClickRelease | Command |
 | onScrollUp | Command |
 | onScrollDown | Command |
 
@@ -94,7 +98,10 @@ const dynamicWidget = ({
 | onClick | Command |
 | onSecondaryClick | Command |
 | onMiddleClick | Command |
-| onHover | Command |
+| onClickRelease | Command |
+| onSecondaryClickRelease | Command |
+| onMiddleClickRelease | Command |
+| onHoverRelease | Command |
 | onHoverLost | Command |
 | onScrollUp | Command |
 | onScrollDown | Command |
@@ -222,3 +229,31 @@ const stack = {
 | modal | boolean | true | if set to true, it hides the popover when a click occurs outside of it
 | pointingTo | `{ x: number, y: number, width: number, height: number}` | | relative to the widget that the popover is attached to 
 
+### menu
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| children | Widget | | a child can only be a menuitem
+| yOffset | number | 0
+| xOffset | number | 0 
+| onPopup | Command | | popped-up signal on Gtk.Menu
+| onMoveScroll | Command | | move-scrool signal on Gtk.Menu
+| attachTo | Gtk.Widget | |
+```js
+// to have a menu popup on click
+const button = {
+  type = 'button',
+  onClick: (_, event) => Widget({
+	  type: 'menu',
+  }).popup_at_pointer(event),
+};
+```
+
+### menuitem
+| Property | Type | Description |
+|----------|------|-------------|
+| child | Widget |
+| submenu | Widget | a submenu can only be a menu
+| onActivate | Command
+| onSelect | Command
+| onDeselect | Command
+| attachTo | Gtk.Widget
