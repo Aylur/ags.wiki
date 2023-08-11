@@ -101,7 +101,7 @@ const dynamicWidget = ({
 | onClickRelease | Command |
 | onSecondaryClickRelease | Command |
 | onMiddleClickRelease | Command |
-| onHoverRelease | Command |
+| onHover | Command |
 | onHoverLost | Command |
 | onScrollUp | Command |
 | onScrollDown | Command |
