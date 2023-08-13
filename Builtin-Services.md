@@ -71,37 +71,20 @@
 # Hyprland
 ## signals
 * `changed`
-* `urgent-window`: `(windowaddress: int)`
-* `keyboard-layout`: `(keyboardname: string, layoutname: string)`
+* `urgent-window`: `windowaddress: int`
+* `keyboard-layout`: `keyboardname: string, layoutname: string`
+* `submap`: `name: string`
 ## properties
 * `active`: `Active`
-* `monitors`: `Map<name, Monitor>`
-* `workspaces`: `Map<id, Workspace>`
-* `clients`: `Map<address, Client>`
+* `monitors`: `Map<string, Monitor>` Monitor is the object you would get with `hyprctl monitors -j` mapped by monitor name
+* `workspaces`: `Map<number, Workspace>` Workspace is the object you would get with `hyprctl workspaces -j` mapped by workspace id
+* `clients`: `Map<string, Client>` Client is the object you would get with `hyprctl clients -j` mapped by client address
 ## methods
-* `HyprctlGet`: `(string) => object`
+* `HyprctlGet`: `(string) => object` this is just a util function to run `hyprctl -j <string>` that returns the parsed json object
 ### Active
 * `client`: `{ address: string, title: string, class: string }`
-* `monitor`: `string`
+* `monitor`: `string` name of the monitor
 * `workspace`: `{ id: number, name: string }`
-### Monitor
-* `id`: `monitor`
-* `name`: `string`
-* `focused`: `boolean`
-* `activeWorkspace`: `{ id: number, name: string }`
-### Workspace
-* `id`: `number`
-* `name`: `string`
-* `windows`: `number` number of clients on this workspace
-* `monitor`: `string` name of monitor
-### Client
-* `address`: `string`
-* `pid`: `number`
-* `workspace`: `{ id: number, name: string }`
-* `monitor`: `number` id of monitor
-* `class`: `string`
-* `title`: `string`
-* `floating`: `boolean`
 
 ---
 # Mpris
