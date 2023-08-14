@@ -29,12 +29,28 @@ Both `exec` and `execAsync` launches the given binary on its own, meaning if you
 ```js
 ags.Utils.execAsync(['bash', '-c', ['something | something && something']);
 ags.Utils.exec('bash -c "something | something && something"');
+
+```
+# Running external scripts
+```js
+// this would be the equivalent to deflisten in eww
+// takes three arguments, returns nothing
+ags.Utils.subprocess(
+  ['bash', '-c', 'path-to-bash-script'], // command to run, in an array just like execAsync
+  (output) => print(output), // callback when the program outputs something to stdout
+  (err) => logError(err), // callback on error
+);
 ```
 
 # Writing and reading files
 ```js
-// returns a string
-const contents = ags.Utils.readFile('path-to-file'); 
+// synchronous, returns a string
+const contents = ags.Utils.readFile('path-to-file');
+
+// asynchronous, returns a Promise
+ags.Utils.readFileAsync('path-to-file')
+  .then(content => print('contents of the file: ' + content))
+  .catch(logError);
 
 // asynchronous, returns a Promise
 ags.Utils.writeFile('Contents: Hi Mom', 'path-to-file')
