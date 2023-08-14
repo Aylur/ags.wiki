@@ -76,7 +76,7 @@
 * `submap`: `name: string`
 ## properties
 * `active`: `Active`
-* `monitors`: `Map<string, Monitor>` Monitor is the object you would get with `hyprctl monitors -j` mapped by monitor name
+* `monitors`: `Map<number, Monitor>` Monitor is the object you would get with `hyprctl monitors -j` mapped by monitor id
 * `workspaces`: `Map<number, Workspace>` Workspace is the object you would get with `hyprctl workspaces -j` mapped by workspace id
 * `clients`: `Map<string, Client>` Client is the object you would get with `hyprctl clients -j` mapped by client address
 ## methods
