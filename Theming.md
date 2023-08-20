@@ -20,8 +20,8 @@ const css = ags.App.configDir + '/style.css';
 // make sure sassc is installed on your system
 ags.Utils.exec(`sassc ${scss} ${css}`);
 
-export config {
-	style: css,
-	windows: [ /* */ ]
+export default {
+    style: css,
+    windows: [ /* */ ]
 }
 ```
