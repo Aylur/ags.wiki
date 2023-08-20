@@ -7,21 +7,21 @@ In other words, `config.js` gets executed like a shell script.
 // example content of ~/.config/ags/config.js
 
 const exampleWindow = ags.Widget.Window({
-  name: 'example-window',
-  child: ags.Widget.Label({
-    label: 'example-content',
-  }),
+    name: 'example-window',
+    child: ags.Widget.Label({
+        label: 'example-content',
+    }),
 });
 
 export default {
-  closeWindowDelay: {
-    'window-name': 500, // milliseconds
-  },
-  notificationPopupTimeout: 5000, // milliseconds
-  style: ags.App.configDir + '/style.css',
-  windows: [
-	exampleWindow,
-  ],
+    closeWindowDelay: {
+        'window-name': 500, // milliseconds
+    },
+    notificationPopupTimeout: 5000, // milliseconds
+    style: ags.App.configDir + '/style.css',
+    windows: [
+        exampleWindow,
+    ],
 };
 ```
 
