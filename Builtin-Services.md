@@ -71,14 +71,9 @@
 # Hyprland
 ## signals
 * `changed`
-<<<<<<< HEAD:Builtin-Services.md
 * `urgent-window`: `windowaddress: int`
 * `keyboard-layout`: `keyboardname: string, layoutname: string`
 * `submap`: `name: string`
-=======
-* `urgent-window`: `(windowaddress: string)`
-* `keyboard-layout`: `(keyboardname: string, layoutname: string)`
->>>>>>> 1256968 (v1):Builtin Services.md
 ## properties
 * `active`: `Active`
 * `monitors`: `Map<number, Monitor>` Monitor is the object you would get with `hyprctl monitors -j` mapped by monitor id
