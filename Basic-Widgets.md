@@ -40,7 +40,7 @@ subclass of [Gtk.Window](https://gjs-docs.gnome.org/gtk30~3.0/gtk.window)
 | exclusive | boolean | Tells the window manager to leave space for the window and not tile other windows over it.
 | focusable | boolean | Useful if you have an `entry` or other widgets that require user input.
 | layer | string | Valid values are `"overlay"`, `"top"`, `"bottom"`, `"background"`. It is `"top"` by default.
-| margins | number[] | Corresponds to CSS notation, e.g `[0, 6]` would have 0 margin on the top and bottom and would have 6 on the right and left.
+| margin | number[] | Corresponds to CSS notation, e.g `[0, 6]` would have 0 margin on the top and bottom and would have 6 on the right and left.
 | monitor | number | Which monitor to show the window on. If it is left undefined the window will show on the currently focused monitor.
 | popup | boolean | This makes the window not show by default but only when it is explicitly opened. If it is set to `true` pressing `ESC` while the window has focus will close it.
 
