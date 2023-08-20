@@ -12,7 +12,7 @@ const widget = ags.Widget({
 // you can also connect directly to the instance
 // but you need to handle the disconnection yourself
 SomeService.instance.connect('changed', () => {
-	// do something
+    // do something
 });
 ```
 
@@ -61,15 +61,15 @@ class Service extends GObject.Object {
     // to have a different default event instead of 'changed'
     // you can overwrite it in the subclass
     connectWidget(
-	    widget: Gtk.Widget,
-	    callback: (widget: Gtk.Widget, ...args: any[]) => void,
-	    event = 'changed'
-	) {
-	    const id = this.connect(
-	        event, (_, ...args: any[]) => callback(widget, ...args));
-	
-	    widget.connect('destroy', () => this.disconnect(id));
-	    timeout(10, () => callback(widget));
+        widget: Gtk.Widget,
+        callback: (widget: Gtk.Widget, ...args: any[]) => void,
+        event = 'changed'
+    ) {
+        const id = this.connect(
+            event, (_, ...args: any[]) => callback(widget, ...args));
+
+        widget.connect('destroy', () => this.disconnect(id));
+        timeout(10, () => callback(widget));
     }
 }
 ```
