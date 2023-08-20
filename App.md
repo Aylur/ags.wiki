@@ -23,11 +23,11 @@ ags.App.instance.connect('window-toggled', (_app, windowName, visible) => {
 });
 
 const label = ags.Widget.Label({
-  connections: [
-    [ags.App, (label, windowName, visible) => {
-	  label.label = `${windowName} is ${visible ? 'visible' : 'not visible'}`;
-    }],
-  ],
+    connections: [
+        [ags.App, (label, windowName, visible) => {
+            label.label = `${windowName} is ${visible ? 'visible' : 'not visible'}`;
+        }],
+    ],
 });
 ```
 
