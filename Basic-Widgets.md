@@ -3,7 +3,7 @@ Let's define a custom type first. The `Command` type can be a `string` or a `fun
 If `Command` is a `string` then in the case of entry's `onChange`, `onAccept` and slider's `onChange` `"{}"` substring will get replaced with the widget's value
 ```js
 const slider = ags.Widget.Slider({
-  onChange: 'echo {}' // will print the value on stdout
+    onChange: 'echo {}' // will print the value on stdout
 });
 ```
 
@@ -11,21 +11,21 @@ Now I am going to assume you are not familiar with programming, so here is a dis
 ```js
 // let's say you want a button that opens a window
 const button = ags.Widget.Button({
-  child: ags.Widget.Label('Click Me'),
+    child: ags.Widget.Label('Click Me'),
 
-  // don't do this, as this will call this method when the widget gets created
-  onClicked: ags.App.toggleWindow('window-name'),
+    // don't do this, as this will call this method when the widget gets created
+    onClicked: ags.App.toggleWindow('window-name'),
 
-  // make it a callback method instead
-  onClicked: () => ags.App.toggleWindow('window-name'),
+    // make it a callback method instead
+    onClicked: () => ags.App.toggleWindow('window-name'),
 
-  // or with the function keyword
-  onClicked: function() { ags.App.toggleWindow('window-name'); },
+    // or with the function keyword
+    onClicked: function() { ags.App.toggleWindow('window-name'); },
 
-  // or
-  onClicked: 'ags toggle-window window-name',
-  onClicked: `ags run-js "ags.App.toggleWindow('window-name')"`,
-}
+    // or
+    onClicked: 'ags toggle-window window-name',
+    onClicked: `ags run-js "ags.App.toggleWindow('window-name')"`,
+});
 ```
 
 The properties listed are just the additional properties on top of their base Gtk.Widget classes. [Refer to the Gtk3 docs](https://gjs-docs.gnome.org/gtk30~3.0/) for the rest of them.
@@ -55,17 +55,17 @@ subclass of [Gtk.Box](https://gjs-docs.gnome.org/gtk30~3.0/gtk.box)
 ```js
 // set children dynamically
 const box = ags.Widget.Box({
-  connections: [
-    [SomeService, box => {
-      box.children = [
-        /* widgets */
-      ]
+    connections: [
+        [SomeService, box => {
+            box.children = [
+                /* widgets */
+            ]
 
-      // or if you want to add one child
-      box.add(/* widget */)
-      box.show_all();
-    }],
-  ],
+            // or if you want to add one child
+            box.add(/* widget */)
+            box.show_all();
+        }],
+    ],
 });
 ```
 
@@ -135,16 +135,16 @@ ags.Widget.Icon('dialog-information-symbolic')
 
 // if you don't set a size, it will be computed from css font-siz
 ags.Widget.Icon({
-	icon: 'dialog-information-symbolic',
-	style: 'font-size: 30px',
+    icon: 'dialog-information-symbolic',
+    style: 'font-size: 30px',
 });
 
 // NOTE:
 // setting the icon dynamically has a flicker currently
 // to fix it, use a forced size
 ags.Widget.Icon({
-	icon: 'dialog-information-symbolic',
-	size: 30,
+    icon: 'dialog-information-symbolic',
+    size: 30,
 });
 ```
 ### Label
@@ -211,15 +211,15 @@ subclass of [Gtk.Stack](https://gjs-docs.gnome.org/gtk30~3.0/gtk.stack)
 
 ```js
 const stack = ags.Widget.Stack({
-  items: [
-    ['child1', ags.Widget.Label('first child')],
-    ['child2', ags.Widget.Label('second child')],
-  ],
-  connections: [
-	[SomeService, stack => {
-		stack.shown = 'child2';
-	}],
-  ],
+    items: [
+        ['child1', ags.Widget.Label('first child')],
+        ['child2', ags.Widget.Label('second child')],
+    ],
+    connections: [
+        [SomeService, stack => {
+            stack.shown = 'child2';
+        }],
+    ],
 });
 ```
 
@@ -236,10 +236,10 @@ subclass of [Gtk.Menu](https://gjs-docs.gnome.org/gtk30~3.0/gtk.menu)
 ```js
 // to have a menu popup on click
 const button = ags.Widget.Button({
-  child: Label('click to open menu'),
-  onClicked: (_, event) => ags.Widget.Menu({
-	// props
-  }).popup_at_pointer(event),
+    child: Label('click to open menu'),
+    onClicked: (_, event) => ags.Widget.Menu({
+        // props
+    }).popup_at_pointer(event),
 });
 ```
 
