@@ -1,8 +1,10 @@
-## Small bar example
-
-You can find a [small example here](https://github.com/Aylur/ags/tree/main/example)
+## [Simple Bar example](https://github.com/Aylur/ags/tree/main/example/simple-bar)
 
 ![example](https://github.com/Aylur/ags/assets/104676705/d5781185-5383-4bae-8f5f-8cbec8e9352a)
+
+## [Notification Center example](https://github.com/Aylur/ags/tree/main/example/notification-center)
+
+![2023-08-20_19-23-31](https://github.com/Aylur/ags/assets/104676705/4320ef98-711e-40db-93cb-0338ade0f68f)
 
 ## Other widget examples
 
