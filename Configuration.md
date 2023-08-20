@@ -32,4 +32,4 @@ export default {
 | `closeWindowDelay` | delays the closing of a window, this is useful for making animations with a revealer
 | `notificationPopupTimeout` | how long should a notification be flagged for popup
 | `style` | path to a css file.
-| `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/widget#Window).
+| `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/Basic-Widgets#window).
