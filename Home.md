@@ -6,8 +6,7 @@
 * [Examples](https://github.com/Aylur/ags/wiki/examples)
 
 # Docs
-* [Window](https://github.com/Aylur/ags/wiki/window)
-* [Widget](https://github.com/Aylur/ags/wiki/widget)
+* [Widgets](https://github.com/Aylur/ags/wiki/widget)
 * [Utils](https://github.com/Aylur/ags/wiki/utils)
 * [Service](https://github.com/Aylur/ags/wiki/service)
 * [App](https://github.com/Aylur/ags/wiki/app)

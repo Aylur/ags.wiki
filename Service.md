@@ -1,20 +1,18 @@
 A Service is essentially a singleton [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject.object). 
 ```js
-// imperatively
-const widget1 = ags.Widget({/* some widget */ });
-// you need to handle the disconnection
-const id = Service.instance.connect('changed', () => {
-    // do something
-});
-
-// using connections property
-const widget2 = ags.Widget({
+const widget = ags.Widget({
     connections: [
         // disconnection is handled when the widget gets destroyed
-        [Service, widget => {
+        [SomeService, widget => {
             // do something
         }, 'changed'],
     ],
+});
+
+// you can also connect directly to the instance
+// but you need to handle the disconnection yourself
+SomeService.instance.connect('changed', () => {
+	// do something
 });
 ```
 
@@ -41,8 +39,6 @@ class Service extends GObject.Object {
             [signal: string]: { param_types: GObject.GType<unknown>[] }
         } = {};
 
-        // you don't have to understand this
-        // check the example below
         if (signals) {
             Object.keys(signals).forEach(signal =>
                 Signals[signal] = {
@@ -64,8 +60,16 @@ class Service extends GObject.Object {
     // this is what gets called from a widget's connections prop
     // to have a different default event instead of 'changed'
     // you can overwrite it in the subclass
-    connectWidget(widget: Gtk.Widget, callback: (widget: Gtk.Widget, ...args: any[]) => void, event = 'changed') {
-        ags.Utils.connect(this, widget, callback, event);
+    connectWidget(
+	    widget: Gtk.Widget,
+	    callback: (widget: Gtk.Widget, ...args: any[]) => void,
+	    event = 'changed'
+	) {
+	    const id = this.connect(
+	        event, (_, ...args: any[]) => callback(widget, ...args));
+	
+	    widget.connect('destroy', () => this.disconnect(id));
+	    timeout(10, () => callback(widget));
     }
 }
 ```
@@ -103,16 +107,15 @@ class BrightnessService extends Service {
 
     constructor() {
         super();
-
         const current = Number(exec('brightnessctl g'));
         const max = Number(exec('brightnessctl m'));
         this._screen = current / max;
     }
 
     // overwriting connectWidget method, let's you
-    // change the default event 
+    // change the default event that widgets connect to
     connectWidget(widget, callback, event = 'screen') {
-        ags.Utils.connect(this, widget, callback, event);
+		super.connectWidget(widget, callback, event);
     }
 }
 

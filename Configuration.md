@@ -1,38 +1,35 @@
-Prerequisites: JavaScript.
-# Config
+Prerequisites: JavaScript
 
-When you start `ags`, it will try to get one `js object` which is the whole config. Even if you mutate this object after initialization, the config **will not be reloaded**.
-This object should be defined in `$HOME/.config/ags/config.js`.
+When you start `ags`, it will try to `import` the `default` `export` from a module which defaults to `~/.config/ags/config.js`. Even if you mutate this object after initialization, the config **will not be reloaded**.
+In other words, `config.js` gets executed like a shell script.
 
 ```js
-// config.js
-var config = {
-  baseIconSize: 18,
+// example content of ~/.config/ags/config.js
+
+const exampleWindow = ags.Widget.Window({
+  name: 'example-window',
+  child: ags.Widget.Label({
+    label: 'example-content',
+  }),
+});
+
+export default {
   closeWindowDelay: {
     'window-name': 500, // milliseconds
   },
-  exitOnError: false,
   notificationPopupTimeout: 5000, // milliseconds
-  stackTraceOnError: false,
-  style: '/home/username/.config/ags/style.css',
+  style: ags.App.configDir + '/style.css',
   windows: [
-    /* Window definitions go here */
-  ]
-}
+	exampleWindow,
+  ],
+};
 ```
 
-You can write anything in this file, all that matters is that there is a `config` variable with the `var` keyword. You should only define things with `var` if it is meant to be exported, otherwise use `const` or `let`. You can read more about GJS's module system in [GJS guide](https://gjs.guide/guides/gjs/intro.html#imports-and-modules)
-
-## The config object
-
-Only mandatory field is `windows` everything else is optional
+## The exported config object
 
 | Field | Description |
 |-------|-------------|
-| `baseIconSize` | the default size value for Icon widgets
 | `closeWindowDelay` | delays the closing of a window, this is useful for making animations with a revealer
-| `exitOnError` | self explanatory, this is useful if some error is not apparent
 | `notificationPopupTimeout` | how long should a notification be flagged for popup
-| `stackTraceOnError` | self explanatory, not very useful though, at least not when working on the config
 | `style` | path to a css file.
-| `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/window).
+| `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/widget#Window).

@@ -3,16 +3,18 @@
 ### Synchronously
 ```js
 // this is synchronous, meaning it will block the shell
-const stdoutContent = ags.Utils.exec('notify-send "Hi Mom"'); // returns string
+const echo = ags.Utils.exec('echo "Hi Mom"'); // returns string
+console.log(echo) // logs "Hi Mom"
 
 // or if you want something in bash you need to pass an array of strings
-const pipedCommand = ags.Utils.exec(`bash -c "uptime | awk '{print $3}' | tr ',' ' '"`);
+const uptime = ags.Utils.exec(`bash -c "uptime | awk '{print $3}' | tr ',' ' '"`);
+console.log(uptime)
 ```
 
 ### Asynchronously
 ```js
 // execAsync is a Promise
-ags.Utils.execAsync('some command')
+ags.Utils.execAsync(['echo', 'Hi Mom'])
   .then(out => print(out))
   .catch(err => print(err));
 
@@ -60,17 +62,38 @@ ags.Utils.writeFile('Contents: Hi Mom', 'path-to-file')
 
 # Timeout and Interval
 ```js
-// setTimeout and setInterval JavaScript functions are not what you would except in gjs
+// setTimeout and setInterval JavaScript functions
+// are not what you would except them to be in gjs
 ags.Utils.timeout(1000, () => {
   /* runs with a second delay */
 });
 
-const widget = ags.Utils.interval(1000, () => {
-  // runs immediately and once every second
-  // until the widget is destroyed
-}, Gtk.Widget);
-
+// widget argument is optional
 const id = ags.Utils.interval(1000, () => {
-  // runs until GLib.source_remove(id) is called
-});
+  // runs immediately and once every second
+  // until the widget is destroyed or
+  // until GLib.source_remove(id) is called
+}, widget);
+```
+
+# Lookup an Icon name
+```js
+const icon = ags.Utils.lookUpIcon('dialog-information-symbolic');
+if (icon)
+	// icon is the corresponding Gtk.IconInfo
+else
+	// null if it wasn't found in the current Icon Theme
+```
+
+# Running external scripts
+This would be the equivalent to `deflisten` in *Eww*
+```js
+const proc = ags.Utils.subprocess(
+  ['bash', '-c', 'path-to-bash-script'], // command to run, in an array just like execAsync
+  (output) => print(output), // callback when the program outputs something to stdout
+  (err) => logError(err), // callback on error
+);
+
+// if you want to kill the process
+proc.force_exit();
 ```
