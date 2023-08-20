@@ -91,15 +91,15 @@ const { Button, Label } = ags.Widget;
 
 // let's make a button that counts the times it was clicked
 const CounterButton = () => {
-	let count = 0;
-	
-	return Button({
-		child: Label(`${count}`),
-		onClicked: button => {
-			count++;
-			button.child.label = `${count}`;
-		},
-	});
+    let count = 0;
+
+    return Button({
+        child: Label(`${count}`),
+        onClicked: button => {
+            count++;
+            button.child.label = `${count}`;
+        },
+    });
 };
 
 // then you can use it by calling it
@@ -107,27 +107,27 @@ const counter1 = CounterButton();
 
 // using properties
 const counter2 = Button({
-	properties: [
-		['count', 0],
-	],
-	child: Label('0'),
-	onClicked: button => {
-		button._count++;
-		button.child.label = `${button._count}`;
-	},
-})
+    properties: [
+        ['count', 0],
+    ],
+    child: Label('0'),
+    onClicked: button => {
+        button._count++;
+        button.child.label = `${button._count}`;
+    },
+});
 
 // you can set any property on any object, that is the beauty of JavaScript
 // but make sure that the property you are trying to set is not something
 // predefined for Gtk.Widget like Gtk.Label's label property
 // prefixing with an underscore is good practice to avoid conflicts
 const label = Label({
-	// this is label._label
-	properties: [
-	    ['label', 'hi mom'],
-	],
-	// this is label.label
-	label: 'hi mom',
+    // this is label._label
+    properties: [
+        ['label', 'hi mom'],
+    ],
+    // this is label.label
+    label: 'hi mom',
 });
 ```
 
@@ -138,16 +138,16 @@ const label = Label({
 const { Gtk } = imports.gi;
 
 const calendar1 = ags.Widget({
-	type: Gtk.Calendar,
-	showDayNames: false,
-	showHeading: true,
-	connections: [/* */]
+    type: Gtk.Calendar,
+    showDayNames: false,
+    showHeading: true,
+    connections: [/* */]
 });
 
 // if you don't need additional things like connections, you can simply
 const calendar2 = new Gtk.Calendar({
-	showDayNames: false,
-	showHeading: true,
+    showDayNames: false,
+    showHeading: true,
 });
 ```
 
@@ -157,17 +157,17 @@ const calendar2 = new Gtk.Calendar({
 // also do something imperatively
 
 const nested = ags.Widget.Box({
-	children: [
-		Label('nested example'),
-		ags.Widget({
-			type: Gtk.SpinButton,
-			setup: widget => {
-				// range can be only set like this
-				widget.set_range(0, 100);
-				widget.set_increments(1, 5);
-			},
-		}),
-	],
+    children: [
+        Label('nested example'),
+        ags.Widget({
+            type: Gtk.SpinButton,
+            setup: widget => {
+                // range can be only set like this
+                widget.set_range(0, 100);
+                widget.set_increments(1, 5);
+            },
+        }),
+    ],
 });
 ```
 
@@ -221,8 +221,8 @@ const CounterButton = ({ color = 'aqua', ...rest }) => Button({
 
 // then simply call it
 const button = CounterButton({
-	color: 'blue',
-	className: 'my-widget',
+    color: 'blue',
+    className: 'my-widget',
 });
 ```
 
@@ -230,7 +230,7 @@ const button = CounterButton({
 ```js
 // in someFile.js
 export function MyFunction() {
-	console.log('hello');
+    console.log('hello');
 }
 
 export const someVar = 10;
