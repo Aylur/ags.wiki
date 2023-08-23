@@ -16,3 +16,6 @@ these are useful if you want to implement something more complicated
 * [GJS guide](https://gjs.guide/)
 * [GJS docs](https://gjs-docs.gnome.org/)
 * [GTK3 docs](https://docs.gtk.org/gtk3/) sometimes the GJS docs are incomplete
+
+# Discord
+We also have a [Discord server](https://discord.gg/CXQpHwDuhY)
