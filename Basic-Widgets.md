@@ -111,7 +111,7 @@ subclass of [Gtk.EventBox](https://gjs-docs.gnome.org/gtk30~3.0/gtk.eventbox)
 | onPrimaryClick | Command |
 | onSecondaryClick | Command |
 | onMiddleClick | Command |
-| onClickRelease | Command |
+| onPrimaryClickRelease | Command |
 | onSecondaryClickRelease | Command |
 | onMiddleClickRelease | Command |
 | onHoverRelease | Command |
