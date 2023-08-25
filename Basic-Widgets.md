@@ -79,7 +79,7 @@ subclass of [Gtk.Button](https://gjs-docs.gnome.org/gtk30~3.0/gtk.button)
 | onPrimaryClick | Command |
 | onSecondaryClick | Command |
 | onMiddleClick | Command |
-| onClickRelease | Command |
+| onPrimaryClickRelease | Command |
 | onSecondaryClickRelease | Command |
 | onMiddleClickRelease | Command |
 | onScrollUp | Command |
