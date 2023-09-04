@@ -8,7 +8,8 @@
 # Docs
 * [Widgets](https://github.com/Aylur/ags/wiki/widgets)
 * [Utils](https://github.com/Aylur/ags/wiki/utils)
-* [Service](https://github.com/Aylur/ags/wiki/service)
+* [Variables](https://github.com/Aylur/ags/wiki/variable)
+* [Services](https://github.com/Aylur/ags/wiki/service)
 * [App](https://github.com/Aylur/ags/wiki/app)
 
 # Gnome JavaScript

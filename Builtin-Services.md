@@ -208,3 +208,32 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `urgency`: `"low"|"normal"|"critical"`
 * `time`: `number` you can `GLib.DateTime.new_from_unix_local(time)`
 * `image`: `string|null` path to the image
+
+# SystemTray
+## signals
+- `added`: `(busName: string)` emitted when a new TrayItem is added
+- `removed`: `(busName: string)` emitted when a TrayItem is removed
+- `changed`: emitted on both TrayItems added and removed
+## properties
+- `items`: `TrayItem[]`
+## methods
+- `getItem`: `(busName: string) => TrayItem | null`
+### TrayItem
+#### signals
+- `changed`: emitted on any change of the TrayItem
+- `removed`: `(busName: string)` emitted when this TrayItem is removed
+#### properties
+- `category`: `string` possible values: `ApplicationStatus`, `Communications`, `SystemServices`, `Hardware`
+- `id`: `string`
+- `title`: `string`
+- `status`: `string` possible values: `Passive`, `Active`, `NeedsAttention`
+- `windowId`: `number`
+- `isMenu`: `boolean` if true, showing the menu is preferred over activate
+- `tooltipMarkup`: `string`
+- `icon`: `string | GdkPixbuf.Pixbuf`
+#### methods
+- `activate`: `(event: Gdk.Event) => void`
+- `secondaryActivate`: `(event: Gdk.Event) => void`
+- `scroll`: `(event: Gdk.EventScroll) => void`
+- `openMenu`: `(event: Gdk.Event) => void`
+
