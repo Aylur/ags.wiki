@@ -13,6 +13,7 @@ When you call `ags.Widget` or a one of the builtin widget functions, these are t
 | valign | string |  Vertical alignment. This is also for convenience like halign.
 | properties | tuple[] | Read below.
 | connections | connection[] | Read below.
+| binds | bind[] | Read below.
 | setup | function | Read below.
 
 Some common Gtk.Widget properties you might want for example
@@ -84,6 +85,42 @@ const Clock = ags.Widget.Label({
     connections: [[1000, label => label.label = exec('date')]],
 });
 ```
+
+### Binds
+// a bind is a simple connection
+// it updates a widget's property with another object's property
+// mostly meant to be used with [Variables](https://github.com/Aylur/ags/wiki/variable)
+```js
+const myVar = ags.Variable('initial-value');
+
+const label1 = ags.Widget.Label({
+    binds: [
+        // [prop: string, object: GObject.Object, objectProp = "value", signal = "changed"]
+        ['label', myVar],
+    ],
+});
+
+// it can also be used to bind other widgets
+const label2 = ags.Widget.Label({
+    binds: [
+        // whenever label1's label prop changes
+        // label2's label will get updated
+        ['label', label, 'label', 'notify::label'],
+    ]
+});
+
+// or with Services
+const label = ags.Widget.Label({
+    connections: [[ags.Service.Battery, label => {
+        // numbers can't be bound to strings
+        // so we need to use connections to transform it
+        label.label = `${ags.Service.Battery.percent}%`;
+    }]],
+    // makes this label only visible when Battery is available
+    binds: [['visible', ags.Service.Battery, 'available']]
+})
+```
+
 
 ### Properties
 ```js
