@@ -87,10 +87,10 @@ const Clock = ags.Widget.Label({
 ```
 
 ### Binds
+```js
 // a bind is a simple connection
 // it updates a widget's property with another object's property
 // mostly meant to be used with [Variables](https://github.com/Aylur/ags/wiki/variable)
-```js
 const myVar = ags.Variable('initial-value');
 
 const label1 = ags.Widget.Label({
