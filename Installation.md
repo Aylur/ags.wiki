@@ -1,3 +1,24 @@
+## Nix
+
+```bash
+nix profile install github:Aylur/ags
+```
+
+or try it without installing
+```bash
+nix run github:Aylur/ags
+```
+
+## Arch
+```bash
+yay -S aylurs-gtk-shell # or aylurs-gtk-shell-git
+```
+
+## Fedora
+```bash
+sudo dnf copr enable solopasha/hyprland
+sudo dnf install aylurs-gtk-shell
+```
 ## From source
 
 ```bash
@@ -24,23 +45,7 @@ meson setup build
 meson install -C build
 ```
 
-### Using Nix
-
-```bash
-nix profile install github:Aylur/ags
-```
-
-or try it without installing
-```bash
-nix run github:Aylur/ags
-```
-
-### AUR
-```bash
-yay -S aylurs-gtk-shell # or aylurs-gtk-shell-git
-```
-
 ## Running
 ```bash
-ags
+ags --help
 ```
