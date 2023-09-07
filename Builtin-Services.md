@@ -189,7 +189,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `notified`: `(id: number)`
 * `closed`: `(id: number)`
 ## properties
-* `dnd`: `boolean`
+* `dnd`: `boolean` do no disturb, it will permit the notification to be added to Notifications.popups
 * `popups`: `Map<number, Notification>`
 * `notifications`: `Map<number, Notification>`
 ## methods
