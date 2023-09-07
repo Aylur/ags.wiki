@@ -6,7 +6,7 @@
 ### App
 * `app`: `Gio.AppInfo`
 * `name`: `string`
-* `desktop`: `string|null`: the .desktop file
+* `desktop`: `string|null`: the .desktop file without the file extension
 * `description`: `string|null`
 * `executable`: `string`
 * `iconName`: `string`
@@ -177,6 +177,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `ssid`: `string`
 * `active`: `boolean`
 * `strength`: `number`
+* `iconName`: `string` icon name representing its signal strength
 ### Wired
 * `internet`: `"connected"|"connecting"|"disconnected"`
 * `state`: `"enabled"|"disabled"|"unknown"`
