@@ -190,8 +190,8 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `closed`: `(id: number)`
 ## properties
 * `dnd`: `boolean`
-* `popups`: `Notification[]`
-* `notifications`: `Notification[]`
+* `popups`: `Map<number, Notification>`
+* `notifications`: `Map<number, Notification>`
 ## methods
 * `clear`: `() => void`
 * `invoke`: `(id: number, action: string) => void`
