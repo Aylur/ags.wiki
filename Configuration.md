@@ -18,6 +18,7 @@ export default {
         'window-name': 500, // milliseconds
     },
     notificationPopupTimeout: 5000, // milliseconds
+    maxStreamVolume: 1.5, // maximum possible volume on an Audio Stream
     style: ags.App.configDir + '/style.css',
     windows: [
         exampleWindow,
