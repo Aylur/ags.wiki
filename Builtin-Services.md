@@ -2,7 +2,8 @@
 ## signals
 * `changed`: should emit when an app is installed/removed, but doesn't always work
 ## methods
-* `query`: `(string) => app[]` takes a string and returns a list of apps that match one of the following: app name, app description, executable name or .desktop file. 
+* `query`: `(string) => app[]` takes a string and returns a list of apps that match one of the following: app name, app description, executable name or .desktop file.
+
 ### App
 * `app`: `Gio.AppInfo`
 * `name`: `string`
@@ -25,6 +26,9 @@
 * `apps`: `Stream[]`
 * `speakers`: `Stream[]`
 * `microphones`: `Stream[]`
+## methods
+* `getStream`: `(id: number) => Stream`
+
 ### Stream
 * `name`: `string`
 * `description`: `string|null`
@@ -53,6 +57,8 @@
 * `connectedDevices`: `Device[]`
 ## methods
 * `toggle`: `() => void`
+* `getDevice`: `(address: string) => Device`
+
 ### Device
 #### properties
 * `address`: `string`
@@ -76,11 +82,14 @@
 * `submap`: `name: string`
 ## properties
 * `active`: `Active`
-* `monitors`: `Map<number, Monitor>` Monitor is the object you would get with `hyprctl monitors -j` mapped by monitor id
-* `workspaces`: `Map<number, Workspace>` Workspace is the object you would get with `hyprctl workspaces -j` mapped by workspace id
-* `clients`: `Map<string, Client>` Client is the object you would get with `hyprctl clients -j` mapped by client address
+* `monitors`: `Monitor[]` Monitor is the object you would get with `hyprctl monitors -j`
+* `workspaces`: `Workspace[]` Workspace is the object you would get with `hyprctl workspaces -j`
+* `clients`: `Client[]` Client is the object you would get with `hyprctl clients -j`
 ## methods
 * `HyprctlGet`: `(string) => object` this is just a util function to run `hyprctl -j <string>` that returns the parsed json object
+* `getMonitor`: `(id: number) => Monitor`
+* `getWorkspace`: `(id: number) => Workspace`
+* `getClient`: `(address: string) => Client`
 ### Active
 * `client`: `{ address: string, title: string, class: string }`
 * `monitor`: `string` name of the monitor
@@ -93,30 +102,11 @@
 * `player-changed`: `(busName: string)`
 * `player-closed`: `(busName: string)`
 * `player-added`: `(busName: string)`
+## properties
+* `players`: `Player[]`
 ## methods
-* `getPlayer`: `(string) => Player|null`
-* `getPlayer`: `((Map<string, Player>) => Player|null) => Player|null`
-```js
-const prefer = name => players => {
-  let last;
-  for (const [busName, player] of players) {
-    if (busName.includes(name))
-      return player;
+* `getPlayer`: `(string) => Player` returns Player that has given string in its busName
 
-    last = player;
-  }
-  return last;
-};
-
-// returns Spotify player or null
-ags.Service.Mpris.getPlayer('spotify') 
-
-// returns first available player or null
-ags.Service.Mpirs.getPlayer('')
-
-// returns Spotify player if available or the last available player or null
-ags.Service.Mpris.getPlayer(prefer('spotify'))
-```
 ### Player
 #### signals
 * `changed`
@@ -149,6 +139,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `shuffle`: `() => void`
 * `loop`: `() => void`
 
+---
 # Network
 ## signals
 * `changed`
@@ -159,6 +150,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `wifi`: `Wifi` on startup this might be undefined first, use a `?.` operator
 ## methods
 * `toggleWifi`: `() => void`
+
 ### Wifi
 #### properties
 * `ssid`: `string`
@@ -169,6 +161,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `state`: `string`: [NM.DeviceState](https://gjs-docs.gnome.org/nm10~1.0/nm.devicestate) as lowercase string
 #### methods
 * `scan`: `() => void`
+
 ### AccessPoint
 #### properties
 * `bssid`: `string`
@@ -178,25 +171,31 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `active`: `boolean`
 * `strength`: `number`
 * `iconName`: `string` icon name representing its signal strength
+
 ### Wired
 * `internet`: `"connected"|"connecting"|"disconnected"`
 * `state`: `"enabled"|"disabled"|"unknown"`
 * `state`: `string`: [NM.DeviceState](https://gjs-docs.gnome.org/nm10~1.0/nm.devicestate) as lowercase string
 
+---
 # Notifications
 ## signals
-* `dismissed`: `(id: number)`
-* `notified`: `(id: number)`
-* `closed`: `(id: number)`
+* `dismissed`: `(id: number)` notification removed from popups
+* `notified`: `(id: number)` notification added to popups and notifications
+* `closed`: `(id: number)` notification removed from popups and notifications
 ## properties
 * `dnd`: `boolean` do no disturb, it will permit the notification to be added to Notifications.popups
-* `popups`: `Map<number, Notification>`
-* `notifications`: `Map<number, Notification>`
+* `popups`: `Notification[]`
+* `notifications`: `Notification[]`
 ## methods
 * `clear`: `() => void`
 * `invoke`: `(id: number, action: string) => void`
 * `close`: `(id: number) => void`
 * `dismiss`: `(id: number) => void`
+* `getNotification`: `(id: number) => Notification`
+* `getPopup`: `(id: number) => Notification`
+
+
 ### Notification
 #### properties
 * `id`: `number`
@@ -210,6 +209,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 * `time`: `number` you can `GLib.DateTime.new_from_unix_local(time)`
 * `image`: `string|null` path to the image
 
+---
 # SystemTray
 ## signals
 - `added`: `(busName: string)` emitted when a new TrayItem is added
@@ -219,6 +219,7 @@ ags.Service.Mpris.getPlayer(prefer('spotify'))
 - `items`: `TrayItem[]`
 ## methods
 - `getItem`: `(busName: string) => TrayItem | null`
+
 ### TrayItem
 #### signals
 - `changed`: emitted on any change of the TrayItem
