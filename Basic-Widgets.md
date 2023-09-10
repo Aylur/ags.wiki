@@ -94,6 +94,39 @@ subclass of Box
 | centerWidget | Gtk.Widget |
 | endWidget | Gtk.Widget |
 
+### CircularProgress
+subclass of [Gtk.Bin](https://gjs-docs.gnome.org/gtk30~3.0/gtk.bin)
+
+| Property | Type | Description |
+|----------|------|-------------|
+| startAt | number | Number between 0 and 1, e.g 0.75 is the top
+| inverted | boolean |
+| rounded | boolean | Wether the progress bar should have rounded ends
+| value | number | Number between 0 and 1
+
+```js
+const progress = CircularProgress({
+    style:
+        'min-width: 50px;' + // its size is min(min-height, min-width)
+        'min-height: 50px;' +
+        'font-size: 6px;' + // to set its thickness set font-size on it
+        'margin: 4px;' + // you can set margin on it
+        'background-color: #131313;' + // set its bg color
+        'color: aqua;', // set its fg color
+    connections: [[ags.Service.Battery, prog => {
+        prog.value = ags.Service.Battery.percent / 100;
+    }]],
+    child: ags.Widget.Icon({
+        connections: [[ags.Service.Battery, icon => {
+            icon.icon = ags.Service.Battery.iconName;
+        }]],
+    }),
+    rounded: false,
+    inverted: false,
+    startAt: 0.75,
+});
+```
+
 ### Entry
 subclass of [Gtk.Entry](https://gjs-docs.gnome.org/gtk30~3.0/gtk.entry)
 
