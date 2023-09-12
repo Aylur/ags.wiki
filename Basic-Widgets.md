@@ -82,6 +82,8 @@ subclass of [Gtk.Button](https://gjs-docs.gnome.org/gtk30~3.0/gtk.button)
 | onPrimaryClickRelease | Command |
 | onSecondaryClickRelease | Command |
 | onMiddleClickRelease | Command |
+| onHoverRelease | Command |
+| onHoverLost | Command |
 | onScrollUp | Command |
 | onScrollDown | Command |
 
