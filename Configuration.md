@@ -22,6 +22,8 @@ export default {
     maxStreamVolume: 1.5, // float
     style: ags.App.configDir + '/style.css',
     windows: [
+        // NOTE: the window will still render, if you don't pass it here
+        // but if you don't the window can't be toggled through ags.App or cli
         exampleWindow,
     ],
 };
@@ -37,3 +39,5 @@ export default {
 | `maxStreamVolume` | maximum possible volume on an Audio Stream
 | `style` | path to a css file.
 | `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/Basic-Widgets#window).
+
+
