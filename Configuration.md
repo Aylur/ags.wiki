@@ -18,6 +18,7 @@ export default {
         'window-name': 500, // milliseconds
     },
     notificationPopupTimeout: 5000, // milliseconds
+    cacheNotificationActions: false,
     maxStreamVolume: 1.5, // float
     style: ags.App.configDir + '/style.css',
     windows: [
@@ -32,6 +33,7 @@ export default {
 |-------|-------------|
 | `closeWindowDelay` | delays the closing of a window, this is useful for making animations with a revealer
 | `notificationPopupTimeout` | how long should a notification be flagged for popup
+| `cacheNotificationActions` | wether to cache notification actions, so that they can be reloaded
 | `maxStreamVolume` | maximum possible volume on an Audio Stream
 | `style` | path to a css file.
 | `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/Basic-Widgets#window).
