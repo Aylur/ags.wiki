@@ -23,7 +23,7 @@ export default {
     style: ags.App.configDir + '/style.css',
     windows: [
         // NOTE: the window will still render, if you don't pass it here
-        // but if you don't the window can't be toggled through ags.App or cli
+        // but if you don't, the window can't be toggled through ags.App or cli
         exampleWindow,
     ],
 };
