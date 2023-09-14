@@ -2,7 +2,6 @@
 * [Installation](https://github.com/Aylur/ags/wiki/installation)
 * [Configuration](https://github.com/Aylur/ags/wiki/configuration)
 * [Theming](https://github.com/Aylur/ags/wiki/theming)
-* [Troubleshooting](https://github.com/Aylur/ags/wiki/troubleshooting)
 * [Examples](https://github.com/Aylur/ags/wiki/examples)
 
 # Docs
