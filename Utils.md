@@ -25,6 +25,7 @@ ags.Utils.execAsync('date "+%H:%M:%S %b %e."');
 // this is the correct way
 ags.Utils.execAsync(["date", "+%H:%M:%S %b %e."]);
 ```
+
 Both `exec` and `execAsync` launches the given binary on its own, meaning if you want to use `|` pipes or any other shell operator then launch it with bash.
 
 ```js
@@ -32,6 +33,7 @@ ags.Utils.execAsync(['bash', '-c', ['something | something && something']);
 ags.Utils.exec('bash -c "something | something && something"');
 
 ```
+
 # Running external scripts
 ```js
 // takes three arguments, returns Gio.Subprocess
@@ -42,6 +44,7 @@ const subprocess = ags.Utils.subprocess(
   widget, // optional widget, if the widget is destroyed the subprocess is force quit
 );
 
+// if you want to kill the process
 proc.force_exit();
 ```
 
@@ -85,17 +88,4 @@ if (icon)
 	// icon is the corresponding Gtk.IconInfo
 else
 	// null if it wasn't found in the current Icon Theme
-```
-
-# Running external scripts
-This would be the equivalent to `deflisten` in *Eww*
-```js
-const proc = ags.Utils.subprocess(
-  ['bash', '-c', 'path-to-bash-script'], // command to run, in an array just like execAsync
-  (output) => print(output), // callback when the program outputs something to stdout
-  (err) => logError(err), // callback on error
-);
-
-// if you want to kill the process
-proc.force_exit();
 ```
