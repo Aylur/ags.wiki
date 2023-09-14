@@ -10,8 +10,7 @@ If you are not sure about the widget hierarchy or any CSS selector, you can use 
 # to bring up the inspector run
 ags inspector
 ```
-
-> [!NOTE]
+> [!NOTE]  
 > If you are coming from [Eww](https://github.com/elkowar/eww) and you want to use SCSS
 
 ```js
@@ -28,7 +27,7 @@ export default {
 }
 ```
 
-> [!NOTE]
+> [!NOTE]  
 > There is no autoreload but you can use `inotifywait` to autoreload css
 
 ```js
