@@ -34,7 +34,7 @@
 * `description`: `string|null`
 * `iconName`: `string`
 * `id`: `number`
-* `isMuted`: `boolean`: writable 
+* `isMuted`: `boolean`: this should be writable but doesn't work, use `pactl` instead
 * `volume`: `number`: writable, between 0 and 1
 
 ---
