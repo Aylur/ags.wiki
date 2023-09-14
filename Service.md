@@ -117,7 +117,8 @@ class BrightnessService extends Service {
 // to make it readable, let's organize the interface in another class
 class Brightness {
     // makes it accessible from ags.Service.Brightness globally
-    static { Service.export(this, 'Brightness'); }
+    // this is useful if you want to access it with ags --run-js
+    static { ags.Service.Brightness = this; }
 
     // to make it work with a widget's connections prop
     // make sure it has an instance property which should be
