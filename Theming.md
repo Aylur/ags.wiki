@@ -10,7 +10,12 @@ If you are not sure about the widget hierarchy or any CSS selector, you can use 
 # to bring up the inspector run
 ags inspector
 ```
-> [!NOTE]  
+
+> <picture>
+>   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/light-theme/info.svg">
+>   <img alt="Info" src="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/dark-theme/info.svg">
+> </picture><br>
+>
 > If you are coming from [Eww](https://github.com/elkowar/eww) and you want to use SCSS
 
 ```js
@@ -27,7 +32,11 @@ export default {
 }
 ```
 
-> [!NOTE]  
+> <picture>
+>   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/light-theme/info.svg">
+>   <img alt="Info" src="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/dark-theme/info.svg">
+> </picture><br>
+>
 > There is no autoreload but you can use `inotifywait` to autoreload css
 
 ```js
