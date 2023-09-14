@@ -11,7 +11,9 @@ If you are not sure about the widget hierarchy or any CSS selector, you can use 
 ags inspector
 ```
 
-NOTE: If you are coming from [Eww](https://github.com/elkowar/eww) and you want to use SCSS
+> [!NOTE]
+> If you are coming from [Eww](https://github.com/elkowar/eww) and you want to use SCSS
+
 ```js
 // in config.js
 const scss = ags.App.configDir + '/style.scss';
@@ -24,4 +26,22 @@ export default {
     style: css,
     windows: [ /* */ ]
 }
+```
+
+> [!NOTE]
+> There is no autoreload but you can use `inotifywait` to autoreload css
+
+```js
+ags.Utils.subprocess([
+    'inotifywait',
+    '--recursive',
+    '--event', 'create,modify',
+    '-m', ags.App.configDir + '/scss',
+], () => {
+    const scss = ags.App.configDir + '/style.scss';
+    const css = ags.App.configDir + '/style.css';
+    ags.Utils.exec(`sassc ${scss} ${css}`);
+    ags.App.resetCss();
+    ags.App.applyCss(`${tmp}/style.css`);
+});
 ```
