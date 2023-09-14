@@ -52,11 +52,6 @@ class Service extends GObject.Object {
         GObject.registerClass({ Signals }, service);
     }
 
-    // this just sets ags.Service[name] to have access to it globally
-    static export(api: any, name: string) {
-        (Service as { [key: string]: any })[name] = api;
-    }
-
     // this is what gets called from a widget's connections prop
     // to have a different default event instead of 'changed'
     // you can overwrite it in the subclass
