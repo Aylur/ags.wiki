@@ -60,11 +60,19 @@ class Service extends GObject.Object {
         callback: (widget: Gtk.Widget, ...args: any[]) => void,
         event = 'changed'
     ) {
-        const id = this.connect(
-            event, (_, ...args: any[]) => callback(widget, ...args));
+        const bind = this.connect(
+            event, (_s, ...args: unknown[]) => callback(widget, ...args));
 
-        widget.connect('destroy', () => this.disconnect(id));
-        timeout(10, () => callback(widget));
+        widget.connect('destroy', () => {
+            widget._destroyed = true;
+            this.disconnect(bind);
+        });
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (!widget._destroyed)
+                callback(widget);
+
+            return GLib.SOURCE_REMOVE;
+        });
     }
 }
 ```
