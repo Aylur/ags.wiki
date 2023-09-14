@@ -6,7 +6,7 @@ const myVar = ags.Variable('initial-value', {
     listen: ags.App.configDir + '/script.sh',
     listen: ['bash', '-c', 'some-command'],
 
-    // you can also pass a transform function
+    // can also take a transform function
     listen: [ags.App.configDir + '/script.sh', out => JSON.parse(out)],
     listen: [['bash', '-c', 'some-command'], out => JSON.parse(out)],
 
@@ -49,27 +49,36 @@ const label = ags.Widget.Label({
         ['label', myVar],
     ],
     connections: [
-        // you can also connect to it if you need to transform its value
+        // can also be connected to
         [myVar, label => {
             label.label = myVar.value.toString();
         }],
     ],
 });
 
-// you can also connect to it directly
+// connect to it directly
 myVar.connect('changed', ({ value }) => {
     console.log(value);
 });
 
-// if you no longer need it, dispose of it
+// dispose of it, if no longer needed
 // this will stop the interval and force exit the subprocess
 myVar.dispose();
 ```
 
-#### Example ram usage
+#### Example ram and cpu usage
 ```js
+const divide = ([total, free]) => free / total;
+
+export const cpu = ags.Variable(0, {
+    poll: [2000, 'top -b -n 1', out => divide([100, out.split('\n')
+        .find(line => line.includes('Cpu(s)'))
+        .split(/\s+/)[1]
+        .replace(',', '.')])],
+});
+
 export const ram = ags.Variable(0, {
-    poll: [5000, 'free', out => divide(out.split('\n')
+    poll: [2000, 'free', out => divide(out.split('\n')
         .find(line => line.includes('Mem:'))
         .split(/\s+/)
         .splice(1, 2))],
