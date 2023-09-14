@@ -6,7 +6,6 @@
 const echo = ags.Utils.exec('echo "Hi Mom"'); // returns string
 console.log(echo) // logs "Hi Mom"
 
-// or if you want something in bash you need to pass an array of strings
 const uptime = ags.Utils.exec(`bash -c "uptime | awk '{print $3}' | tr ',' ' '"`);
 console.log(uptime)
 ```
@@ -35,13 +34,15 @@ ags.Utils.exec('bash -c "something | something && something"');
 ```
 # Running external scripts
 ```js
-// this would be the equivalent to deflisten in eww
-// takes three arguments, returns nothing
-ags.Utils.subprocess(
+// takes three arguments, returns Gio.Subprocess
+const subprocess = ags.Utils.subprocess(
   ['bash', '-c', 'path-to-bash-script'], // command to run, in an array just like execAsync
   (output) => print(output), // callback when the program outputs something to stdout
   (err) => logError(err), // callback on error
+  widget, // optional widget, if the widget is destroyed the subprocess is force quit
 );
+
+proc.force_exit();
 ```
 
 # Writing and reading files
@@ -64,8 +65,9 @@ ags.Utils.writeFile('Contents: Hi Mom', 'path-to-file')
 ```js
 // setTimeout and setInterval JavaScript functions
 // are not what you would except them to be in gjs
-ags.Utils.timeout(1000, () => {
-  /* runs with a second delay */
+const id = ags.Utils.timeout(1000, () => {
+  // runs with a second delay
+  // you can cancel with GLib.source_remove(id)
 });
 
 // widget argument is optional
