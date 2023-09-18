@@ -80,6 +80,8 @@
 * `urgent-window`: `windowaddress: int`
 * `keyboard-layout`: `keyboardname: string, layoutname: string`
 * `submap`: `name: string`
+* `monitor-added`: `name: string`
+* `monitor-removed`: `name: string`
 ## properties
 * `active`: `Active`
 * `monitors`: `Monitor[]` Monitor is the object you would get with `hyprctl monitors -j`
