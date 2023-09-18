@@ -8,7 +8,8 @@ When you call `ags.Widget` or a one of the builtin widget functions, these are t
 |----------|------|-------------|
 | type     | Gtk.Widget constructor | This is only available on `ags.Widget`, see example below.
 | className | string[] | List of class CSS selectors.
-| style | string | Inline CSS. This is not the same as Gtk.Widget style prop which is deprecated.
+| css | string | Inline CSS. e.g `label { color: white; }`. if both `style` and `css` is set `css` takes precedence
+| style | string | like `css` but with the `*` selector. e.g `color: white;`.
 | halign | string |  Horizontal alignment. This property is an enum by default, but for convenience can be given with a string, so one of `"start"`, `"center"`, `"end"`, `"fill"`.
 | valign | string |  Vertical alignment. This is also for convenience like halign.
 | properties | tuple[] | Read below.
@@ -73,14 +74,14 @@ const MyLabelDeclarative = () => Label({
 // the connection can also be a ['signal', callback]
 // where the signal is the name of a signal that the widget emits
 // e.g when button is clicked it emits the 'clicked' signal
-const MyButton = ags.Widget.Button({
+const myButton = ags.Widget.Button({
     connections: [
         ['clicked', button => { /*do something*/ }],
     ],
 });
 
 // [number, callback] is also valid
-const Clock = ags.Widget.Label({
+const clock = ags.Widget.Label({
     // will run immediately upon construction and every second
     connections: [[1000, label => label.label = exec('date')]],
 });
@@ -110,7 +111,7 @@ const label2 = ags.Widget.Label({
 });
 
 // or with Services
-const label = ags.Widget.Label({
+const label3 = ags.Widget.Label({
     connections: [[ags.Service.Battery, label => {
         // numbers can't be bound to strings
         // so we need to use connections to transform it
@@ -154,8 +155,8 @@ const counter2 = Button({
     },
 });
 
-// you can set any property on any object, that is the beauty of JavaScript
-// but make sure that the property you are trying to set is not something
+// you can set any property on any object (which is a blessing and a curse on dynamic languages like JS)
+// make sure that the property you are trying to set is not something
 // predefined for Gtk.Widget like Gtk.Label's label property
 // prefixing with an underscore is good practice to avoid conflicts
 const label = Label({
@@ -209,6 +210,8 @@ const nested = ags.Widget.Box({
 ```
 
 ## Setting styles and classNames dynamically
+setting `style` or `css` will remove previously set styles
+
 ```js
 // ags.Widget also sets two util functions
 const label = ags.Widget.Label('example-label');
@@ -222,6 +225,9 @@ label.toggleClassName('my-awesome-label', false)
 
 // setStyle(css: string) => void
 label.setStyle('color: aqua;');
+
+// setCss(css: string) => void
+label.setCss('label { color: aqua; }');
 ```
 
 ## Custom Widgets
