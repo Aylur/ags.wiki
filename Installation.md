@@ -23,7 +23,7 @@ sudo dnf install aylurs-gtk-shell
 
 ```bash
 # Arch
-sudo pacman -S typescript npm meson gjs gtk3 gtk-layer-shell gnome-bluetooth-3.0 upower networkmanager gobject-introspectiona libdbusmenu-gtk3
+sudo pacman -S typescript npm meson gjs gtk3 gtk-layer-shell gnome-bluetooth-3.0 upower networkmanager gobject-introspection libdbusmenu-gtk3
 ```
 
 ```bash
