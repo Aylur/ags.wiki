@@ -15,6 +15,8 @@ A Service is a [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject
 
 Here is an example Service for `brightnessctl`
 ```js
+import Service from 'resource:///com/github/Aylur/ags/service/service.js';
+
 class BrightnessService extends Service {
     static {
         // every subclass of GObject.Object has to register itself
