@@ -2,7 +2,7 @@ Let's define a custom type first. The `Command` type can be a `string` or a `fun
 
 If `Command` is a `string` then in the case of entry's `onChange`, `onAccept` and slider's `onChange` `"{}"` substring will get replaced with the widget's value
 ```js
-const slider = ags.Widget.Slider({
+const slider = Widget.Slider({
     onChange: 'echo {}' // will print the value on stdout
 });
 ```
@@ -10,23 +10,28 @@ const slider = ags.Widget.Slider({
 Now I am going to assume you are not familiar with programming, so here is a disclaimer.
 ```js
 // let's say you want a button that opens a window
-const button = ags.Widget.Button({
-    child: ags.Widget.Label('Click Me'),
+const button = Widget.Button({
+    child: Widget.Label('Click Me'),
 
     // don't do this, as this will call this method when the widget gets created
-    onClicked: ags.App.toggleWindow('window-name'),
+    onClicked: App.toggleWindow('window-name'),
 
     // make it a callback method instead
-    onClicked: () => ags.App.toggleWindow('window-name'),
+    onClicked: () => App.toggleWindow('window-name'),
 
     // or with the function keyword
-    onClicked: function() { ags.App.toggleWindow('window-name'); },
+    onClicked: function() { App.toggleWindow('window-name'); },
 
     // or
-    onClicked: 'ags toggle-window window-name',
-    onClicked: `ags run-js "ags.App.toggleWindow('window-name')"`,
+    onClicked: 'ags --toggle-window window-name',
 });
 ```
+
+import the Widget module like this
+```js
+import Widget from 'resource:///com/github/Aylur/ags/widget.js';
+```
+
 
 The properties listed are just the additional properties on top of their base Gtk.Widget classes. [Refer to the Gtk3 docs](https://gjs-docs.gnome.org/gtk30~3.0/) for the rest of them.
 ### Window
@@ -43,7 +48,18 @@ subclass of [Gtk.Window](https://gjs-docs.gnome.org/gtk30~3.0/gtk.window)
 | margin | number[] | Corresponds to CSS notation, e.g `[0, 6]` would have 0 margin on the top and bottom and would have 6 on the right and left.
 | monitor | number | Which monitor to show the window on. If it is left undefined the window will show on the currently focused monitor.
 | popup | boolean | This makes the window not show by default but only when it is explicitly opened. If it is set to `true` pressing `ESC` while the window has focus will close it.
-
+```js
+const window = Widget.Window({
+    name: 'window-name',
+    anchor: 'top left right',
+    exclusive: false,
+    focusable: false,
+    layer: 'top',
+    margin: [0, 6],
+    monitor: 0,
+    child: Widget.Label('hello'),
+});
+```
 ### Box
 subclass of [Gtk.Box](https://gjs-docs.gnome.org/gtk30~3.0/gtk.box)
 
@@ -53,17 +69,21 @@ subclass of [Gtk.Box](https://gjs-docs.gnome.org/gtk30~3.0/gtk.box)
 | children | Widget[] | List of child widgets.
 
 ```js
-// set children dynamically
-const box = ags.Widget.Box({
+const box = Widget.Box({
+    spacing: 8,
+    homogeneous: false,
+    vertical: false,
+
+    // set children dynamically
     connections: [
-        [SomeService, box => {
-            box.children = [
+        [SomeService, self => {
+            self.children = [
                 /* widgets */
             ]
 
             // or if you want to add one child
-            box.add(/* widget */)
-            box.show_all();
+            self.add(/* widget */)
+            self.show_all();
         }],
     ],
 });
@@ -87,6 +107,14 @@ subclass of [Gtk.Button](https://gjs-docs.gnome.org/gtk30~3.0/gtk.button)
 | onScrollUp | Command |
 | onScrollDown | Command |
 
+```js
+const button = Widget.Button({
+    child: Widget.Label('click me!'),
+    onPrimaryClick: 'echo hello',
+    onPrimaryClickRelease: () => console.log('by'),
+});
+```
+
 ### CenterBox
 subclass of Box
 
@@ -95,6 +123,16 @@ subclass of Box
 | startWidget | Gtk.Widget |
 | centerWidget | Gtk.Widget |
 | endWidget | Gtk.Widget |
+
+```js
+const centerBox = Widget.CenterBox({
+    spacing: 8,
+    vertical: false,
+    startWidget: Widget.Label('left widget'),
+    centerWidget: Widget.Label('center widget'),
+    endWidget: Widget.Label('right widget'),
+})
+```
 
 ### CircularProgress
 subclass of [Gtk.Bin](https://gjs-docs.gnome.org/gtk30~3.0/gtk.bin)
@@ -107,7 +145,7 @@ subclass of [Gtk.Bin](https://gjs-docs.gnome.org/gtk30~3.0/gtk.bin)
 | value | number | Number between 0 and 1
 
 ```js
-const progress = CircularProgress({
+const progress = Widget.CircularProgress({
     style:
         'min-width: 50px;' + // its size is min(min-height, min-width)
         'min-height: 50px;' +
@@ -115,13 +153,11 @@ const progress = CircularProgress({
         'margin: 4px;' + // you can set margin on it
         'background-color: #131313;' + // set its bg color
         'color: aqua;', // set its fg color
-    connections: [[ags.Service.Battery, prog => {
-        prog.value = ags.Service.Battery.percent / 100;
+    connections: [[Battery, self => {
+        self.value = Battery.percent / 100;
     }]],
-    child: ags.Widget.Icon({
-        connections: [[ags.Service.Battery, icon => {
-            icon.icon = ags.Service.Battery.iconName;
-        }]],
+    child: Widget.Icon({
+        binds: [['icon', Battery, 'icon-name']],
     }),
     rounded: false,
     inverted: false,
@@ -136,6 +172,15 @@ subclass of [Gtk.Entry](https://gjs-docs.gnome.org/gtk30~3.0/gtk.entry)
 |----------|------|
 | onChange | Command
 | onAccept | Command
+
+```js
+const entry = Widget.Entry({
+    placeholderText: 'type here',
+    text: 'initial text',
+    visibility: true, // set to false for passwords
+    onAccept: ({ text }) => print(text),
+});
+```
 
 ### EventBox
 subclass of [Gtk.EventBox](https://gjs-docs.gnome.org/gtk30~3.0/gtk.eventbox)
@@ -163,13 +208,13 @@ subclass of [Gtk.Image](https://gjs-docs.gnome.org/gtk30~3.0/gtk.image)
 | size | number | Forced size |
 
 ```js
-ags.Widget.Icon({ icon: 'dialog-information-symbolic' })
+Widget.Icon({ icon: 'dialog-information-symbolic' })
 
 // if you only want an icon, it can be shortened like this
-ags.Widget.Icon('dialog-information-symbolic')
+Widget.Icon('dialog-information-symbolic')
 
-// if you don't set a size, it will be computed from css font-siz
-ags.Widget.Icon({
+// if you don't set a size, it will be computed from css font-size
+Widget.Icon({
     icon: 'dialog-information-symbolic',
     style: 'font-size: 30px',
 });
@@ -177,7 +222,7 @@ ags.Widget.Icon({
 // NOTE:
 // setting the icon dynamically has a flicker currently
 // to fix it, use a forced size
-ags.Widget.Icon({
+Widget.Icon({
     icon: 'dialog-information-symbolic',
     size: 30,
 });
@@ -189,6 +234,18 @@ subclass of [Gtk.Label](https://gjs-docs.gnome.org/gtk30~3.0/gtk.label)
 |----------|------|-------------|
 | justification | string | Valid values are `"left"`, `"center"`, `"right"`, `"fill"`. Same as `justify` but represented as a string instead of enum. |
 | truncate | string | Valid values are `"none"`, `"start"`, `"middle"`, `"end"`. Same as `ellipsize` but represented as a string instead of enum. |
+
+```js
+const label = Widget.Label({
+    label: 'some text to show',
+    justification: 'left',
+    truncate: 'end',
+    xalign: 0,
+    maxWidthChars: 24,
+    wrap: true,
+    useMarkup: true,
+});
+```
 
 ### Overlay
 subclass of [Gtk.Overlay](https://gjs-docs.gnome.org/gtk30~3.0/gtk.overlay)
@@ -216,6 +273,18 @@ subclass of [Gtk.Revealer](https://gjs-docs.gnome.org/gtk30~3.0/gtk.revealer)
 | child | Widget | |
 | transition | string | Valid values are `"none"`, `"crossfade"`, `"slide_left"`, `"slide_right"`, `"slide_down"`, `"slide_up"`. This is `transitionType` represented as a string instead of enum. |
 
+```js
+const revealer = Widget.Revealer({
+    revealChild: false,
+    transitionDuration: 1000,
+    transition: 'slide_right',
+    child: Widget.Label('hello!'),
+    connections: [[2000, self => {
+        self.revealChild = !self.revealChild;
+    }]],
+});
+```
+
 ### Scrollable
 subclass of [Gtk.ScrolledWindow](https://gjs-docs.gnome.org/gtk30~3.0/gtk.scrolledwindow)
 
@@ -224,6 +293,17 @@ subclass of [Gtk.ScrolledWindow](https://gjs-docs.gnome.org/gtk30~3.0/gtk.scroll
 | child | Widget | |
 | hscroll | string | Valid values are `"always`, `"automatic"`, `"external"`, `"never"`. |
 | vscroll | string | Valid values are `"always`, `"automatic"`, `"external"`, `"never"`. |
+
+```js
+const scrollable = Widget.Scrollable({
+    hscroll: 'always',
+    vscroll: 'never',
+    style: 'min-width: 20px;',
+    child: Widget.Label('Lorem ipsum dolor sit amet, ' +
+        'officia excepteur ex fugiat reprehenderit enim ' +
+        'labore culpa sint ad nisi Lorem pariatur mollit'),
+});
+```
 
 ### Slider
 subclass of [Gtk.Scale](https://gjs-docs.gnome.org/gtk30~3.0/gtk.scale)
@@ -235,6 +315,7 @@ subclass of [Gtk.Scale](https://gjs-docs.gnome.org/gtk30~3.0/gtk.scale)
 | min | number |
 | max | number |
 | onChange | Command | If this is a string "{}" substring will get replaced with the value
+
 ### Stack
 subclass of [Gtk.Stack](https://gjs-docs.gnome.org/gtk30~3.0/gtk.stack)
 
@@ -245,19 +326,18 @@ subclass of [Gtk.Stack](https://gjs-docs.gnome.org/gtk30~3.0/gtk.stack)
 | transition | string | `transitionType` represented as a string. Valid values are `none`, `crossfade`, `slide_right`, `slide_left`, `slide_up`, `slide_down`, `slide_left_right`, `slide_up_down`, `over_up`, `over_down`, `over_left`, `over_right`, `under_up`, `under_down`, `under_left`, `under_right`, `over_up_down`, `over_down_up`, `over_left_right`, `over_right_left`
 
 ```js
-const stack = ags.Widget.Stack({
+const stack = Widget.Stack({
     items: [
-        ['child1', ags.Widget.Label('first child')],
-        ['child2', ags.Widget.Label('second child')],
+        ['child1', Widget.Label('first child')],
+        ['child2', Widget.Label('second child')],
     ],
     connections: [
-        [SomeService, stack => {
-            stack.shown = 'child2';
+        [SomeService, self => {
+            self.shown = 'child2';
         }],
     ],
 });
 ```
-
 
 ### Menu
 subclass of [Gtk.Menu](https://gjs-docs.gnome.org/gtk30~3.0/gtk.menu)
@@ -270,10 +350,14 @@ subclass of [Gtk.Menu](https://gjs-docs.gnome.org/gtk30~3.0/gtk.menu)
 
 ```js
 // to have a menu popup on click
-const button = ags.Widget.Button({
-    child: Label('click to open menu'),
-    onClicked: (_, event) => ags.Widget.Menu({
-        // props
+const button = Widget.Button({
+    child: Widget.Label('click to open menu'),
+    onClicked: (_, event) => Widget.Menu({
+        children: [
+            Widget.MenuItem({
+                child: Widget.Label('hello'),
+            }),
+        ],
     }).popup_at_pointer(event),
 });
 ```

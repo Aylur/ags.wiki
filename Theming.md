@@ -20,11 +20,14 @@ ags inspector
 
 ```js
 // in config.js
-const scss = ags.App.configDir + '/style.scss';
-const css = ags.App.configDir + '/style.css';
+import App from 'resource:///com/github/Aylur/ags/app.js';
+import { exec } from 'resource:///com/github/Aylur/ags/utils.js';
+
+const scss = App.configDir + '/style.scss';
+const css = App.configDir + '/style.css';
 
 // make sure sassc is installed on your system
-ags.Utils.exec(`sassc ${scss} ${css}`);
+exec(`sassc ${scss} ${css}`);
 
 export default {
     style: css,
@@ -40,16 +43,19 @@ export default {
 > There is no autoreload but you can use `inotifywait` to autoreload css
 
 ```js
-ags.Utils.subprocess([
+import App from 'resource:///com/github/Aylur/ags/app.js';
+import { subprocess, exec } from 'resource:///com/github/Aylur/ags/utils.js';
+
+subprocess([
     'inotifywait',
     '--recursive',
     '--event', 'create,modify',
-    '-m', ags.App.configDir + '/scss',
+    '-m', App.configDir + '/scss',
 ], () => {
-    const scss = ags.App.configDir + '/style.scss';
-    const css = ags.App.configDir + '/style.css';
-    ags.Utils.exec(`sassc ${scss} ${css}`);
-    ags.App.resetCss();
-    ags.App.applyCss(`${tmp}/style.css`);
+    const scss = App.configDir + '/style.scss';
+    const css = App.configDir + '/style.css';
+    exec(`sassc ${scss} ${css}`);
+    App.resetCss();
+    App.applyCss(`${tmp}/style.css`);
 });
 ```

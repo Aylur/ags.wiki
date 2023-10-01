@@ -5,10 +5,12 @@ In other words, `config.js` gets executed like a shell script.
 
 ```js
 // example content of ~/.config/ags/config.js
+import Widget from 'resource:///com/github/Aylur/ags/widget.js';
+import App from 'resource:///com/github/Aylur/ags/app.js';
 
-const exampleWindow = ags.Widget.Window({
+const exampleWindow = Widget.Window({
     name: 'example-window',
-    child: ags.Widget.Label({
+    child: Widget.Label({
         label: 'example-content',
     }),
 });
@@ -20,10 +22,10 @@ export default {
     notificationPopupTimeout: 5000, // milliseconds
     cacheNotificationActions: false,
     maxStreamVolume: 1.5, // float
-    style: ags.App.configDir + '/style.css',
+    style: App.configDir + '/style.css',
     windows: [
         // NOTE: the window will still render, if you don't pass it here
-        // but if you don't, the window can't be toggled through ags.App or cli
+        // but if you don't, the window can't be toggled through App or cli
         exampleWindow,
     ],
 };
@@ -39,5 +41,4 @@ export default {
 | `maxStreamVolume` | maximum possible volume on an Audio Stream
 | `style` | path to a css file.
 | `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/Basic-Widgets#window).
-
 

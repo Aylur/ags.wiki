@@ -1,12 +1,12 @@
-`ags.Widget` functions return an instance of [Gtk.Widget](https://gjs-docs.gnome.org/gtk30~3.0/gtk.widget). Most common widgets are subclassed and have a few additional properties.
+`Widget` functions return an instance of [Gtk.Widget](https://gjs-docs.gnome.org/gtk30~3.0/gtk.widget). Most common widgets are subclassed and have a few additional properties.
 
 [List of builtin widget](https://github.com/Aylur/ags/wiki/Basic-Widgets)
 
-When you call `ags.Widget` or a one of the builtin widget functions, these are the additional properties on top of the base Gtk.Widget one
+When you call `Widget` or a one of the builtin widget functions, these are the additional properties on top of the base Gtk.Widget one
 
 | Property | Type | Description |
 |----------|------|-------------|
-| type     | Gtk.Widget constructor | This is only available on `ags.Widget`, see example below.
+| type     | Gtk.Widget constructor | This is only available on `Widget()`, see example below.
 | className | string[] | List of class CSS selectors.
 | css | string | Inline CSS. e.g `label { color: white; }`. if both `style` and `css` is set `css` takes precedence
 | style | string | like `css` but with the `*` selector. e.g `color: white;`.
@@ -29,25 +29,26 @@ Some common Gtk.Widget properties you might want for example
 
 ### Connections
 ```js
-const { Hyprland } = ags.Service;
-const { Label } = ags.Widget;
-const { Gtk } = imports.gi;
+import Widget from 'resource:///com/github/Aylur/ags/widget.js';
+import Audio from 'resource:///com/github/Aylur/ags/service/audio.js';
+import Gtk from 'gi://Gtk';
 
-// let's say you want a label that shows the currently focused window's title 
+// let's say you want a label that shows the current volume level
 // this is how you would do it with Gtk
 const MyLabelImperative = () => {
 
     // make the label and initalize its text
     const label = new Gtk.Label({
-        label: Hyprland.active.client.title,
+        label: `${Audio.speaker.volume * 100}%`,
     });
 
-    // connect to Hyprland Service so whenever it updates we update the label's text
-    const id = Hyprland.instance.connect('changed', () => {
-        label.label = Hyprland.active.client.title;
+    // connect to Audio Service so whenever it updates we update the label's text
+    const id = Audio.instance.connect('changed', () => {
+        label.label = `${Audio.speaker.volume * 100}%`;
     });
+
     // disconnect if the label gets destroyed
-    label.connect('destroy', () => Hyprland.instance.disconnect(id));
+    label.connect('destroy', () => Audio.instance.disconnect(id));
 
     // return the label
     return label;
@@ -56,76 +57,86 @@ const MyLabelImperative = () => {
 // then
 const label = MyLabelImperative();
 
-// ↑ that looks kind of ugly so lets use ags.Widget.Label and connections property instead
-const MyLabelDeclarative = () => Label({
+// ↑ that looks kind of ugly so lets use Widget.Label and connections property instead
+const MyLabelDeclarative = () => Widget.Label({
     // no need to initalize it with the label property
-    label: Hyprland.active.client, // unnecessary
+    label: `${Audio.speaker.volume * 100}%`, // unnecessary
 
     // connections sets up the connect, disconnect and calls the function
     connections: [
         // [Service, callback, event] event is 'changed' by default
-        [Hyprland, label => {
-            // this gets run whenever Hyprland signals
-            label.label = Hyprland.active.client;
-        }, 'changed'],
+        [Audio, self => {
+            // this gets run whenever Audio signals 'speaker-changed'
+            self.label = `${Audio.speaker.volume * 100}%`;
+        }, 'speaker-changed'],
     ],
 });
 
 // the connection can also be a ['signal', callback]
 // where the signal is the name of a signal that the widget emits
 // e.g when button is clicked it emits the 'clicked' signal
-const myButton = ags.Widget.Button({
+const myButton = Widget.Button({
     connections: [
-        ['clicked', button => { /*do something*/ }],
+        ['clicked', self => { /*do something*/ }],
     ],
 });
 
 // [number, callback] is also valid
-const clock = ags.Widget.Label({
+const clock = Widget.Label({
     // will run immediately upon construction and every second
-    connections: [[1000, label => label.label = exec('date')]],
+    connections: [[1000, self => self.label = exec('date')]],
 });
 ```
 
 ### Binds
 A bind is a simple connection that updates a widget's property with another object's property.
-Mostly meant to be used with [Variables](https://github.com/Aylur/ags/wiki/variable)
 
 ```js
-const myVar = ags.Variable('initial-value');
+import Widget from 'resource:///com/github/Aylur/ags/widget.js';
+import Battery from 'resource:///com/github/Aylur/ags/service/battery.js';
 
-const label1 = ags.Widget.Label({
+const label1 = Widget.Label({
     binds: [
-        // [prop: string, object: GObject.Object, objectProp = "value", signal = "changed"]
-        ['label', myVar],
+        [
+            'label', // selfProp: string
+            Battery, // targetObject: GObject.Object
+            'percent', // targetProp: string "value" by default
+            percent => `${percent}%`, // transform: (val) => val
+        ],
+    ],
+
+    // this is what it translates to
+    connections: [
+        [
+            Battery,
+            self => self['label'] = `${Battery['percent']}%`,
+            'notify::percent',
+        ],
     ],
 });
 
 // it can also be used to bind other widgets
-const label2 = ags.Widget.Label({
+const label2 = Widget.Label({
     binds: [
         // whenever label1's label prop changes
         // label2's label will get updated
-        ['label', label, 'label', 'notify::label'],
-    ]
+        ['label', label, 'label'],
+    ],
 });
 
-// or with Services
-const label3 = ags.Widget.Label({
-    connections: [[ags.Service.Battery, label => {
-        // numbers can't be bound to strings
-        // so we need to use connections to transform it
-        label.label = `${ags.Service.Battery.percent}%`;
-    }]],
-    // makes this label only visible when Battery is available
-    binds: [['visible', ags.Service.Battery, 'available']]
-})
+// prop names have to be in kebab-case
+const icon = Widget.Icon({
+    binds: [
+        // selfProp can be in kebab-case snake_case or camelCase
+        // but targetProp has to be in kebab-case
+        ['icon', Battery, 'icon-name'],
+    ],
+});
 ```
-
 
 ### Properties
 ```js
-const { Button, Label } = ags.Widget;
+import Widget from 'resource:///com/github/Aylur/ags/widget.js';
 
 // let's make a button that counts the times it was clicked
 const CounterButton = () => {
@@ -170,12 +181,14 @@ const label = Label({
 ```
 
 ### Using Gtk.Widgets not builtin
-```js
-// you can call ags.Widget and specify a type
-// the type is a class that can be constructed with the new keyword
-const { Gtk } = imports.gi;
+you can call Widget and specify a type
+the type is a class that can be constructed with the new keyword
 
-const calendar1 = ags.Widget({
+```js
+import Widget from 'resource:///com/github/Aylur/ags/widget.js';
+import Gtk from 'gi://Gtk';
+
+const calendar1 = Widget({
     type: Gtk.Calendar,
     showDayNames: false,
     showHeading: true,
@@ -190,19 +203,20 @@ const calendar2 = new Gtk.Calendar({
 ```
 
 ### Setup
+the setup prop is useful when you want to nest widgets and also do something imperatively
 ```js
-// the setup prop is useful when you want to nest widgets and
-// also do something imperatively
+import Widget from 'resource:///com/github/Aylur/ags/widget.js';
+import Gtk from 'gi://Gtk';
 
-const nested = ags.Widget.Box({
+const nested = Widget.Box({
     children: [
-        Label('nested example'),
-        ags.Widget({
+        Widget.Label('nested example'),
+        Widget({
             type: Gtk.SpinButton,
-            setup: widget => {
+            setup: self => {
                 // range can be only set like this
-                widget.set_range(0, 100);
-                widget.set_increments(1, 5);
+                self.set_range(0, 100);
+                self.set_increments(1, 5);
             },
         }),
     ],
@@ -213,8 +227,8 @@ const nested = ags.Widget.Box({
 setting `style` or `css` will remove previously set styles
 
 ```js
-// ags.Widget also sets two util functions
-const label = ags.Widget.Label('example-label');
+// Widget also sets two util functions
+const label = Widget.Label('example-label');
 
 // toggleClassName(className: string, condition = true) => void;
 // add class name
@@ -235,18 +249,19 @@ label.setCss('label { color: aqua; }');
 // to define a custom widget, create a function
 function CounterButton(({ color = 'aqua', ...rest })) {
     let count = 0;
-    let label = Label({
+
+    let label = Widget.Label({
         label: '0',
         style: `color: ${color}`,
     });
-    let button = Button({
-        ...rest, // spread passed parameters 
+
+    return Widget.Button({
+        ...rest, // spread passed parameters
         child: label,
         onClicked: () => {
             label.label = `${count++}`;
         }
     })
-    return button;
 }
 
 // or like this
@@ -257,8 +272,8 @@ const CounterButton = ({ color = 'aqua', ...rest }) => Button({
         label: '0',
         style: `color: ${color}`,
     }),
-    onClicked: button => {
-        button.child.label = `${button._counter++}`;
+    onClicked: self => {
+        self.child.label = `${self._count++}`;
     },
 });
 
@@ -267,20 +282,4 @@ const button = CounterButton({
     color: 'blue',
     className: 'my-widget',
 });
-```
-
-## Importing and exporting
-```js
-// in someFile.js
-export function MyFunction() {
-    console.log('hello');
-}
-
-export const someVar = 10;
-
-// in someOtherFile.js
-// assuming both files are in the same directory
-import { MyFunction, someVar } from './someFile.js';
-MyFunction();
-console.log(someVar);
 ```

@@ -1,13 +1,16 @@
 Variable is just a simpler Service that holds a value.
 
 ```js
-const myVar = ags.Variable('initial-value', {
+import Variable from 'resource:///com/github/Aylur/ags/variable.js';
+import App from 'resource:///com/github/Aylur/ags/app.js';
+
+const myVar = Variable('initial-value', {
     // listen is what will be passed to Utils.subprocess, so either a string or string[]
-    listen: ags.App.configDir + '/script.sh',
+    listen: App.configDir + '/script.sh',
     listen: ['bash', '-c', 'some-command'],
 
     // can also take a transform function
-    listen: [ags.App.configDir + '/script.sh', out => JSON.parse(out)],
+    listen: [App.configDir + '/script.sh', out => JSON.parse(out)],
     listen: [['bash', '-c', 'some-command'], out => JSON.parse(out)],
 
     // poll is a [interval: number, cmd: string[] | string, transform: (string) => any]
@@ -40,18 +43,21 @@ variable.startPoll();
 print(variable.isListening);
 print(variable.isPolling);
 
-// ags.Variable can be bound to widgets
-const label = ags.Widget.Label({
+// Variables can be bound to widgets
+const label = Widget.Label({
     binds: [
         // [propName: string, variable: Variable]
         // this means that whenever myVar's value changes
         // Label.label will be updated
         ['label', myVar],
+
+        // you can specify a transform function like this
+        ['label', myVar, 'value', value => value.toString()],
     ],
     connections: [
         // can also be connected to
-        [myVar, label => {
-            label.label = myVar.value.toString();
+        [myVar, self => {
+            self.label = myVar.value.toString();
         }],
     ],
 });
@@ -70,17 +76,25 @@ myVar.dispose();
 ```js
 const divide = ([total, free]) => free / total;
 
-export const cpu = ags.Variable(0, {
+const cpu = Variable(0, {
     poll: [2000, 'top -b -n 1', out => divide([100, out.split('\n')
         .find(line => line.includes('Cpu(s)'))
         .split(/\s+/)[1]
         .replace(',', '.')])],
 });
 
-export const ram = ags.Variable(0, {
+const ram = Variable(0, {
     poll: [2000, 'free', out => divide(out.split('\n')
         .find(line => line.includes('Mem:'))
         .split(/\s+/)
         .splice(1, 2))],
+});
+
+const cpuProgress = Widget.CircularProgress({
+    binds: [['value', cpu]],
+});
+
+const ramProgress = Widget.CircularProgress({
+    binds: [['value', ram]],
 });
 ```

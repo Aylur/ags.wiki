@@ -1,147 +1,114 @@
-A Service is essentially a singleton [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject.object). 
-```js
-const widget = ags.Widget({
-    connections: [
-        // disconnection is handled when the widget gets destroyed
-        [SomeService, widget => {
-            // do something
-        }, 'changed'],
-    ],
-});
+A Service is a [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject.object) that emits signals when its state changes.
 
-// you can also connect directly to the instance
-// but you need to handle the disconnection yourself
-SomeService.instance.connect('changed', () => {
-    // do something
-});
-```
+# List of builtin services
+* [Applications](https://github.com/Aylur/ags/wiki/Applications)
+* [Audio](https://github.com/Aylur/ags/wiki/Audio)
+* [Battery](https://github.com/Aylur/ags/wiki/Battery)
+* [Bluetooth](https://github.com/Aylur/ags/wiki/Bluetooth)
+* [Hyprland](https://github.com/Aylur/ags/wiki/Hyprland)
+* [Mpris](https://github.com/Aylur/ags/wiki/Mpris)
+* [Network](https://github.com/Aylur/ags/wiki/Network)
+* [Notifications](https://github.com/Aylur/ags/wiki/Notifications)
+* [SystemTray](https://github.com/Aylur/ags/wiki/SystemTray)
 
-### [Builtin Services](https://github.com/Aylur/ags/wiki/Builtin-Services)
-Builtin Services will only be constructed if something accesses their instances. This means for example that the Notification Daemon will not run until something connects to it.
-
-## Writing custom Services
-
-The easiest way to explain it is just to show the source code.
-```typescript
-class Service extends GObject.Object {
-    static {
-        // every subclass derived from GObject.Object has to register
-        GObject.registerClass({
-            Signals: { 'changed': {} },
-        }, this);
-    }
-
-    // this is a dumbed down verison of registerClass,
-    // that only lets define signals
-    // and their emitted values using strings instead of GObject.TYPE_TYPE
-    static register(service: any, signals?: { [signal: string]: string[] }) {
-        const Signals: {
-            [signal: string]: { param_types: GObject.GType<unknown>[] }
-        } = {};
-
-        if (signals) {
-            Object.keys(signals).forEach(signal =>
-                Signals[signal] = {
-                    param_types: signals[signal].map(t =>
-                        GObject[`TYPE_${t.toUpperCase()}`]
-                    ),
-                },
-            );
-        }
-
-        GObject.registerClass({ Signals }, service);
-    }
-
-    // this is what gets called from a widget's connections prop
-    // to have a different default event instead of 'changed'
-    // you can overwrite it in the subclass
-    connectWidget(
-        widget: Gtk.Widget,
-        callback: (widget: Gtk.Widget, ...args: any[]) => void,
-        event = 'changed'
-    ) {
-        const bind = this.connect(
-            event, (_s, ...args: unknown[]) => callback(widget, ...args));
-
-        widget.connect('destroy', () => {
-            widget._destroyed = true;
-            this.disconnect(bind);
-        });
-        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
-            if (!widget._destroyed)
-                callback(widget);
-
-            return GLib.SOURCE_REMOVE;
-        });
-    }
-}
-```
+# Writing custom Services
 
 Here is an example Service for `brightnessctl`
 ```js
-// the service class itself
 class BrightnessService extends Service {
     static {
-        Service.register(this, {
-            // 'name-of-signal': [type as a string from GObject.TYPE_<type>],
-
-            // example
-            'screen': ['float'],
-        });
+        // every subclass of GObject.Object has to register itself
+        // takes three arguments
+        // the class itself
+        // an object defining the signals
+        // an object defining its properties
+        Service.register(
+            this,
+            {
+                // 'name-of-signal': [type as a string from GObject.TYPE_<type>],
+                'screen-changed': ['float'],
+            },
+            {
+                // 'kebab-cased-name': [type as a string from GObject.TYPE_<type>, 'r' | 'w' | 'rw']
+                // 'r' means readable
+                // 'w' means writable
+                // guess what 'rw' means
+                'screen-value': ['float', 'rw'],
+            },
+        );
     }
 
-    _screen = 0;
+    _screenValue = 0;
 
-    get screen() { return this._screen; }
+    // the getter has to be in snake_case
+    get screen_value() { return this._screenValue; }
 
-    set screen(percent) {
+    // the setter has to be in snake_case too
+    set screen_value(percent) {
         if (percent < 0)
-        percent = 0;
+            percent = 0;
 
         if (percent > 1)
-        percent = 1;
+            percent = 1;
 
-        execAsync(`brightnessctl s ${percent * 100}% -q`, () => {
-            this._screen = percent;
-            this.emit('changed');
-            this.emit('screen', percent)
-        }, console.log);
+        Utils.execAsync(`brightnessctl s ${percent * 100}% -q`)
+            .then(() => {
+                this._screen = percent;
+
+                // signals has to be explicity emitted
+                this.emit('changed'); // emits "changed"
+                this.notify('screen'); // emits "notify::screen"
+
+                // or use Service.changed(propName: string) which does the above two
+                // this.changed('screen');
+            })
+            .catch(print);
     }
 
     constructor() {
         super();
         const current = Number(exec('brightnessctl g'));
         const max = Number(exec('brightnessctl m'));
-        this._screen = current / max;
+        this._screenValue = current / max;
     }
 
     // overwriting connectWidget method, let's you
     // change the default event that widgets connect to
-    connectWidget(widget, callback, event = 'screen') {
-		super.connectWidget(widget, callback, event);
+    connectWidget(widget, callback, event = 'screen-changed') {
+        super.connectWidget(widget, callback, event);
     }
 }
 
-// to make it readable, let's organize the interface in another class
-class Brightness {
-    // makes it accessible from ags.Service.Brightness globally
-    // this is useful if you want to access it with ags --run-js
-    static { ags.Service.Brightness = this; }
+// the singleton instance
+const service = new BrightnessService();
 
-    // to make it work with a widget's connections prop
-    // make sure it has an instance property which should be
-    // the singleton instance of the service
-    static instance = new BrightnessService();
+// make it global for easy use with cli
+globalThis.brightness = service;
 
-    // this is not necessary, but
-    // Brightness.screen looks better than
-    // Brightness.instance.screen
-    static get screen() { return Brightness.instance.screen; }
-    static set screen(value) { Brightness.instance.screen = value; }
-}
+// export to use in other modules
+export default service;
 ```
 
-This class will only call `brightnessctl` and won't actually check for changes, so now instead of running `brightnessctl` directly, use `ags run-js` to have it in sync
+```js
+import Brightness from './brightness.js';
+
+const label = Label({
+    binds: [
+        ['label', Brightness, 'screen-value', v => `${v}`],
+    ],
+
+    connections: [
+        [Brightness, self => {
+            // all three are valid
+            self.label = `${Brightness.screenValue}`;
+            self.label = `${Brightness.screen_value}`;
+            self.label = `${Brightness['screen-value']}`;
+        }, 'notify::screen-value'],
+    ]
+});
+```
+
+This class will only call `brightnessctl` and won't actually check for changes, so now instead of running `brightnessctl` directly, use `ags --run-js` to have it in sync
 ```bash
-ags run-js "ags.Service.Brightness.screen = 0.5"
+ags run-js "brightness.screen = 0.5"
 ```
