@@ -43,7 +43,7 @@ Utils.exec('bash -c "something | something && something"');
 # Running external scripts
 ```js
 // takes three arguments, returns Gio.Subprocess
-const subprocess = Utils.subprocess(
+const proc = Utils.subprocess(
   ['bash', '-c', 'path-to-bash-script'], // command to run, in an array just like execAsync
   (output) => print(output), // callback when the program outputs something to stdout
   (err) => logError(err), // callback on error
@@ -72,8 +72,19 @@ Utils.writeFile('Contents: Hi Mom', 'path-to-file')
 
 # Timeout and Interval
 ```js
-// setTimeout and setInterval JavaScript functions
-// are not what you would except them to be in gjs
+// you can use native JS setTimeout and setInterval
+// they return a GLib.Source
+const source = setTimeout(() => {
+  // runs with a second delay
+  // cancel with source.destroy()
+}, 1000);
+
+const source = setInterval(() => {
+  // runs every second
+  // stop with source.destroy()
+}, 1000)
+
+// or you can use the ones from Utils
 const id = Utils.timeout(1000, () => {
   // runs with a second delay
   // you can cancel with GLib.source_remove(id)
