@@ -19,7 +19,7 @@
 * `stream` [Gvc.MixerStream](https://gjs-docs.gnome.org/gvc10~1.0/gvc.mixerstream) the wrapped stream object
 * `name`: `string`
 * `description`: `string|null`
-* `iconName`: `string`
+* `icon-name`: `string`
 * `id`: `number`
 * `is-muted`: `boolean` writable
 * `volume`: `number`: writable, between 0 and 1
