@@ -16,6 +16,7 @@
 * `getStream`: `(id: number) => Stream`
 
 ### Stream
+* `stream` [Gvc.MixerStream](https://gjs-docs.gnome.org/gvc10~1.0/gvc.mixerstream) the wrapped stream object
 * `name`: `string`
 * `description`: `string|null`
 * `iconName`: `string`
