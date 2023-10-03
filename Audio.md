@@ -21,7 +21,7 @@
 * `description`: `string|null`
 * `icon-name`: `string`
 * `id`: `number`
-* `is-muted`: `boolean` writable
+* `is-muted`: `boolean` this returns if volume is 0, setting this to true sets volume to 0. If you want the actual `is-muted`, you can use `Stream.stream.isMuted`
 * `volume`: `number`: writable, between 0 and 1
 
 ## Example Widgets
