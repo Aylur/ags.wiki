@@ -71,7 +71,7 @@ const focusedTitle = Widget.Label({
 
 const WsIndicator = ws => Widget.Button({
     child: Widget.Label(`${ws.name}`),
-    onClicked: () => Utils.execAsync(`hyprctl dispatch workspace ${ws}`),
+    onClicked: () => Utils.execAsync(`hyprctl dispatch workspace ${ws.id}`),
 })
 
 const workspaces = Widget.EventBox({
