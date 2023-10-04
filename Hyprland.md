@@ -70,7 +70,7 @@ const focusedTitle = Widget.Label({
 });
 
 const WsIndicator = ws => Widget.Button({
-    child: Widget.Label(String(ws)),
+    child: Widget.Label(`${ws.name}`),
     onClicked: () => Utils.execAsync(`hyprctl dispatch workspace ${ws}`),
 })
 
