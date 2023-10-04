@@ -15,6 +15,7 @@
 - `removed`: `(busName: string)` emitted when this TrayItem is removed
 
 ### properties
+- `menu`: [Gtk.Menu](https://gjs-docs.gnome.org/gtk30~3.0/gtk.menu) | `undefined`
 - `category`: `string` possible values: `ApplicationStatus`, `Communications`, `SystemServices`, `Hardware`
 - `id`: `string`
 - `title`: `string`
