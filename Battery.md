@@ -3,7 +3,11 @@
 * `percent`: `number` round number from 0 to 100
 * `charging`: `boolean`
 * `charged`: `boolean` fully charged or percent == 100 and charging
-* `icon-name`: `boolean` fully charged or percent == 100 and charging
+* `icon-name`: `boolean`
+* `time-remaining`: `number` time in seconds until fully charged (when charging) or until it fully drains (when discharging)
+* `energy`: `number` - current energy in W
+* `energy-full`: `number` capacity in W
+* `energy-rate`: `number` - drain rate in W (positive if not charging, negative if charging)
 
 ## Example Widgets
 ```js
