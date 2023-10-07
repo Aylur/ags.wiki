@@ -51,7 +51,7 @@ subclass of [Gtk.Window](https://gjs-docs.gnome.org/gtk30~3.0/gtk.window)
 ```js
 const window = Widget.Window({
     name: 'window-name',
-    anchor: 'top left right',
+    anchor: ['top', 'left', 'right'],
     exclusive: false,
     focusable: false,
     layer: 'top',
