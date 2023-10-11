@@ -1,6 +1,48 @@
-A Service is a [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject.object) that emits signals when its state changes.
+A Service is a [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject.object) that emits signals when its state changes. Widgets can connect to them and execute a callback function on their signals which are usually functions that updates the widget's properties.
+
+```js
+const widget = Widget.Label({
+    // there can be any number of connections and binds
+    connections: [
+        // the signal is 'changed' if not specified
+        // [Service, callback, signal = 'changed']
+
+        // using the function keyword
+        [SomeService, function(self, ...otherArgs) {
+            // self is a reference to the widget instance
+            self.label = 'new label';
+
+            // there can be other arguments based on signals
+        }],
+
+        // using a lambda function
+        [SomeService, (self, ...otherArgs) => {
+            self.label = 'new label';
+        }]
+    ],
+
+    // binds are connections, that connect to the 'notify::service-prop' signal
+    binds: [
+        // [selfProp, Service, targetProp, transfromMethod = function(out) { return out; }]
+
+        // sets self.selfProp to SomeService.serviceProp on notify::service-prop signal
+        ['self-prop', SomeService, 'service-prop']
+    ],
+
+    // this is what the bind above translates to
+    connections: [
+        [SomeService, function(self, serviceProp) {
+            self.selfProp = serviceProp;
+        }, 'notify::service-prop']
+    ]
+});
+```
 
 # List of builtin services
+
+> [!NOTE]  
+> Every service has a `"changed"` signal which is emitted on any kind of state change, unless stated otherwise.
+
 * [Applications](https://github.com/Aylur/ags/wiki/Applications)
 * [Audio](https://github.com/Aylur/ags/wiki/Audio)
 * [Battery](https://github.com/Aylur/ags/wiki/Battery)

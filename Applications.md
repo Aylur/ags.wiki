@@ -1,3 +1,6 @@
+## signals
+* `changed` should emit when an app is installed or uninstalled but doesn't always work
+
 ## methods
 * `query`: `(string) => App[]` takes a string and returns a list of apps that match one of the following: app name, app description, executable name or .desktop file.
 
