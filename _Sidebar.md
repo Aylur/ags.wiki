@@ -3,6 +3,7 @@
 * [Configuration](https://github.com/Aylur/ags/wiki/configuration)
 * [Theming](https://github.com/Aylur/ags/wiki/theming)
 * [Examples](https://github.com/Aylur/ags/wiki/examples)
+* [JavaScript](https://github.com/Aylur/ags/wiki/javascript)
 
 # Docs
 * [Widgets](https://github.com/Aylur/ags/wiki/widgets)
