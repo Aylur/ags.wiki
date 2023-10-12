@@ -1,4 +1,4 @@
-Prerequisites: JavaScript
+Prerequisites: [JavaScript](https://github.com/Aylur/ags/wiki/javascript)
 
 When you start `ags`, it will try to `import` the `default` `export` from a module which defaults to `~/.config/ags/config.js`. Even if you mutate this object after initialization, the config **will not be reloaded**.
 In other words, `config.js` gets executed like a shell script.
