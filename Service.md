@@ -123,10 +123,10 @@ class BrightnessService extends Service {
         this._screenValue = current / max;
     }
 
-    // overwriting connectWidget method, let's you
+    // overwriting the connect method, let's you
     // change the default event that widgets connect to
-    connectWidget(widget, callback, event = 'screen-changed') {
-        super.connectWidget(widget, callback, event);
+    connect(event = 'screen-changed', callback) {
+        return super.connect(event, callback);
     }
 }
 
