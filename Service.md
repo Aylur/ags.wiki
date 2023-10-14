@@ -38,6 +38,13 @@ const widget = Widget.Label({
 });
 ```
 
+you can also connect to signals outside of widgets
+```js
+SomeService.connect('changed', (service, ...args) => {
+    print(service, ...args);
+});
+```
+
 # List of builtin services
 
 > [!NOTE]  
