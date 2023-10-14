@@ -8,12 +8,16 @@
 * `list`: `App[]` a full list of available applications
 
 ### App
+#### properties
 * `app`: [Gio.DesktopAppInfo](https://gjs-docs.gnome.org/gio20~2.0/gio.desktopappinfo) the corresponding app info object
 * `name`: `string` name of the app
 * `desktop`: `string | null` the .desktop file without the file extension
 * `description`: `string | null` description of the app
 * `executable`: `string` name of the executable binary
 * `iconName`: `string` the Icon entry in the corresponding .desktop file, can be a named icon or a path to an image
+* `frequency`: 'number' number to take into consideration when sorting on `query` calls
+
+#### methods
 * `launch`: `() => void` launches the app, you could also do `Utils.execAsync(app.executable)`, but the launch method keeps track of the frequency of launches which is used to sort the query
 * `match`: `(string) => boolean`: returns wether a search term matches the app
 
