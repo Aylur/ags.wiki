@@ -1,3 +1,6 @@
+> [!NOTE]  
+> package dependancy: `gnome-bluetooth-3.0`
+
 ## properties
 * `enabled`: `boolean`: writable
 * `devices`: `Device[]`
