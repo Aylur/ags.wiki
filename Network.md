@@ -1,4 +1,7 @@
 > [!NOTE]  
+> package dependancy: `network-manager`
+
+> [!NOTE]  
 > This service is somewhat incomplete, feel free to open a PR to improve it
 
 ## properties
