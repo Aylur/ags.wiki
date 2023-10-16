@@ -1,3 +1,6 @@
+> [!NOTE]  
+> package dependancy: `upower`
+
 ## properties
 * `available`: `boolean` wether a battery is available or not
 * `percent`: `number` round number from 0 to 100
