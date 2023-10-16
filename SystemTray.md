@@ -1,3 +1,6 @@
+> [!NOTE]  
+> package dependency: `libdbusmenu-gtk3`
+
 ## signals
 - `added`: `(busName: string)` emitted when a new TrayItem is added
 - `removed`: `(busName: string)` emitted when a TrayItem is removed
