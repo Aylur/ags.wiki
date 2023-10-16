@@ -1,6 +1,9 @@
 > [!NOTE]  
 > package dependancy: `gnome-bluetooth-3.0`
 
+> [!NOTE]  
+> for the battery percentage to work, make sure you have `Experimental = true` in `/etc/bluetooth/main.conf`
+
 ## properties
 * `enabled`: `boolean`: writable
 * `devices`: `Device[]`
