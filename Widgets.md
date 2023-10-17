@@ -7,7 +7,8 @@ When you call `Widget` or a one of the builtin widget functions, these are the a
 | Property | Type | Description |
 |----------|------|-------------|
 | type     | Gtk.Widget constructor | This is only available on `Widget()`, see example below.
-| className | string[] | List of class CSS selectors.
+| className | string | List of class CSS selectors separated by white space.
+| classNames | string[] | List of class CSS selectors.
 | css | string | Inline CSS. e.g `label { color: white; }`. if both `style` and `css` is set `css` takes precedence
 | style | string | like `css` but with the `*` selector. e.g `color: white;`.
 | halign | string |  Horizontal alignment. This property is an enum by default, but for convenience can be given with a string, so one of `"start"`, `"center"`, `"end"`, `"fill"`.
