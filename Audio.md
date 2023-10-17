@@ -9,6 +9,7 @@
 * `speaker`: `Stream` writable
 * `microphone`: `Stream` writable
 * `apps`: `Stream[]` list of streams filtered by sink inputs
+* `recorders`: `Stream[]` list of streams filtered by source outputs
 * `speakers`: `Stream[]` list of streams filtered by sinks
 * `microphones`: `Stream[]` list of streams filtered by sources
 
@@ -18,6 +19,7 @@
 ### Stream
 * `stream` [Gvc.MixerStream](https://gjs-docs.gnome.org/gvc10~1.0/gvc.mixerstream) the wrapped stream object
 * `name`: `string`
+* `application_id`: `string|null`
 * `description`: `string|null`
 * `icon-name`: `string`
 * `id`: `number`
