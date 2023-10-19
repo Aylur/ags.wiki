@@ -69,16 +69,22 @@ const focusedTitle = Widget.Label({
     ],
 });
 
-const WsIndicator = ws => Widget.Button({
-    child: Widget.Label(`${ws.name}`),
-    onClicked: () => Utils.execAsync(`hyprctl dispatch workspace ${ws.id}`),
-})
+const dispatch = ws => Utils.execAsync(`hyprctl dispatch workspace ${ws}`);
 
-const workspaces = Widget.EventBox({
-    onScrollUp: () => Utils.execAsync('hyprctl dispatch workspace +1'),
-    onScrollDown: () => Utils.execAsync('hyprctl dispatch workspace -1'),
+const Workspaces = () => Widget.EventBox({
+    onScrollUp: () => dispatch('+1'),
+    onScrollDown: () => dispatch('-1'),
     child: Widget.Box({
-        binds: [['children', Hyprland, 'workspaces', wss => wss.map(WsIndicator)]],
+        children: Array.from({ length: 10 }, (_, i) => i + 1).map(i => Widget.Button({
+            setup: btn => btn.id = i,
+            label: `${i}`,
+            onClicked: () => dispatch(i),
+        })),
+
+        // remove this connection if you want fixed number of buttons
+        connections: [[Hyprland, box => box.children.forEach(btn => {
+            btn.visible = Hyprland.workspaces.some(ws => ws.id === btn.id);
+        })]],
     }),
 });
 ```
