@@ -8,6 +8,6 @@
 
 ## Other widget examples
 
-You can also browse my [config files](https://github.com/Aylur/dotfiles/tree/main/.config/ags/js) and copy whatever widget you want
+You can also browse my [config files](https://github.com/Aylur/dotfiles/tree/main/ags) and copy whatever widget you want
 
 ![widgets](https://github.com/Aylur/ags/assets/104676705/faf90efd-47ef-4b07-9f5a-91583a872d4e)
