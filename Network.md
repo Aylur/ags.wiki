@@ -7,8 +7,8 @@
 ## properties
 * `connectivity`: `"unknown" | "none" | "portal" | "limited" | "full"`
 * `primary`: `"wifi" | "wired"`
-* `wired`: `Wired` on startup this might be undefined first, use a `?.` operator
-* `wifi`: `Wifi` on startup this might be undefined first, use a `?.` operator
+* `wired`: `Wired`
+* `wifi`: `Wifi`
 
 ## methods
 * `toggleWifi`: `() => void`
