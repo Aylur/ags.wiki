@@ -51,19 +51,27 @@ meaning you can't bind to it or use notify::prop signal
 import Widget from 'resource:///com/github/Aylur/ags/widget.js';
 import Network from 'resource:///com/github/Aylur/ags/service/network.js';
 
-const networkIndicator = Widget.Stack({
+const WifiIndicator = () => Widget.Box({
+    children: [
+        Widget.Icon({
+            binds: [['icon', Network.wifi, 'icon-name']],
+        }),
+        Widget.Label({
+            binds: [['label', Network.wifi, 'ssid']],
+        }),
+    ],
+});
+
+const WiredIndicator = () => Widget.Icon({
+    binds: [['icon', Network.wired, 'icon-name']],
+});
+
+const NetworkIndicator = () => Widget.Stack({
     items: [
-        ['wifi', Widget.Icon({
-            connections: [[Network, self => {
-                self.icon = Network.wifi?.iconName || '';
-            }]],
-        })],
-        ['wired', Widget.Icon({
-            connections: [[Network, self => {
-                self.icon = Network.wired?.iconName || '';
-            }]],
-        })],
+        ['wifi', WifiIndicator()],
+        ['wired', WiredIndicator()],
     ],
     binds: [['shown', Network, 'primary', p => p || 'wifi']],
 });
+
 ```
