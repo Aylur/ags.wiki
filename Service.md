@@ -64,7 +64,7 @@ SomeService.connect('changed', (service, ...args) => {
 
 Here is an example Service for `brightnessctl`
 ```js
-import Service from 'resource:///com/github/Aylur/ags/service/service.js';
+import Service from 'resource:///com/github/Aylur/ags/service.js';
 
 class BrightnessService extends Service {
     static {
