@@ -108,10 +108,10 @@ class BrightnessService extends Service {
 
                 // signals has to be explicity emitted
                 this.emit('changed'); // emits "changed"
-                this.notify('screen'); // emits "notify::screen"
+                this.notify('screen-value'); // emits "notify::screen-value"
 
                 // or use Service.changed(propName: string) which does the above two
-                // this.changed('screen');
+                // this.changed('screen-value');
             })
             .catch(print);
     }
