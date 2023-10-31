@@ -40,7 +40,7 @@ subclass of [Gtk.Window](https://gjs-docs.gnome.org/gtk30~3.0/gtk.window)
 | Property | Type | Description |
 |----------|------|-------------|
 | child | Widget |
-| name | string | Name of the window. This has to be unique, if you pass it in config.
+| name | string | Name of the window. This has to be unique, if you pass it in config. This will also be the name of the layer.
 | anchor | string[] | Valid values are `"top"`, `"bottom"`, `"left"`, `"right"`. Anchor points of the window. Leave it empty to make it centered.
 | exclusive | boolean | Tells the window manager to leave space for the window and not tile other windows over it.
 | focusable | boolean | Useful if you have an `entry` or other widgets that require user input.
