@@ -11,7 +11,7 @@
 #### properties
 * `app`: [Gio.DesktopAppInfo](https://gjs-docs.gnome.org/gio20~2.0/gio.desktopappinfo) the corresponding app info object
 * `name`: `string` name of the app
-* `desktop`: `string | null` the .desktop file without the file extension
+* `desktop`: `string | null` the .desktop file
 * `description`: `string | null` description of the app
 * `executable`: `string` name of the executable binary
 * `iconName`: `string` the Icon entry in the corresponding .desktop file, can be a named icon or a path to an image
