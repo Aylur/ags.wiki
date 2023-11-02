@@ -27,11 +27,12 @@
 * `app-icon`: `string`
 * `summary`: `string` title
 * `body`: `string`
-* `actions`: `{ id: string, label: string }[]`
+* `actions`: `Array<{ id: string, label: string }>`
 * `urgency`: `"low" | "normal" | "critical"`
 * `time`: `number` you can `GLib.DateTime.new_from_unix_local(time)`
 * `image`: `string | null` path to the image
 * `popup`: `boolean`
+* `hints`: `Record<string, GLib.Variant>` [notification hints](https://specifications.freedesktop.org/notification-spec/notification-spec-latest.html#hints)
 
 ### methods
 * `dismiss` `() => void` sets popup to false
