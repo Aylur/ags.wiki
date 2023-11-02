@@ -31,7 +31,7 @@
 * `urgency`: `"low" | "normal" | "critical"`
 * `time`: `number` you can `GLib.DateTime.new_from_unix_local(time)`
 * `image`: `string | null` path to the image
-* `popup`: `boolean`
+* `popup`: `boolean` whether this should show as a popup banner
 * `hints`: `Record<string, GLib.Variant>` [notification hints](https://specifications.freedesktop.org/notification-spec/notification-spec-latest.html#hints), these are not cached and this returns an empty object if loaded from cache
 
 ### methods
