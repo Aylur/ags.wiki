@@ -1,5 +1,8 @@
 ## Nix
 
+You can use the [Home Manager module](https://github.com/Aylur/ags/wiki/Home-Manager)
+
+or use nix flake profile install
 ```bash
 nix profile install github:Aylur/ags
 ```
