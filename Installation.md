@@ -1,4 +1,5 @@
 ## Nix
+maintainer: [@Aylur](https://github.com/Aylur)
 
 You can use the [Home Manager module](https://github.com/Aylur/ags/wiki/Home-Manager)
 
@@ -13,11 +14,13 @@ nix run github:Aylur/ags
 ```
 
 ## Arch
+maintainer: [@kotontrion](https://github.com/kotontrion)
 ```bash
 yay -S aylurs-gtk-shell # or aylurs-gtk-shell-git
 ```
 
 ## Fedora
+maintainer: [@mrhyperbit](https://github.com/mrhyperbit)
 ```bash
 sudo dnf copr enable solopasha/hyprland
 sudo dnf install aylurs-gtk-shell
