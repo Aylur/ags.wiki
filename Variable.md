@@ -1,9 +1,19 @@
-Variable is just a simpler Service that holds a value.
+Variable is just a simple `GObject` that holds a value.
 
+> [!NOTE]
+> The construction will depend on how you import it. The default import is a function while the `Vaiable` member in the module is the `class` itself.
 ```js
+// default function
 import Variable from 'resource:///com/github/Aylur/ags/variable.js';
-import App from 'resource:///com/github/Aylur/ags/app.js';
+const myVar = Variable('initial-value');
 
+// Variable class
+import { Variable } from 'resource:///com/github/Aylur/ags/variable.js';
+const myVar = new Variable('initial-value');
+```
+
+Polling and Listening to executables
+```js
 const myVar = Variable('initial-value', {
     // listen is what will be passed to Utils.subprocess, so either a string or string[]
     listen: App.configDir + '/script.sh',
@@ -22,28 +32,40 @@ const myVar = Variable('initial-value', {
     // or [number, function]
     poll: [1000, () => { return new Date(); }],
 });
+```
 
-// updating its value
+Updating its value
+```js
 myVar.value = 'new-value';
 myVar.setValue('new-value');
+```
 
-// getting its value
+Getting its value
+```js
 print(myVar.value);
 print(myVar.getValue());
+```
 
-// temporarily stop it
+Temporarily stopping it
+```js
 variable.stopListen(); // this kills the subprocess
 variable.stopPoll();
+```
 
-// start it
+Starting it. It will start on construction, no need to explicitly call this.
+```js
 variable.startListen(); // launches the subprocess again 
 variable.startPoll();
+```
 
-// get if they are active
+Getting if its active
+```js
 print(variable.isListening);
 print(variable.isPolling);
+```
 
-// Variables can be bound to widgets
+Usage with widgets
+```js
 const label = Widget.Label({
     binds: [
         // [propName: string, variable: Variable]
@@ -61,18 +83,21 @@ const label = Widget.Label({
         }],
     ],
 });
+```
 
-// connect to it directly
+Connecting to it directly
+```js
 myVar.connect('changed', ({ value }) => {
     console.log(value);
 });
+```
 
-// dispose of it, if no longer needed
-// this will stop the interval and force exit the subprocess
+Dispose of it, if no longer needed. This will stop the interval and force exit the subprocess
+```js
 myVar.dispose();
 ```
 
-#### Example ram and cpu usage
+#### Example RAM and CPU usage
 ```js
 const divide = ([total, free]) => free / total;
 

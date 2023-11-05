@@ -1,39 +1,8 @@
-Let's define a custom type first. The `Command` type can be a `string` or a `function`. If Command is a string, it will get run as a command in a **subprocess asynchronously**, if it is a function, that function gets called with the widget as the first parameter.
-
-If `Command` is a `string` then in the case of entry's `onChange`, `onAccept` and slider's `onChange` `"{}"` substring will get replaced with the widget's value
 ```js
-const slider = Widget.Slider({
-    onChange: 'echo {}' // will print the value on stdout
-});
+import Widget from 'resource:///com/github/Aylur/ags/widget.js'
 ```
 
-Now I am going to assume you are not familiar with programming, so here is a disclaimer.
-```js
-// let's say you want a button that opens a window
-const button = Widget.Button({
-    child: Widget.Label('Click Me'),
-
-    // don't do this, as this will call this method when the widget gets created
-    onClicked: App.toggleWindow('window-name'),
-
-    // make it a callback method instead
-    onClicked: () => App.toggleWindow('window-name'),
-
-    // or with the function keyword
-    onClicked: function() { App.toggleWindow('window-name'); },
-
-    // or
-    onClicked: 'ags --toggle-window window-name',
-});
-```
-
-import the Widget module like this
-```js
-import Widget from 'resource:///com/github/Aylur/ags/widget.js';
-```
-
-
-The properties listed are just the additional properties on top of their base Gtk.Widget classes. [Refer to the Gtk3 docs](https://gjs-docs.gnome.org/gtk30~3.0/) for the rest of them.
+The properties listed here are just the additional properties on top of their base Gtk.Widget classes. [Refer to the Gtk3 docs](https://gjs-docs.gnome.org/gtk30~3.0/) for the rest of them.
 ### Window
 subclass of [Gtk.Window](https://gjs-docs.gnome.org/gtk30~3.0/gtk.window)
 
@@ -45,7 +14,7 @@ subclass of [Gtk.Window](https://gjs-docs.gnome.org/gtk30~3.0/gtk.window)
 | exclusive | boolean | Tells the window manager to leave space for the window and not tile other windows over it.
 | focusable | boolean | Useful if you have an `entry` or other widgets that require user input.
 | layer | string | Valid values are `"overlay"`, `"top"`, `"bottom"`, `"background"`. It is `"top"` by default.
-| margin | number[] | Corresponds to CSS notation, e.g `[0, 6]` would have 0 margin on the top and bottom and would have 6 on the right and left.
+| margins | number[] | Corresponds to CSS notation, e.g `[0, 6]` would have 0 margin on the top and bottom and would have 6 on the right and left.
 | monitor | number | Which monitor to show the window on. If it is left undefined the window will show on the currently focused monitor.
 | popup | boolean | Pressing `ESC` while the window has focus will close it.
 ```js
@@ -94,24 +63,23 @@ subclass of [Gtk.Button](https://gjs-docs.gnome.org/gtk30~3.0/gtk.button)
 
 | Property | Type |
 |----------|------|
-| child | Widget |
-| onClicked | Command |
-| onPrimaryClick | Command |
-| onSecondaryClick | Command |
-| onMiddleClick | Command |
-| onPrimaryClickRelease | Command |
-| onSecondaryClickRelease | Command |
-| onMiddleClickRelease | Command |
-| onHover | Command |
-| onHoverLost | Command |
-| onScrollUp | Command |
-| onScrollDown | Command |
+| child | Widget
+| on-clicked | `() => void`
+| on-primaryClick | `(event: Gdk.Event) => boolean`
+| on-secondaryClick | `(event: Gdk.Event) => boolean`
+| on-middleClick | `(event: Gdk.Event) => boolean`
+| on-primaryClickRelease | `(event: Gdk.Event) => boolean`
+| on-secondaryClickRelease | `(event: Gdk.Event) => boolean`
+| on-middleClickRelease | `(event: Gdk.Event) => boolean`
+| on-hover | `(event: Gdk.Event) => boolean`
+| on-hoverLost | `(event: Gdk.Event) => boolean`
+| on-scrollUp | `(event: Gdk.Event) => boolean`
+| on-scrollDown | `(event: Gdk.Event) => boolean`
 
 ```js
 const button = Widget.Button({
     child: Widget.Label('click me!'),
-    onPrimaryClick: 'echo hello',
-    onPrimaryClickRelease: () => console.log('by'),
+    onPrimaryClick: () => print('echo hello')
 });
 ```
 
@@ -120,9 +88,9 @@ subclass of Box
 
 | Property | Type |
 |----------|------|
-| startWidget | Gtk.Widget |
-| centerWidget | Gtk.Widget |
-| endWidget | Gtk.Widget |
+| start-widget | Gtk.Widget |
+| center-widget | Gtk.Widget |
+| end-widget | Gtk.Widget |
 
 ```js
 const centerBox = Widget.CenterBox({
@@ -139,7 +107,7 @@ subclass of [Gtk.Bin](https://gjs-docs.gnome.org/gtk30~3.0/gtk.bin)
 
 | Property | Type | Description |
 |----------|------|-------------|
-| startAt | number | Number between 0 and 1, e.g 0.75 is the top
+| start-at | number | Number between 0 and 1, e.g 0.75 is the top
 | inverted | boolean |
 | rounded | boolean | Wether the progress bar should have rounded ends
 | value | number | Number between 0 and 1
@@ -170,8 +138,8 @@ subclass of [Gtk.Entry](https://gjs-docs.gnome.org/gtk30~3.0/gtk.entry)
 
 | Property | Type |
 |----------|------|
-| onChange | Command
-| onAccept | Command
+| on-change | `() => void`
+| on-accept | `() => void`
 
 ```js
 const entry = Widget.Entry({
@@ -188,16 +156,16 @@ subclass of [Gtk.EventBox](https://gjs-docs.gnome.org/gtk30~3.0/gtk.eventbox)
 | Property | Type |
 |----------|------|
 | child | Widget |
-| onPrimaryClick | Command |
-| onSecondaryClick | Command |
-| onMiddleClick | Command |
-| onPrimaryClickRelease | Command |
-| onSecondaryClickRelease | Command |
-| onMiddleClickRelease | Command |
-| onHover | Command |
-| onHoverLost | Command |
-| onScrollUp | Command |
-| onScrollDown | Command |
+| on-primaryClick | `(event: Gdk.Event) => boolean`
+| on-secondaryClick | `(event: Gdk.Event) => boolean`
+| on-middleClick | `(event: Gdk.Event) => boolean`
+| on-primaryClickRelease | `(event: Gdk.Event) => boolean`
+| on-secondaryClickRelease | `(event: Gdk.Event) => boolean`
+| on-middleClickRelease | `(event: Gdk.Event) => boolean`
+| on-hover | `(event: Gdk.Event) => boolean`
+| on-hoverLost | `(event: Gdk.Event) => boolean`
+| on-scrollUp | `(event: Gdk.Event) => boolean`
+| on-scrollDown | `(event: Gdk.Event) => boolean`
 
 ### Icon
 subclass of [Gtk.Image](https://gjs-docs.gnome.org/gtk30~3.0/gtk.image)
@@ -314,7 +282,7 @@ subclass of [Gtk.Scale](https://gjs-docs.gnome.org/gtk30~3.0/gtk.scale)
 | value | number |
 | min | number |
 | max | number |
-| onChange | Command | If this is a string "{}" substring will get replaced with the value
+| on-change | `(event: Gdk.Event) => void`
 
 ### Stack
 subclass of [Gtk.Stack](https://gjs-docs.gnome.org/gtk30~3.0/gtk.stack)
@@ -345,8 +313,8 @@ subclass of [Gtk.Menu](https://gjs-docs.gnome.org/gtk30~3.0/gtk.menu)
 | Property | Type |
 |----------|------|
 | children | MenuItem[] |
-| onPopup | Command |
-| onMoveScroll | Command |
+| on-popup | `(flipped_rect: void, final_rect: void, flipped_x: boolean, flipped_y: boolean) => void` |
+| on-move-scroll | `(scroll_type: Gtk.ScrollType) => void` |
 
 ```js
 // to have a menu popup on click
@@ -368,6 +336,6 @@ subclass of [Gtk.MenuItem](https://gjs-docs.gnome.org/gtk30~3.0/gtk.menuitem)
 | Property | Type | Description |
 |----------|------|-------------|
 | child | Widget |
-| onActivate | Command
-| onSelect | Command
-| onDeselect | Command
+| on-activate | `() => boolean`
+| on-select | `() => boolean`
+| on-deselect | `() => boolean`

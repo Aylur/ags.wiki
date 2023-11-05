@@ -1,4 +1,4 @@
-A Service is a [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject.object) that emits signals when its state changes. Widgets can connect to them and execute a callback function on their signals which are usually functions that updates the widget's properties.
+A Service is an instance of a [GObject.Object](https://gjs-docs.gnome.org/gobject20~2.0/gobject.object) that emits signals when its state changes. Widgets can connect to them and execute a callback function on their signals which are usually functions that updates the widget's properties.
 
 ```js
 const widget = Widget.Label({
@@ -47,6 +47,19 @@ SomeService.connect('changed', (service, ...args) => {
 
 # List of builtin services
 
+> [!IMPORTANT]
+> Import `default` and don't import the service class from the module, unless you need the type when using typescript.
+```js
+// this is the service instance
+import Battery from 'resource:///com/github/Aylur/ags/service/battery.js';
+
+// this is also the same instance
+import { battery } from 'resource:///com/github/Aylur/ags/service/battery.js';
+
+// DON'T import it this way, this is the class
+import { Battery } from 'resource:///com/github/Aylur/ags/service/battery.js';
+```
+
 > [!NOTE]  
 > Every service has a `"changed"` signal which is emitted on any kind of state change, unless stated otherwise.
 
@@ -67,8 +80,8 @@ Here is an example Service for `brightnessctl`
 import Service from 'resource:///com/github/Aylur/ags/service.js';
 
 class BrightnessService extends Service {
+    // every subclass of GObject.Object has to register itself
     static {
-        // every subclass of GObject.Object has to register itself
         // takes three arguments
         // the class itself
         // an object defining the signals

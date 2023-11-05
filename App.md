@@ -1,3 +1,4 @@
+This is the main `Gtk.Application` instance that is running.
 ## signals
 * `window-toggled`: `(windowName: string, visible: boolean)`
 * `config-parsed`: emitted on startup
@@ -28,7 +29,7 @@ const label = Widget.Label({
     connections: [
         [App, (self, windowName, visible) => {
             self.label = `${windowName} is ${visible ? 'visible' : 'not visible'}`;
-        }],
+        }, 'window-toggled'],
     ],
 });
 ```
@@ -38,7 +39,7 @@ If you want to change the style sheet on runtime
 ```js
 import App from 'resource:///com/github/Aylur/ags/app.js';
 
-// if you apply multiple, they are all going to apply
+// if you apply multiple, they are all going to apply on top of each other
 App.applyCss('path-to-file');
 
 // to reset applied stylesheets

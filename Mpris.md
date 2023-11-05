@@ -17,20 +17,20 @@
 * `closed`
 
 ### properties
-* `busName`: `string` the dbus name that starts with `org.mpris.MediaPlayer2`
+* `bus-name`: `string` the dbus name that starts with `org.mpris.MediaPlayer2`
 * `name`: `string` stripped from busName like `spotify` or `firefox`
 * `identity`: `string` name of the player like `Spotify` or `Mozilla Firefox`
 * `entry`: `string` .desktop entry without the extension
-* `trackArtists`: `string[]` list of artists
-* `trackTitle`: `string`
-* `trackCoverUrl`: `string` url to the cover art
-* `coverPath`: `string` path to the cached cover art
-* `playBackStatus`: `"Playing" | "Paused" | "Stopped"`
-* `canGoNext`: `boolean`
-* `canGoPrev`: `boolean`
-* `canPlay`: `boolean`
-* `shuffleStatus`: `boolean | null` null if shuffle is unsupported by the player
-* `loopStatus`: `"None" | "Track" | "Playlist" | null` null if shuffle is unsupported by the player
+* `track-artists`: `string[]` list of artists
+* `track-title`: `string`
+* `track-cover-url`: `string` url to the cover art
+* `cover-path`: `string` path to the cached cover art
+* `play-back-status`: `"Playing" | "Paused" | "Stopped"`
+* `can-go-next`: `boolean`
+* `can-go-prev`: `boolean`
+* `can-play`: `boolean`
+* `shuffle-status`: `boolean | null` null if shuffle is unsupported by the player
+* `loop-status`: `"None" | "Track" | "Playlist" | null` null if shuffle is unsupported by the player
 * `volume`: `number`
 * `length`: `number`
 * `position`: `number`

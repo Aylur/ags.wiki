@@ -1,9 +1,11 @@
 # Get started
 * [Installation](https://github.com/Aylur/ags/wiki/installation)
+    * [Home Manager](https://github.com/Aylur/ags/wiki/Home-Manager)
 * [Configuration](https://github.com/Aylur/ags/wiki/configuration)
-* [Theming](https://github.com/Aylur/ags/wiki/theming)
-* [Examples](https://github.com/Aylur/ags/wiki/examples)
-* [JavaScript](https://github.com/Aylur/ags/wiki/javascript)
+    * [JavaScript](https://github.com/Aylur/ags/wiki/javascript)
+    * [Theming](https://github.com/Aylur/ags/wiki/theming)
+    * [Examples](https://github.com/Aylur/ags/wiki/examples)
+    * [TypeScript](https://github.com/Aylur/ags/wiki/typescript)
 
 # Docs
 * [Widgets](https://github.com/Aylur/ags/wiki/widgets)

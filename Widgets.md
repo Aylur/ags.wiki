@@ -2,21 +2,19 @@
 
 [List of builtin widget](https://github.com/Aylur/ags/wiki/Basic-Widgets)
 
-When you call `Widget` or a one of the builtin widget functions, these are the additional properties on top of the base Gtk.Widget one
+These widgets have some additional properties on top of the base Gtk.Widget one:
 
 | Property | Type | Description |
 |----------|------|-------------|
-| type     | Gtk.Widget constructor | This is only available on `Widget()`, see example below.
-| className | string | List of class CSS selectors separated by white space.
-| classNames | string[] | List of class CSS selectors.
-| css | string | Inline CSS. e.g `label { color: white; }`. if both `style` and `css` is set `css` takes precedence
-| style | string | like `css` but with the `*` selector. e.g `color: white;`.
-| halign | string |  Horizontal alignment. This property is an enum by default, but for convenience can be given with a string, so one of `"start"`, `"center"`, `"end"`, `"fill"`.
-| valign | string |  Vertical alignment. This is also for convenience like halign.
+| class-name | string | List of class CSS selectors separated by white space.
+| class-names | string[] | List of class CSS selectors.
+| css | string | Inline CSS. e.g `label { color: white; }`. If no selector is specifed `*` will be assumed. e.g `color: white;` will be inferred as `*{ color: white; }`.
+| hpack | string | Horizontal alignment, behaves like `halign`. `halign` takes an enum, but for convenience `hpack` can be given with a string, so one of `"start"`, `"center"`, `"end"`, `"fill"`.
+| vpack | string | Vertical alignment.
 | properties | tuple[] | Read below.
 | connections | connection[] | Read below.
 | binds | bind[] | Read below.
-| setup | function | Read below.
+| setup | (self) => void | Read below.
 
 Some common Gtk.Widget properties you might want for example
 
@@ -25,17 +23,19 @@ Some common Gtk.Widget properties you might want for example
 | hexpand | boolean  | Expand horizontally.
 | vexpand | boolean |  Expand vertically.
 | sensitive | boolean | Makes the widget interactable.
-| tooltipText | string | Tooltip popup when the widget is hovered over.
+| tooltip-text | string | Tooltip popup when the widget is hovered over.
 | visible | boolean | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()`, for example when you set a Box's childen dynamically.
 
 ### Connections
+
 ```js
 import Widget from 'resource:///com/github/Aylur/ags/widget.js';
 import Audio from 'resource:///com/github/Aylur/ags/service/audio.js';
 import Gtk from 'gi://Gtk';
+```
 
-// let's say you want a label that shows the current volume level
-// this is how you would do it with Gtk
+Let's say you want a label that shows the current volume level, this is how you would do it with Gtk
+```js
 const MyLabelImperative = () => {
 
     // make the label and initalize its text
@@ -54,11 +54,10 @@ const MyLabelImperative = () => {
     // return the label
     return label;
 };
+```
 
-// then
-const label = MyLabelImperative();
-
-// ↑ that looks kind of ugly so lets use Widget.Label and connections property instead
+↑ That looks kind of ugly so lets use Widget.Label and connections property instead
+```js
 const MyLabelDeclarative = () => Widget.Label({
     // no need to initalize it with the label property
     label: `${Audio.speaker.volume * 100}%`, // unnecessary
@@ -68,21 +67,23 @@ const MyLabelDeclarative = () => Widget.Label({
         // [Service, callback, event] event is 'changed' by default
         [Audio, self => {
             // this gets run whenever Audio signals 'speaker-changed'
-            self.label = `${Audio.speaker.volume * 100}%`;
+            self.label = `${Audio.speaker?.volume * 100}%`;
         }, 'speaker-changed'],
     ],
 });
+```
 
-// the connection can also be a ['signal', callback]
-// where the signal is the name of a signal that the widget emits
-// e.g when button is clicked it emits the 'clicked' signal
+The connection can also be a `['signal', callback]` where the signal is the name of a signal that the widget emits, e.g when a button is clicked it emits the 'clicked' signal
+```js
 const myButton = Widget.Button({
     connections: [
         ['clicked', self => { /*do something*/ }],
     ],
 });
+```
 
-// [number, callback] is also valid
+Or a `[number, callback]` which sets up a poll
+```js
 const clock = Widget.Label({
     // will run immediately upon construction and every second
     connections: [[1000, self => self.label = exec('date')]],
@@ -95,8 +96,10 @@ A bind is a simple connection that updates a widget's property with another obje
 ```js
 import Widget from 'resource:///com/github/Aylur/ags/widget.js';
 import Battery from 'resource:///com/github/Aylur/ags/service/battery.js';
+```
 
-const label1 = Widget.Label({
+```js
+const label = Widget.Label({
     binds: [
         [
             'label', // selfProp: string
@@ -115,17 +118,12 @@ const label1 = Widget.Label({
         ],
     ],
 });
+```
 
-// it can also be used to bind other widgets
-const label2 = Widget.Label({
-    binds: [
-        // whenever label1's label prop changes
-        // label2's label will get updated
-        ['label', label, 'label'],
-    ],
-});
+> [!IMPORTANT]
+> The `targetProp` parameter has to be in `kebab-case`.
 
-// prop names have to be in kebab-case
+```js
 const icon = Widget.Icon({
     binds: [
         // selfProp can be in kebab-case snake_case or camelCase
@@ -136,10 +134,9 @@ const icon = Widget.Icon({
 ```
 
 ### Properties
-```js
-import Widget from 'resource:///com/github/Aylur/ags/widget.js';
 
-// let's make a button that counts the times it was clicked
+Let's make a button that counts the times it was clicked.
+```js
 const CounterButton = () => {
     let count = 0;
 
@@ -151,11 +148,10 @@ const CounterButton = () => {
         },
     });
 };
+```
 
-// then you can use it by calling it
-const counter1 = CounterButton();
-
-// using properties
+Using `properties`
+```js
 const counter2 = Button({
     properties: [
         ['count', 0],
@@ -166,11 +162,13 @@ const counter2 = Button({
         button.child.label = `${button._count}`;
     },
 });
+```
 
-// you can set any property on any object (which is a blessing and a curse on dynamic languages like JS)
-// make sure that the property you are trying to set is not something
-// predefined for Gtk.Widget like Gtk.Label's label property
-// prefixing with an underscore is good practice to avoid conflicts
+> [!IMPORTANT]
+> You can set any property on any object (which is a blessing and a curse on dynamic languages like JS).
+> Make sure that the property you are trying to set is not something predefined for Gtk.Widget like Gtk.Label's label property. Prefixing with an underscore is good practice to avoid conflicts.
+
+```js
 const label = Label({
     // this is label._label
     properties: [
@@ -181,30 +179,8 @@ const label = Label({
 });
 ```
 
-### Using Gtk.Widgets not builtin
-you can call Widget and specify a type
-the type is a class that can be constructed with the new keyword
-
-```js
-import Widget from 'resource:///com/github/Aylur/ags/widget.js';
-import Gtk from 'gi://Gtk';
-
-const calendar1 = Widget({
-    type: Gtk.Calendar,
-    showDayNames: false,
-    showHeading: true,
-    connections: [/* */]
-});
-
-// if you don't need additional things like connections, you can simply
-const calendar2 = new Gtk.Calendar({
-    showDayNames: false,
-    showHeading: true,
-});
-```
-
 ### Setup
-the setup prop is useful when you want to nest widgets and also do something imperatively
+The setup prop is useful when you want to nest widgets and also do something imperatively.
 ```js
 import Widget from 'resource:///com/github/Aylur/ags/widget.js';
 import Gtk from 'gi://Gtk';
@@ -224,34 +200,66 @@ const nested = Widget.Box({
 });
 ```
 
-## Setting styles and classNames dynamically
-setting `style` or `css` will remove previously set styles
-
+### Using Gtk.Widgets not builtin
 ```js
-// Widget also sets two util functions
-const label = Widget.Label('example-label');
+import Widget from 'resource:///com/github/Aylur/ags/widget.js';
+import Gtk from 'gi://Gtk';
+```
 
-// toggleClassName(className: string, condition = true) => void;
+Use them like a regular GTK widget
+```js
+const calendar = new Gtk.Calendar({
+    showDayNames: false,
+    showHeading: true,
+});
+```
+
+You can subclass Gtk.Widgets not builtin to behave like AGS widgets.
+```js
+const Calendar = Widget.subclass(Gtk.Calendar)
+
+const calendar1 = Calendar({
+    showDayNames: false,
+    showHeading: true,
+    // now you can set AGS props
+    connections: [/* */],
+    className: '',
+});
+```
+
+> [!NOTE]
+> Open up an issue/PR if you want to see a widget to be builtin.
+## Methods
+
+If you don't want to mutate the `classNames` array, there is `toggleClassName`: `(name: string, enable: boolean) => void`
+```js
+const label = Widget.Label('example-label')
+
 // add class name
 label.toggleClassName('my-awesome-label', true)
 
 // remove class name
 label.toggleClassName('my-awesome-label', false)
+```
 
-// setStyle(css: string) => void
-label.setStyle('color: aqua;');
+Adding connections and binds after construction
+```js
+import Battery from 'resource:///com/github/Aylur/ags/service/battery.js';
 
-// setCss(css: string) => void
-label.setCss('label { color: aqua; }');
+const label = Widget.Label()
+
+label.bind('label', Battery, 'percent', p => p / 100)
+
+label.connectTo(Battery, self => self.label = Battery.percent / 100)
 ```
 
 ## Custom Widgets
+Usually in GTK custom widgets are achieved by subclassing. The idea behind AGS is to use functions that create widgets and utilize [closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures).
 ```js
-// to define a custom widget, create a function
 function CounterButton(({ color = 'aqua', ...rest })) {
     let count = 0;
 
-    let label = Widget.Label({
+    const label = Widget.Label({
         label: '0',
         style: `color: ${color}`,
     });
@@ -284,3 +292,68 @@ const button = CounterButton({
     className: 'my-widget',
 });
 ```
+
+This approach comes with the limitation that parameters passed to these functions are that, just parameters and not `GObject` properties. If you still want to subclass, you can do so by subclassing `AgsWidget`.
+```js
+class CounterButton extends AgsWidget(Gtk.Button, 'CounterButton') {
+    static {
+        GObject.registerClass({
+            GTypeName: 'CounterButton',
+            Properties: {
+                'count': GObject.ParamSpec.int64(
+                    'count', 'Count', 'The counting number',
+                    GObject.ParamFlags.READWRITE,
+                    Number.MIN_SAFE_INTEGER,
+                    Number.MAX_SAFE_INTEGER,
+                    0,
+                ),
+            },
+        }, this);
+    }
+
+    // if you define the ParamSpec
+    // the super constructor will take care of setting the count prop
+    // so you don't have to explicitly set count in the constructor
+    constructor(props) {
+        super(props);
+
+        const label = new Gtk.Label({
+            label: `${this.count}`,
+        });
+
+        this.add(label);
+
+        this.connect('clicked', () => {
+            this.count++;
+            label.label = `${this.count}`;
+        });
+    }
+
+    get count() {
+        return this._count || 0;
+    }
+
+    set count(num) {
+        this._count = num;
+        this.notify('count');
+    }
+}
+```
+
+You can now construct it like any other Gtk.Widget with the `new` keyword.
+```js
+const counterButton = new CounterButton({
+    count: 0,
+
+    // you can set AGS widget props on it
+    className: '',
+    connections: [],
+})
+
+counterButton.connect('notify::count', ({ count }) => {
+    print(count);
+})
+```
+
+> [!NOTE]
+> Subclassing is highly discouraged as it makes the model and view inseparable. It is just a design choice, tho.

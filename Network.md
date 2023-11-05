@@ -28,7 +28,7 @@
 * `scan`: `() => void`
 
 ## AccessPoint
-access points are not a gobjects, just a regular js objects
+access points are not a GObjects, just a regular js objects
 meaning you can't bind to it or use notify::prop signal
 
 ### properties
