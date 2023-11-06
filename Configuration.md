@@ -68,7 +68,7 @@ function Bar(monitor = 0) {
         child: label,
     })
 
-    return win;
+    return win
 }
 
 export default { windows: [Bar(0), Bar(1)] }
@@ -90,8 +90,8 @@ function Bar(monitor = 0) {
     })
 
     interval(1000, () => {
-        myLabel.label = exec('date');
-    });
+        myLabel.label = exec('date')
+    })
     
     const win = Widget.Window({
         monitor,
@@ -100,17 +100,17 @@ function Bar(monitor = 0) {
         child: label,
     })
 
-    return win;
+    return win
 }
 ```
 
 > [!NOTE]  
-> JavaScript is **single threaded** and `exec` is a blocking operation, for a `date` call it's fine, but usually you want to use its **async** version: `execAsync`.
+> JavaScript is **single threaded** and `exec` is a **blocking operation**, for a `date` call it's fine, but usually you want to use its **async** version: `execAsync`.
 
 Looking great, but that code has too much boilerplate for my taste. Let's use a [fat arrow](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
 instead of the `function` keyword, and instead of calling `interval` let's use the `connection` property.
 ```js
-const Bar = (monitor) => Widget.Window({
+const Bar = (monitor = 0) => Widget.Window({
     monitor,
     name: `bar${monitor}`,
     anchor: ['top', 'left', 'right'],
@@ -122,7 +122,7 @@ const Bar = (monitor) => Widget.Window({
 })
 ```
 
-We usually want to avoid polling, the less intervals the better. This is where `GObjects` shine. We use signals for pretty much everything.
+We usually want to avoid polling, the less intervals the better. This is where `GObject` shines. We use signals for pretty much everything.
 ```js
 import Variable from 'resource:///com/github/Aylur/ags/variable.js';
 
@@ -131,8 +131,8 @@ import Variable from 'resource:///com/github/Aylur/ags/variable.js';
 const myVariable = Variable(0)
 
 myVariable.connect('changed', ({ value }) => {
-    print('myVariable changed to ' + `${value}`);
-});
+    print('myVariable changed to ' + `${value}`)
+})
 
 const bar = Widget.Window({
     name: 'bar',
@@ -155,17 +155,17 @@ const pactl = Variable({ count: 0, msg: '' }, {
     listen: ['pactl subscribe', msg => ({
         count: pactl.value.count + 1,
         msg: msg,
-    })],
+    })]
 })
 
 pactl.connect('changed', ({value}) => {
-    print(value.msg, value.count);
+    print(value.msg, value.count)
 })
 
 const label = Widget.Label({
     connections: [[pactl, self => {
-        const { count, msg } = pactl.value;
-        self.label = `${msg} ${count}`;
+        const { count, msg } = pactl.value
+        self.label = `${msg} ${count}`
     }]]
 })
 
@@ -187,8 +187,8 @@ const batteryProgress = Widget.CircularProgress({
     }),
     connections: [[Battery, self => {
         self.value = Battery.percent / 100;
-    }]],
-});
+    }]]
+})
 ```
 
 ## CSS
@@ -203,7 +203,7 @@ export default {
 
     // you can get the current config directory through App
     style: App.configDir + '/style.css',
-};
+}
 ```
 
 > [!IMPORTANT]  
@@ -226,7 +226,7 @@ export default {
     windows: [
         // Array<Gtk.Window>
     ],
-};
+}
 ```
 
 ## The exported config object
