@@ -17,10 +17,11 @@ export default {
 }
 ```
 
+Apply it at runtime
+
 > [!WARNING]
 > This will apply over other stylesheets applied before. You can reset stylesheets with `App.resetCss`
 
-Apply it at runtime
 ```js
 import App from 'resource:///com/github/Aylur/ags/app.js';
 
@@ -32,14 +33,10 @@ If you are not sure about the widget hierarchy or any CSS selector, you can use 
 
 ```bash
 # to bring up the inspector run
-ags inspector
+ags --inspector
 ```
 
-> <picture>
->   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/light-theme/info.svg">
->   <img alt="Info" src="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/dark-theme/info.svg">
-> </picture><br>
->
+> [!NOTE]
 > If you are coming from [Eww](https://github.com/elkowar/eww) and you want to use SCSS
 
 ```js
@@ -59,11 +56,7 @@ export default {
 }
 ```
 
-> <picture>
->   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/light-theme/info.svg">
->   <img alt="Info" src="https://raw.githubusercontent.com/Mqxx/GitHub-Markdown/main/blockquotes/badge/dark-theme/info.svg">
-> </picture><br>
->
+> [!NOTE]
 > There is no autoreload but you can use `inotifywait` to autoreload css
 
 ```js
