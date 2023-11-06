@@ -1,5 +1,11 @@
+Importing
 ```js
 import Widget from 'resource:///com/github/Aylur/ags/widget.js'
+```
+
+You can also import individual widgets
+```js
+import { Label, Box } from 'resource:///com/github/Aylur/ags/widget.js'
 ```
 
 The properties listed here are just the additional properties on top of their base Gtk.Widget classes. [Refer to the Gtk3 docs](https://gjs-docs.gnome.org/gtk30~3.0/) for the rest of them.
