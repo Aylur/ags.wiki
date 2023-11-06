@@ -295,7 +295,7 @@ const button = CounterButton({
 
 This approach comes with the limitation that parameters passed to these functions are that, just parameters and not `GObject` properties. If you still want to subclass, you can do so by subclassing `AgsWidget`.
 ```js
-import AgsLabel from 'resource:///com/github/Aylur/ags/widgets/label.js';
+import AgsWidget from 'resource:///com/github/Aylur/ags/widgets/widget.js';
 
 class CounterButton extends AgsWidget(Gtk.Button, 'CounterButton') {
     static {
