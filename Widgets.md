@@ -44,12 +44,12 @@ const MyLabelImperative = () => {
     });
 
     // connect to Audio Service so whenever it updates we update the label's text
-    const id = Audio.instance.connect('changed', () => {
-        label.label = `${Audio.speaker.volume * 100}%`;
+    const id = Audio.connect('speaker-changed', () => {
+        label.label = `${Audio.speaker?.volume * 100}%`;
     });
 
     // disconnect if the label gets destroyed
-    label.connect('destroy', () => Audio.instance.disconnect(id));
+    label.connect('destroy', () => Audio.disconnect(id));
 
     // return the label
     return label;
