@@ -1,13 +1,14 @@
 Since the widget toolkit is **GTK3** the theeming is done with **CSS**.
 
 > [!IMPORTANT]  
-> GTK is **not the web**, while most features are also implemented in GTK, you can't assume anything that works on the web will work with GTK. Refer to the [GTK docs](https://docs.gtk.org/gtk3/css-overview.html) to see what is available.
+> GTK is **not the web**, while most features are also implemented in GTK, you can't assume anything that works on the web will work with GTK. Refer to the GTK docs to see what is available.
 
 * [CSS tutorial](https://www.w3schools.com/css/)
 * [GTK CSS Overview wiki](https://docs.gtk.org/gtk3/css-overview.html)
 * [GTK CSS Properties Overview wiki ](https://docs.gtk.org/gtk3/css-properties.html)
 
 You have three options:
+
 Specify it at startup
 ```js
 // config.js
