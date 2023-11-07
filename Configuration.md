@@ -28,7 +28,7 @@ const myLabel = Widget.Label({
 const myBar = Widget.Window({
     name: 'bar',
     anchor: ['top', 'left', 'right'],
-    child: label,
+    child: myLabel,
 })
 
 export default { windows: [myBar] }
