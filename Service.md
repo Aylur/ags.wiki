@@ -172,7 +172,8 @@ const label = Label({
 });
 ```
 
-This class will only call `brightnessctl` and won't actually check for changes, so now instead of running `brightnessctl` directly, use `ags --run-js` to have it in sync
+> [!IMPORTANT]
+> This class will only call `brightnessctl` and won't actually check for changes, so now instead of running `brightnessctl` directly, use `ags --run-js` to have it in sync
 ```bash
 ags run-js "brightness.screen = 0.5"
 ```
