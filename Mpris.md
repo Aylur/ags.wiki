@@ -21,6 +21,7 @@
 * `name`: `string` stripped from busName like `spotify` or `firefox`
 * `identity`: `string` name of the player like `Spotify` or `Mozilla Firefox`
 * `entry`: `string` .desktop entry without the extension
+* `trackid`: `string`
 * `track-artists`: `string[]` list of artists
 * `track-title`: `string`
 * `track-cover-url`: `string` url to the cover art
