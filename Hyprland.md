@@ -19,6 +19,7 @@
 * `getMonitor`: `(id: number) => Monitor`
 * `getWorkspace`: `(id: number) => Workspace`
 * `getClient`: `(address: string) => Client`
+* `sendMessage`: `(msg: string) => Promise<string>`: send a message to the [hyprland socket](https://wiki.hyprland.org/IPC/#tmphyprhissocketsock)
 
 ## Active
 ```ts
