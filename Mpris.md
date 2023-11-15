@@ -1,3 +1,6 @@
+> [!NOTE]
+> on NixOS enable `services.gvfs`
+
 ## signals
 * `changed`: emits on any state change except position change
 * `player-changed`: `(busName: string)`
