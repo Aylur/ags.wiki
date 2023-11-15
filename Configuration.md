@@ -219,6 +219,7 @@ export default {
         'window-name': 500, // milliseconds
     },
     notificationPopupTimeout: 5000, // milliseconds
+    notificationForceTimeout: false,
     cacheNotificationActions: false,
     maxStreamVolume: 1.5, // float
 
@@ -231,11 +232,12 @@ export default {
 
 ## The exported config object
 
-| Field | Description |
-|-------|-------------|
-| `closeWindowDelay` | delays the closing of a window, this is useful for making animations with a revealer
-| `notificationPopupTimeout` | how long should a notification be flagged for popup
-| `cacheNotificationActions` | wether to cache notification actions, so that they can be reloaded
-| `maxStreamVolume` | maximum possible volume on an Audio Stream
-| `style` | path to a css file.
-| `windows` | list of [Windows](https://github.com/Aylur/ags/wiki/Basic-Widgets#window).
+| Field | Type | Description |
+|-------|------|-------------|
+| `closeWindowDelay` | `Record<string, number>` | delays the closing of a window, this is useful for making animations with a revealer
+| `notificationPopupTimeout` | `number` | how long should a notification be flagged for popup
+| `notificationForceTimeout` | `boolean` | force `notificationPopupTimeout` and ignore timeout set by notifications
+| `cacheNotificationActions` | `boolean` | wether to cache notification actions, so that they can be reloaded
+| `maxStreamVolume` | `number` | maximum possible volume on an Audio Stream
+| `style` | `string` | path to a css file.
+| `windows` | `Array<Gtk.Window>` list of [Windows](https://github.com/Aylur/ags/wiki/Basic-Widgets#window).
