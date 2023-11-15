@@ -3,6 +3,9 @@
 
 > [!NOTE]  
 > for the battery percentage to work, make sure you have `Experimental = true` in `/etc/bluetooth/main.conf`
+## signals
+* `device-added`: `(address: string)`
+* `device-removed`: `(address: string)`
 
 ## properties
 * `enabled`: `boolean`: writable
