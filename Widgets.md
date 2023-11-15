@@ -11,6 +11,7 @@ These widgets have some additional properties on top of the base Gtk.Widget one:
 | css | string | Inline CSS. e.g `label { color: white; }`. If no selector is specifed `*` will be assumed. e.g `color: white;` will be inferred as `*{ color: white; }`.
 | hpack | string | Horizontal alignment, behaves like `halign`. `halign` takes an enum, but for convenience `hpack` can be given with a string, so one of `"start"`, `"center"`, `"end"`, `"fill"`.
 | vpack | string | Vertical alignment.
+| cursor | string | Cursor style when hovering over widgets that have hover states, e.g it won't work on labels. [list of valid values](https://docs.gtk.org/gdk3/ctor.Cursor.new_from_name.html).
 | properties | tuple[] | Read below.
 | connections | connection[] | Read below.
 | binds | bind[] | Read below.
