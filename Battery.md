@@ -1,5 +1,7 @@
 > [!NOTE]  
 > package dependancy: `upower`
+> 
+> on NixOS enable `services.upower` 
 
 ## properties
 * `available`: `boolean` wether a battery is available or not
