@@ -17,7 +17,7 @@
 
 ### properties
 * `ssid`: `string`
-* `strength`: `number`
+* `strength`: `number` 0..100
 * `internet`: `"connected" | "connecting" | "disconnected"`
 * `enabled`: `boolean`
 * `access-points`: `AccessPoint`
