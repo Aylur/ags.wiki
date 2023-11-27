@@ -189,8 +189,7 @@ import Gtk from 'gi://Gtk';
 const nested = Widget.Box({
     children: [
         Widget.Label('nested example'),
-        Widget({
-            type: Gtk.SpinButton,
+        Widget.SpinButton({
             setup: self => {
                 // range can be only set like this
                 self.set_range(0, 100);
