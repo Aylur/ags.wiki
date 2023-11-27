@@ -288,7 +288,24 @@ subclass of [Gtk.Scale](https://gjs-docs.gnome.org/gtk30~3.0/gtk.scale)
 | value | number |
 | min | number |
 | max | number |
+| marks | tuple or number | where tuple is [number, string?, Position?], Position is `"top"`, `"left`, `"right`, `"bottom"`
 | on-change | `(event: Gdk.Event) => void`
+
+```js
+Widget.Slider({
+    on_change: ({ value }) => print(value),
+    vertical: true,
+    value: 0,
+    min: 0,
+    max: 1,
+    marks: [
+        1,
+        2,
+        [3, 'label'],
+        [4, 'label', 'bottom'],
+    ],
+})
+```
 
 ### Stack
 subclass of [Gtk.Stack](https://gjs-docs.gnome.org/gtk30~3.0/gtk.stack)
