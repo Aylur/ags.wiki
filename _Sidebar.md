@@ -6,7 +6,7 @@
     * [Theming](https://github.com/Aylur/ags/wiki/theming)
     * [Examples](https://github.com/Aylur/ags/wiki/examples)
     * [TypeScript](https://github.com/Aylur/ags/wiki/typescript)
-
+* [CLI](https://github.com/Aylur/ags/wiki/cli)
 # Docs
 * [Widgets](https://github.com/Aylur/ags/wiki/widgets)
     * [Window](https://github.com/Aylur/ags/wiki/Basic-Widgets#window)
