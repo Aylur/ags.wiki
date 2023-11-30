@@ -75,7 +75,7 @@ ags --run-js "$(cat /path/to/file.js)"
 
 It is useful for shebangs
 ```js
-#!/usr/bin/env ags --run-file
+#!/usr/bin/env -S ags --run-file
 return 'hello from a file';
 ```
 
@@ -84,13 +84,13 @@ return 'hello from a file';
 
 This will throw an error
 ```js
-#!/usr/bin/env ags --run-file
+#!/usr/bin/env -S ags --run-file
 import App from 'resource:///com/Aylur/github/ags/app.js';
 ```
 
 You can use `import` as a method however 
 ```js
-#!/usr/bin/env ags --run-file
+#!/usr/bin/env -S ags --run-file
 const App = (await import(
     'resource:///com/Aylur/github/ags/app.js'
 )).default;
@@ -101,8 +101,30 @@ const App = (await import(
 > This also means importing a module from your config needs a full path.
 
 ```js
-#!/usr/bin/env ags --run-file
+#!/usr/bin/env -S ags --run-file
 const App = (await import('./app.js')).default;
 
 const File = await import(`file:///path/to/file.js`);
+```
+
+## Examples
+Let's say you have a `Variable` in `$HOME/.config/ags/vars.js` that you want set from cli.
+```js
+// vars.js
+export const myVar = Variable(0);
+```
+
+You can import this module and access this variable
+```bash
+ags -r "(await import('file://$HOME/.config/ags/vars.js')).myVar++"
+```
+
+Your can make `myVar` global, to avoid writing out the import statement
+```js
+// vars.js
+export const myVar = Variable(0);
+globalThis.myVar = myVar;
+```
+```bash
+ags -r "myVar++"
 ```
