@@ -71,21 +71,21 @@ subclass of [Gtk.Button](https://gjs-docs.gnome.org/gtk30~3.0/gtk.button)
 |----------|------|
 | child | Widget
 | on-clicked | `() => void`
-| on-primaryClick | `(event: Gdk.Event) => boolean`
-| on-secondaryClick | `(event: Gdk.Event) => boolean`
-| on-middleClick | `(event: Gdk.Event) => boolean`
-| on-primaryClickRelease | `(event: Gdk.Event) => boolean`
-| on-secondaryClickRelease | `(event: Gdk.Event) => boolean`
-| on-middleClickRelease | `(event: Gdk.Event) => boolean`
+| on-primary-click | `(event: Gdk.Event) => boolean`
+| on-secondary-click | `(event: Gdk.Event) => boolean`
+| on-middle-click | `(event: Gdk.Event) => boolean`
+| on-primary-click-release | `(event: Gdk.Event) => boolean`
+| on-secondary-click-release | `(event: Gdk.Event) => boolean`
+| on-middle-click-release | `(event: Gdk.Event) => boolean`
 | on-hover | `(event: Gdk.Event) => boolean`
-| on-hoverLost | `(event: Gdk.Event) => boolean`
-| on-scrollUp | `(event: Gdk.Event) => boolean`
-| on-scrollDown | `(event: Gdk.Event) => boolean`
+| on-hover-lost | `(event: Gdk.Event) => boolean`
+| on-scroll-up | `(event: Gdk.Event) => boolean`
+| on-scroll-down | `(event: Gdk.Event) => boolean`
 
 ```js
 const button = Widget.Button({
     child: Widget.Label('click me!'),
-    onPrimaryClick: () => print('echo hello')
+    on_primary_click: () => print('echo hello')
 });
 ```
 
@@ -102,9 +102,9 @@ subclass of Box
 const centerBox = Widget.CenterBox({
     spacing: 8,
     vertical: false,
-    startWidget: Widget.Label('left widget'),
-    centerWidget: Widget.Label('center widget'),
-    endWidget: Widget.Label('right widget'),
+    start_widget: Widget.Label('left widget'),
+    center_widget: Widget.Label('center widget'),
+    end_widget: Widget.Label('right widget'),
 })
 ```
 
@@ -149,10 +149,10 @@ subclass of [Gtk.Entry](https://gjs-docs.gnome.org/gtk30~3.0/gtk.entry)
 
 ```js
 const entry = Widget.Entry({
-    placeholderText: 'type here',
+    placeholder_text: 'type here',
     text: 'initial text',
     visibility: true, // set to false for passwords
-    onAccept: ({ text }) => print(text),
+    on_accept: ({ text }) => print(text),
 });
 ```
 
@@ -162,16 +162,16 @@ subclass of [Gtk.EventBox](https://gjs-docs.gnome.org/gtk30~3.0/gtk.eventbox)
 | Property | Type |
 |----------|------|
 | child | Widget |
-| on-primaryClick | `(event: Gdk.Event) => boolean`
-| on-secondaryClick | `(event: Gdk.Event) => boolean`
-| on-middleClick | `(event: Gdk.Event) => boolean`
-| on-primaryClickRelease | `(event: Gdk.Event) => boolean`
-| on-secondaryClickRelease | `(event: Gdk.Event) => boolean`
-| on-middleClickRelease | `(event: Gdk.Event) => boolean`
+| on-primary-click | `(event: Gdk.Event) => boolean`
+| on-secondary-click | `(event: Gdk.Event) => boolean`
+| on-middle-click | `(event: Gdk.Event) => boolean`
+| on-primary-click-release | `(event: Gdk.Event) => boolean`
+| on-secondary-click-release | `(event: Gdk.Event) => boolean`
+| on-middle-click-release | `(event: Gdk.Event) => boolean`
 | on-hover | `(event: Gdk.Event) => boolean`
-| on-hoverLost | `(event: Gdk.Event) => boolean`
-| on-scrollUp | `(event: Gdk.Event) => boolean`
-| on-scrollDown | `(event: Gdk.Event) => boolean`
+| on-hover-lost | `(event: Gdk.Event) => boolean`
+| on-scroll-up | `(event: Gdk.Event) => boolean`
+| on-scroll-down | `(event: Gdk.Event) => boolean`
 
 ### Icon
 subclass of [Gtk.Image](https://gjs-docs.gnome.org/gtk30~3.0/gtk.image)
@@ -215,9 +215,9 @@ const label = Widget.Label({
     justification: 'left',
     truncate: 'end',
     xalign: 0,
-    maxWidthChars: 24,
+    max_width_chars: 24,
     wrap: true,
-    useMarkup: true,
+    use_markup: true,
 });
 ```
 
@@ -229,7 +229,7 @@ Takes the size of its first child, then places subsequent children on top of eac
 |----------|------|------------|
 | child | Widget | Child which will determine the size of the overlay
 | overlays | Widget[] | Overlayed children
-| passthrough | boolean | Whether the overlay childs should pass the input through
+| pass-through | boolean | Whether the overlay childs should pass the input through
 
 ### ProgressBar
 subclass of [Gtk.ProgressBar](https://gjs-docs.gnome.org/gtk30~3.0/gtk.progressbar)
@@ -249,12 +249,12 @@ subclass of [Gtk.Revealer](https://gjs-docs.gnome.org/gtk30~3.0/gtk.revealer)
 
 ```js
 const revealer = Widget.Revealer({
-    revealChild: false,
-    transitionDuration: 1000,
+    reveal_child: false,
+    transition_duration: 1000,
     transition: 'slide_right',
     child: Widget.Label('hello!'),
     connections: [[2000, self => {
-        self.revealChild = !self.revealChild;
+        self.reveal_child = !self.reveal_child;
     }]],
 });
 ```
@@ -343,7 +343,7 @@ subclass of [Gtk.Menu](https://gjs-docs.gnome.org/gtk30~3.0/gtk.menu)
 // to have a menu popup on click
 const button = Widget.Button({
     child: Widget.Label('click to open menu'),
-    onClicked: (_, event) => Widget.Menu({
+    on_primary_click: (_, event) => Widget.Menu({
         children: [
             Widget.MenuItem({
                 child: Widget.Label('hello'),
