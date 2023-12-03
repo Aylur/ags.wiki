@@ -31,6 +31,7 @@
 * [Services](https://github.com/Aylur/ags/wiki/service)
     * [Applications](https://github.com/Aylur/ags/wiki/Applications)
     * [Audio](https://github.com/Aylur/ags/wiki/Audio)
+    * [Backlight](https://github.com/Aylur/ags/wiki/Backlight)
     * [Battery](https://github.com/Aylur/ags/wiki/Battery)
     * [Bluetooth](https://github.com/Aylur/ags/wiki/Bluetooth)
     * [Hyprland](https://github.com/Aylur/ags/wiki/Hyprland)
