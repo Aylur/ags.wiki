@@ -133,8 +133,9 @@ const monitor = Utils.monitorFile('/path/to/file', (file, event) => {
 
 Canceling the monitor
 ```js
-monitor.cancel();
+monitor.cancel()
 ```
+
 # Timeout and Interval
 
 You can use native JS `setTimeout` and `setInterval`, they return a [GLib.Source](https://docs.gtk.org/glib/struct.Source.html)
@@ -199,9 +200,9 @@ GLib.source_remove(id)
 const icon = Utils.lookUpIcon('dialog-information-symbolic')
 
 if (icon) {
-	// icon is the corresponding Gtk.IconInfo
+    // icon is the corresponding Gtk.IconInfo
 }
 else {
-	// null if it wasn't found in the current Icon Theme
+    // null if it wasn't found in the current Icon Theme
 }
 ```
