@@ -10,6 +10,9 @@ import { execAsync, exec } from 'resource:///com/github/Aylur/ags/utils.js'
 # Running external commands
 
 ### Synchronously
+```ts
+function exec(cmd: string): string
+```
 
 This is synchronous, meaning it will block the shell
 ```js
@@ -23,6 +26,9 @@ console.log(uptime)
 ```
 
 ### Asynchronously
+```ts
+function execAsync(cmd: string | string[]): Promise<string>;
+```
 
 This won't block,
 ```js
@@ -46,13 +52,22 @@ Utils.execAsync(["date", "+%H:%M:%S %b %e."]);
 
 > [!NOTE]
 > Both `exec` and `execAsync` launches the given binary on its own, meaning if you want to use `|` pipes or any other shell operator then you have to run it with bash.
+
 ```js
 Utils.execAsync(['bash', '-c', ['something | something && something']);
 Utils.exec('bash -c "something | something && something"');
 ```
-
 # Running external scripts
-Takes three or four arguments, returns [Gio.Subprocess](https://gjs-docs.gnome.org/gio20~2.0/gio.subprocess)
+```ts
+function subprocess(
+    cmd: string | string[],
+    callback: (out: string) => void,
+    onError = logError,
+    bind?: Gtk.Widget,
+): Gio.Subprocess
+```
+
+Takes two to four arguments, returns [Gio.Subprocess](https://gjs-docs.gnome.org/gio20~2.0/gio.subprocess)
 ```js
 const proc = Utils.subprocess(
   // command to run, in an array just like execAsync
@@ -76,6 +91,10 @@ proc.force_exit()
 ```
 
 # Writing and reading files
+```ts
+function readFile(file: string | Gio.File): string
+function readFileAsync(file: string | Gio.File): Promise<string>
+```
 
 Synchronously reading, returns a string
 ```js
@@ -96,6 +115,26 @@ Utils.writeFile('Contents: Hi Mom', 'path-to-file')
   .catch(err => print(err))
 ```
 
+# Monitoring files and directories
+```ts
+function monitorFile(
+    path: string,
+    callback?: (file: Gio.File, event: Gio.FileMonitorEvent) => void,
+    type: 'file' | 'directory' = 'file',
+    flags = Gio.FileMonitorFlags.NONE,
+): Gio.FileMonitor | null
+```
+
+```js
+const monitor = Utils.monitorFile('/path/to/file', (file, event) => {
+    print(Utils.readFile(file), event);
+})
+```
+
+Canceling the monitor
+```js
+monitor.cancel();
+```
 # Timeout and Interval
 
 You can use native JS `setTimeout` and `setInterval`, they return a [GLib.Source](https://docs.gtk.org/glib/struct.Source.html)
@@ -116,6 +155,19 @@ source.destroy()
 ```
 
 You can use the ones from `Utils`
+```ts
+function interval(
+    interval: number,
+    callback: () => void,
+    bind?: Gtk.Widget,
+): number
+
+function timeout(
+    ms: number,
+    callback: () => void,
+): number
+```
+
 ```js
 const id = Utils.timeout(1000, () => {
   // runs with a second delay
@@ -138,6 +190,7 @@ widget.destroy()
 
 To cancel them use `GLib.source_remove`
 ```js
+import GLib from 'gi://GLib'
 GLib.source_remove(id)
 ```
 
