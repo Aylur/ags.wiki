@@ -6,7 +6,7 @@ To have auto suggestions and type checking while working on the configuration, y
 Copy the starter config 
 ```bash
 git clone https://github.com/Aylur/ags.git
-cp ags/example/starter-config ~/.config/ags
+cp -r ags/example/starter-config ~/.config/ags
 ```
 
 Setup types
