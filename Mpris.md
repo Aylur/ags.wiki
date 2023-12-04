@@ -1,5 +1,7 @@
 > [!NOTE]
-> on NixOS enable `services.gvfs`
+> dependency: `gvfs` for cover art caching
+>
+> NixOS: `services.gvfs`
 
 ## signals
 * `changed`: emits on any state change except position change
