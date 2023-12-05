@@ -56,7 +56,7 @@ w['class_name'] = ''
 That will show a bar on top with some static text. Both `myLabel` and `myBar` constants we declared are a single instance of a `Gtk.Widget`. What if you have two monitors and want to have a bar for each? Make a function that returns a `Gtk.Widget` instance.
 ```js
 function Bar(monitor = 0) {
-    const label = Widget.Label({
+    const myLabel = Widget.Label({
         label: 'some example content',
     })
     
@@ -65,7 +65,7 @@ function Bar(monitor = 0) {
         // name has to be unique
         name: `bar${monitor}`,
         anchor: ['top', 'left', 'right'],
-        child: label,
+        child: myLabel,
     })
 
     return win
@@ -97,7 +97,7 @@ function Bar(monitor = 0) {
         monitor,
         name: `bar${monitor}`,
         anchor: ['top', 'left', 'right'],
-        child: label,
+        child: myLabel,
     })
 
     return win
