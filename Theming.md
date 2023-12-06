@@ -7,8 +7,6 @@ Since the widget toolkit is **GTK3** the theeming is done with **CSS**.
 * [GTK CSS Overview wiki](https://docs.gtk.org/gtk3/css-overview.html)
 * [GTK CSS Properties Overview wiki ](https://docs.gtk.org/gtk3/css-properties.html)
 
-You have three options:
-
 Specify it at startup
 ```js
 // config.js
@@ -20,7 +18,7 @@ export default {
 Apply it at runtime
 
 > [!WARNING]
-> This will apply over other stylesheets applied before. You can reset stylesheets with `App.resetCss`
+> `App.applyCss` will apply over other stylesheets applied before. You can reset stylesheets with `App.resetCss`
 
 ```js
 import App from 'resource:///com/github/Aylur/ags/app.js'
