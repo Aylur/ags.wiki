@@ -23,7 +23,7 @@ Apply it at runtime
 > This will apply over other stylesheets applied before. You can reset stylesheets with `App.resetCss`
 
 ```js
-import App from 'resource:///com/github/Aylur/ags/app.js';
+import App from 'resource:///com/github/Aylur/ags/app.js'
 
 App.resetCss() // reset if need
 App.applyCss('/full/path/to/file.css')
@@ -41,38 +41,50 @@ ags --inspector
 
 ```js
 // in config.js
-import App from 'resource:///com/github/Aylur/ags/app.js';
-import { exec } from 'resource:///com/github/Aylur/ags/utils.js';
+import App from 'resource:///com/github/Aylur/ags/app.js'
+import { exec } from 'resource:///com/github/Aylur/ags/utils.js'
 
-const scss = App.configDir + '/style.scss';
-const css = App.configDir + '/style.css';
+// main scss file
+const scss = `${App.configDir}/style.scss`
+
+// target css file
+const css = `${App.configDir}/style.css`
 
 // make sure sassc is installed on your system
-exec(`sassc ${scss} ${css}`);
+exec(`sassc ${scss} ${css}`)
 
 export default {
     style: css,
-    windows: [ /* */ ]
+    windows: [ /* */ ],
 }
 ```
 
 > [!NOTE]
-> There is no autoreload but you can use `inotifywait` to autoreload css
+> To have your SCSS autoreload you can set it up using `Utils.monitorFile`
 
 ```js
-import App from 'resource:///com/github/Aylur/ags/app.js';
-import { subprocess, exec } from 'resource:///com/github/Aylur/ags/utils.js';
+import App from 'resource:///com/github/Aylur/ags/app.js'
+import * as Utils from 'resource:///com/github/Aylur/ags/utils.js'
 
-subprocess([
-    'inotifywait',
-    '--recursive',
-    '--event', 'create,modify',
-    '-m', App.configDir + '/scss',
-], () => {
-    const scss = App.configDir + '/style.scss';
-    const css = App.configDir + '/style.css';
-    exec(`sassc ${scss} ${css}`);
-    App.resetCss();
-    App.applyCss(css);
-});
+Utils.monitorFile(
+    // directory that contains scss files
+    `${App.configDir}/style`,
+
+    // reload function
+    function() {
+        // main scss file
+        const scss = `${App.configDir}/style.scss`
+
+        // target css file
+        const css = `${App.configDir}/style.css`
+
+        // compile, reset, apply
+        Utils.exec(`sassc ${scss} ${css}`)
+        App.resetCss()
+        App.applyCss(css)
+    },
+
+    // specify that its a directory
+    'directory',
+)
 ```
