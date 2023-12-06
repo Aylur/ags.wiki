@@ -356,6 +356,3 @@ counterButton.connect('notify::count', ({ count }) => {
     print(count);
 })
 ```
-
-> [!NOTE]
-> Subclassing is highly discouraged as it makes the model and view inseparable. It is just a design choice, tho.
