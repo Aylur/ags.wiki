@@ -222,6 +222,7 @@ export default {
     notificationForceTimeout: false,
     cacheNotificationActions: false,
     maxStreamVolume: 1.5, // float
+    cacheCoverArt: true,
 
     style: App.configDir + '/style.css',
     windows: [
@@ -237,7 +238,8 @@ export default {
 | `closeWindowDelay` | `Record<string, number>` | delays the closing of a window, this is useful for making animations with a revealer
 | `notificationPopupTimeout` | `number` | how long should a notification be flagged for popup
 | `notificationForceTimeout` | `boolean` | force `notificationPopupTimeout` and ignore timeout set by notifications
-| `cacheNotificationActions` | `boolean` | wether to cache notification actions, so that they can be reloaded
+| `cacheNotificationActions` | `boolean` | whether to cache notification actions, so that they can be reloaded
 | `maxStreamVolume` | `number` | maximum possible volume on an Audio Stream
+| `cacheCoverArt` | `boolean` | whether to cache mpris cover arts. `true` by default 
 | `style` | `string` | path to a css file.
 | `windows` | `Array<Gtk.Window>` list of [Windows](https://github.com/Aylur/ags/wiki/Basic-Widgets#window).
