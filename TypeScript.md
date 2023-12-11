@@ -1,5 +1,8 @@
 To have auto suggestions and type checking while working on the configuration, you will need to setup a TypeScript LSP in your IDE.
 
+> [!NOTE]
+> dependencies for the setup script: `tsc`, `npm`
+
 > [!WARNING]
 > Bluetooth doesn't have type definitions yet.
 
