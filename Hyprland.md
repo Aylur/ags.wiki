@@ -1,4 +1,5 @@
 ## signals
+* `event`: `(name: string, data: string)`: [hyprland ipc events](https://wiki.hyprland.org/IPC/#events-list)
 * `urgent-window`: `(windowaddress: int)`
 * `keyboard-layout`: `(keyboardname: string, layoutname: string)`
 * `submap`: `(name: string)`
