@@ -24,9 +24,11 @@
 
 ## Active
 ```ts
-// its structure
 interface Active {
-    monitor: string
+    monitor: {
+        id: number
+        name: string
+    },
     workspace: {
         id: number
         name: string
@@ -37,13 +39,14 @@ interface Active {
         class: string
     },
 }
-
-// the active prop is composed by subservices
-// meaning you connect to any sub prop
+```
+The `active` property is composed by subservices, meaning you connect to any sub prop
+```js
 const widget = Widget({
     connections: [
         [Hyprland, self => {}],
         [Hyprland.active, self => {}],
+        [Hyprland.active.monitor, self => {}],
         [Hyprland.active.workspace, self => {}],
         [Hyprland.active.client, self => {}],
     ],
@@ -52,8 +55,9 @@ const widget = Widget({
         ['prop', Hyprland.active, 'monitor', monitor => {}],
         ['prop', Hyprland.active, 'workspace', ws => {}],
         ['prop', Hyprland.active, 'client', client => {}],
-        ['prop', Hyprland.active.client, 'address', address => {}],
+        ['prop', Hyprland.active.monitor, 'id', id => {}],
         ['prop', Hyprland.active.workspace, 'id', id => {}],
+        ['prop', Hyprland.active.client, 'address', address => {}],
     ]
 })
 ```
