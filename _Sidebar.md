@@ -1,12 +1,21 @@
-# Get started
 * [Installation](https://github.com/Aylur/ags/wiki/installation)
     * [Home Manager](https://github.com/Aylur/ags/wiki/Home-Manager)
-* [Configuration](https://github.com/Aylur/ags/wiki/configuration)
+* Configuration
     * [JavaScript](https://github.com/Aylur/ags/wiki/javascript)
+    * [Your First Widget](https://github.com/Aylur/ags/wiki/your-first-widget)
+    * [Reactivity](https://github.com/Aylur/ags/wiki/reactivity)
     * [Theming](https://github.com/Aylur/ags/wiki/theming)
-    * [Examples](https://github.com/Aylur/ags/wiki/examples)
-    * [TypeScript](https://github.com/Aylur/ags/wiki/typescript)
+    * [Config Object](https://github.com/Aylur/ags/wiki/config-object)
+    * [Type Checking](https://github.com/Aylur/ags/wiki/type-checking)
 * [CLI](https://github.com/Aylur/ags/wiki/cli)
+* [Widgets](https://github.com/Aylur/ags/wiki/widgets)
+* [Variables](https://github.com/Aylur/ags/wiki/variable)
+* [Services](https://github.com/Aylur/ags/wiki/service)
+* [Utils](https://github.com/Aylur/ags/wiki/utils)
+* [Custom Service](https://github.com/Aylur/ags/wiki/custom-service)
+* [Subclassing-GTK-Widgets](https://github.com/Aylur/ags/wiki/subclassing-gtk-widgets)
+* [Examples](https://github.com/Aylur/ags/wiki/examples)
+
 # Docs
 * [Widgets](https://github.com/Aylur/ags/wiki/widgets)
     * [Window](https://github.com/Aylur/ags/wiki/Basic-Widgets#window)
@@ -26,7 +35,6 @@
     * [Stack](https://github.com/Aylur/ags/wiki/Basic-Widgets#stack)
     * [Menu](https://github.com/Aylur/ags/wiki/Basic-Widgets#menu)
     * [MenuItem](https://github.com/Aylur/ags/wiki/Basic-Widgets#menuitem)
-* [Utils](https://github.com/Aylur/ags/wiki/utils)
 * [Variables](https://github.com/Aylur/ags/wiki/variable)
 * [Services](https://github.com/Aylur/ags/wiki/service)
     * [Applications](https://github.com/Aylur/ags/wiki/Applications)
@@ -39,8 +47,8 @@
     * [Network](https://github.com/Aylur/ags/wiki/Network)
     * [Notifications](https://github.com/Aylur/ags/wiki/Notifications)
     * [SystemTray](https://github.com/Aylur/ags/wiki/SystemTray)
+* [Utils](https://github.com/Aylur/ags/wiki/utils)
 * [App](https://github.com/Aylur/ags/wiki/app)
-
 # GJS
 * [GJS guide](https://gjs.guide/)
 * [GJS docs](https://gjs-docs.gnome.org/)

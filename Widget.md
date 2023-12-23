@@ -1,3 +1,39 @@
+`Widget` functions return an instance of [Gtk.Widget](https://gjs-docs.gnome.org/gtk31~3.0/gtk.widget). Most common widgets are subclassed and have a few additional properties.
+
+These widgets have some additional properties on top of the base Gtk.Widget ones:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| class-name | `string` | List of class CSS selectors separated by white space.
+| class-names | `Array<string>` | List of class CSS selectors.
+| css | `string` | Inline CSS. e.g `label { color: white; }`. If no selector is specifed `*` will be assumed. e.g `color: white;` will be inferred as `*{ color: white; }`.
+| hpack | `string` | Horizontal alignment, behaves like `halign`. `halign` takes an enum, but for convenience `hpack` can be given with a string, so one of `"start"`, `"center"`, `"end"`, `"fill"`.
+| vpack | `string` | Vertical alignment.
+| cursor | `string` | Cursor style when hovering over widgets that have hover states, e.g it won't work on labels. [list of valid values](https://docs.gtk.org/gdk3/ctor.Cursor.new_from_name.html).
+| attribute | `any` | Any additional attributes on `self`
+| setup | `(self) => void` | A callback function to execute on `self`
+
+Some common Gtk.Widget properties you might want for example
+
+| Property | Type | Description |
+|----------|------|-------------|
+| hexpand | boolean  | Expand horizontally.
+| vexpand | boolean |  Expand vertically.
+| sensitive | boolean | Makes the widget interactable.
+| tooltip-text | string | Tooltip popup when the widget is hovered over.
+| visible | boolean | Visibility of the widget. Setting this to `false` doesn't have any effect if the parent container calls `show_all()`, for example when you set a Box's childen dynamically.
+
+If you don't want to mutate the `classNames` array, there is `toggleClassName`: `(name: string, enable: boolean) => void`
+```js
+const label = Widget.Label('example-label')
+
+// add class name
+label.toggleClassName('my-awesome-label', true)
+
+// remove class name
+label.toggleClassName('my-awesome-label', false)
+```
+
 Importing
 ```js
 import Widget from 'resource:///com/github/Aylur/ags/widget.js'
@@ -50,17 +86,15 @@ const box = Widget.Box({
     vertical: false,
 
     // set children dynamically
-    connections: [
-        [SomeService, self => {
-            self.children = [
-                /* widgets */
-            ]
+    setup: self => self.hook(SomeService, () => {
+        self.children = [
+            /* widgets */
+        ]
 
-            // or if you want to add one child
-            self.add(/* widget */)
-            self.show_all();
-        }],
-    ],
+        // or if you want to add one child
+        self.add(/* widget */)
+        self.show_all(); // widgets are invisible by default
+    })
 });
 ```
 
@@ -127,11 +161,10 @@ const progress = Widget.CircularProgress({
         'margin: 4px;' + // you can set margin on it
         'background-color: #131313;' + // set its bg color
         'color: aqua;', // set its fg color
-    connections: [[Battery, self => {
-        self.value = Battery.percent / 100;
-    }]],
+
+    value: Battery.bind('percent').transform(p => p / 100),
     child: Widget.Icon({
-        binds: [['icon', Battery, 'icon-name']],
+        icon: Battery.bind('icon-name'),
     }),
     rounded: false,
     inverted: false,
@@ -253,9 +286,9 @@ const revealer = Widget.Revealer({
     transition_duration: 1000,
     transition: 'slide_right',
     child: Widget.Label('hello!'),
-    connections: [[2000, self => {
+    setup: self => self.poll(2000, () => {
         self.reveal_child = !self.reveal_child;
-    }]],
+    }),
 });
 ```
 
@@ -322,11 +355,9 @@ const stack = Widget.Stack({
         ['child1', Widget.Label('first child')],
         ['child2', Widget.Label('second child')],
     ],
-    connections: [
-        [SomeService, self => {
-            self.shown = 'child2';
-        }],
-    ],
+    setup: self => self.hook(SomeService, () => {
+        self.shown = 'child2';
+    })
 });
 ```
 
