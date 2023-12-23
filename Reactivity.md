@@ -46,10 +46,10 @@ const BatteryPercent = () => Label()
 const label = Label()
 
 label.bind(
-    'label',
-    Battery,
-    'percent',
-    p => `${p}%`)
+    'label', // self property to bind
+    Battery, // GObject to listen to
+    'percent', // target property
+    p => `${p}%`) // optional transform method
 
 // translates to
 label.hook(
