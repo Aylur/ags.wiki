@@ -29,4 +29,4 @@ export default {
 | `maxStreamVolume` | `number` | Maximum possible volume on an Audio Stream
 | `cacheCoverArt` | `boolean` | Whether to cache mpris cover arts. `true` by default 
 | `style` | `string` | Path to a css file.
-| `windows` | `Array<Gtk.Window>` | List of [Windows](https://github.com/Aylur/ags/wiki/Basic-Widgets#window).
+| `windows` | `Array<Gtk.Window>` | List of [Windows](https://github.com/Aylur/ags/wiki/widgets#window).
