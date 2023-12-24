@@ -2,7 +2,7 @@
 
 ![simple bar](https://github.com/Aylur/ags/assets/104676705/d5781185-5383-4bae-8f5f-8cbec8e9352a)
 
-## [Notification Center example](https://github.com/Aylur/ags/tree/main/example/notification-center)
+## [Notification Popups](https://github.com/Aylur/ags/tree/main/example/notification-popups)
 
 ![notification center](https://github.com/Aylur/ags/assets/104676705/4320ef98-711e-40db-93cb-0338ade0f68f)
 
