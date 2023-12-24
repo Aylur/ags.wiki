@@ -84,7 +84,7 @@ const Workspaces = () => Widget.EventBox({
             onClicked: () => dispatch(i),
         })),
 
-        // remove this connection if you want fixed number of buttons
+        // remove this setup hook if you want fixed number of buttons
         setup: self => self.hook(Hyprland, () => box.children.forEach(btn => {
             btn.visible = Hyprland.workspaces.some(ws => ws.id === btn.attribute);
         })),
