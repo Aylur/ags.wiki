@@ -13,7 +13,7 @@
 * [Services](https://github.com/Aylur/ags/wiki/service)
 * [Utils](https://github.com/Aylur/ags/wiki/utils)
 * [Custom Service](https://github.com/Aylur/ags/wiki/custom-service)
-* [Subclassing-GTK-Widgets](https://github.com/Aylur/ags/wiki/subclassing-gtk-widgets)
+* [Subclassing GTK Widgets](https://github.com/Aylur/ags/wiki/subclassing-gtk-widgets)
 * [Examples](https://github.com/Aylur/ags/wiki/examples)
 
 # Docs
