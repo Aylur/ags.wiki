@@ -1,14 +1,14 @@
-## [Simple Bar example](https://github.com/Aylur/ags/tree/main/example/simple-bar)
+> [!NOTE]
+> The examples below assumes you have [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) set as your GTK3 theme
 
-![simple bar](https://github.com/Aylur/ags/assets/104676705/d5781185-5383-4bae-8f5f-8cbec8e9352a)
+## [Simple Bar example](https://github.com/Aylur/ags/tree/main/example/simple-bar)
+![bar](https://github.com/Aylur/ags/assets/104676705/9366df5f-c1ca-4801-b9a6-6b331d8f4cb3)
 
 ## [Notification Popups](https://github.com/Aylur/ags/tree/main/example/notification-popups)
-
-![notification center](https://github.com/Aylur/ags/assets/104676705/4320ef98-711e-40db-93cb-0338ade0f68f)
+![notifs](https://github.com/Aylur/ags/assets/104676705/a0deede1-d96c-4314-95f3-cc328ba7569c)
 
 ## [Application Launcher](https://github.com/Aylur/ags/tree/main/example/applauncher)
-
-![application launcher](https://github.com/Aylur/ags/assets/104676705/46eabb7c-49b1-4a5b-9e6e-c865d508f041)
+![applauncher](https://github.com/Aylur/ags/assets/104676705/701364c2-0d7e-4d1f-8763-9941359bc56d)
 
 ## Other widget examples
 
